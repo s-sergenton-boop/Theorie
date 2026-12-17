@@ -1,0 +1,19 @@
+# Bilan 132 — VII, résultats validés et nettoyage candidat
+
+## État formel et périmètre
+131b : 174 modules (101 Pavages, 71 Reseaux, 2 Topologie), 1788 déclarations sélectionnées par l’audit, axiomes usuels uniquement, 8882 jobs, build global 18 s. 127b : 156/1545. VII : +18 modules et +243 noms (103+95+45). Aucun changement des structures fondamentales ni des cinq fichiers techniques. Validation conceptuelle : accord après étude 128 ; validation mathématique : études 128–131 et relecture ciblée des preuves et signatures finales ; validation formelle : retour 131b. Pas de nouvel audit par l’assistant. Journal local temp/theorie-131b.log.
+
+## Résultats
+- 129c : composition par indices Sigma, ordre somme, perfection exacte, grille ordinaire, évitement fini et suite disjointe, transfert de l’évitement unitaire vers rectangle rationnel ; récurrence des rectangles larges.
+- 130a : certificat par coins, comptage semi-ouvert puis fermeture ; famille de rectangles parfaits à dimensions et côtés entiers, côtés strictement inférieurs à la hauteur, rapport arbitrairement grand, tout diviseur commun des dimensions divise 9 ; partition rotor-stator en 15 carrés et six rectangles.
+- 131b : séparation des six familles insérées par Bézout explicite, tailles fixes distinctes et supérieures aux insérées, assemblage parfait de 15+6N pièces ; évitement des tailles fixes par racines des polynômes non nuls (évaluations en 0 et 1 pour non-nullité), des insérées par majoration après normalisation. Choix d’un paramètre arbitrairement grand, normalisation à côté 1, transfert par grille et homothétie.
+- `unitSquare_perfectAvoidance` est inconditionnel. Pour W,H>0, `t14_exists_nontrivial_perfect_iff`, `t14_perfectAvoidance_iff`, `t14_disjoint_sequence_iff` ont pour condition le rapport rationnel ; `t14_disjoint_sequence_avoiding` ajoute un Finset interdit à toute la suite. Les pavages ont ordre >1 et des tailles deux à deux différentes ; les ensembles des tailles de pavages distincts de la suite sont disjoints. Adaptation de B02 (9.45), sans théorie générale pondérée. Pas de garantie de simplicité, ni classification d’ordres à rapport fixé, ni algorithme effectif certifié d’énumération (les choix peuvent être non constructifs).
+
+## Nettoyage candidat 132
+21 messages distincts sur 18 emplacements, 10 modules VII. Retrait de trois `change` redondants, trois `ring` jamais exécutés, simplification des séquences signalées (séparation des branches quand nécessaire), retrait d’un argument simp, passage explicite de l’instance Nonempty et préfixage du nom de l’hypothèse hq inutilisée sans la supprimer. Aucun changement de contenu des énoncés ni suppression de déclaration ; seul le nom de ce paramètre change, aucun appel local nommé. Aucun linter désactivé. Le message `Try this` de FiniteAvoidance et l’argument simp de RotorAssembly ont été transmis sans détail ; corrections déduites de leur position et du code, à vérifier par compilation. Les 156 sources antérieures à VII restent intactes. Relecture ciblée, pas de réaudit exhaustif des anciens acquis.
+
+## Suite
+Compiler les modules modifiés séquentiellement, poursuivre les indépendants et lancer une seule fois Verifier.sh --audit après succès. Clôture conditionnée à 1788 noms audités et zéro avertissement projet ; aucune autre transition méthodologique engagée. Confirmer le retour dans une prochaine livraison pertinente. Réexaminer la prochaine orientation scientifique avec l’utilisateur ; aucune approbation anticipée.
+
+## Confirmation reçue le 15 décembre 2026
+Dix cibles réussies puis cinq reconstructions dans le build global de 169 s, 8882 jobs. Audit historique réussi pour 1788 noms, seuls axiomes usuels, aucun avertissement projet. VII clôturée dans son périmètre, un cycle de nettoyage rapporté, sans gain de généralité revendiqué. Temps des seuls avertissements non isolé. Le titre initial décrit la livraison avant ce retour.

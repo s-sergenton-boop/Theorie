@@ -1,0 +1,140 @@
+# Théorèmes — registre scientifique actuel
+
+État formel 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
+
+## Domaines
+- [Fondations et réseaux géométriques](Documentation/Theoremes/Fondations.md) — T01, T02, T03, T04, T05, T06, T08, T09, T11, T12
+- [Algèbre matricielle et arithmétique](Documentation/Theoremes/Algebre-Arithmetique.md) — T07, T08, T09
+- [Ordres des pavages parfaits](Documentation/Theoremes/Ordres.md) — T11, T12, T13, T14
+- [Séparateurs et simplicité](Documentation/Theoremes/Simplicite.md) — T03, T11, T13
+- [Dualité algébrique et géométrique](Documentation/Theoremes/Dualite.md) — T03, T07, T10 (partiel)
+- [Planéité et plongements](Documentation/Theoremes/Planeite.md) — T03 et T10 (partiels)
+
+## Objectifs historiques et état actuel
+
+| ID | Objet | Portée actuelle | Détails |
+|---|---|---|---|
+| T01 | Aire | Aire rectangle = somme des aires, par mesure et par énergie. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T02 | Homothétie | Échelle positive préserve ordre et perfection. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T03 | Réseau polaire | Composantes, projection, scissions et dessins acquis ; normalité complète et identification dessin-carte non établies. | [Dualite](Documentation/Theoremes/Dualite.md) |
+| T04 | Kirchhoff | Conservation locale par composante, flux ±W, courant = côté. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T05 | Laplacien | L=AAᵀ, identité énergétique, inversibilité du réduit sous accès à la frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T06 | Dirichlet | Unicité et existence rationnelle sous hypothèses de frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées et mineurs non principaux différés. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
+| T08 | Commensurabilité | Dimensions, côtés et coordonnées normalisés par H rationnels. | [Fondations](Documentation/Theoremes/Fondations.md) |
+| T09 | Primitivité | Échelle positive primitive unique pour pavage indexé fixé ; bornes et finitude modulo équivalence, sans canonisation. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
+| T10 | Reconstruction | Dualité et complétions acquises ; Reconstruction fermée et critère de perfection acquis en 122b ; caractérisation existentielle à dimensions et ordre fixés validée en 124a ; normalisation générale non établie. | [Dualite](Documentation/Theoremes/Dualite.md) |
+| T11 | Rectangle 32×33 | Ordre 9, parfait, primitif et simple ; minimum non trivial 9. | [Ordres](Documentation/Theoremes/Ordres.md) |
+| T12 | Carré 112×112 | Ordre 21, parfait, primitif et simple (142b) ; minimalité et unicité non acquises. | [Ordres](Documentation/Theoremes/Ordres.md) |
+| T13 | Ordres et classification | Spectres à dimensions libres (≥9 non trivial, ≥10 composé) acquis ; classification et ordres simples supérieurs ouverts. | [Ordres](Documentation/Theoremes/Ordres.md) |
+| T14 | Rapport imposé | Validé en 131b, B02 (9.45) : rapport rationnel équivalent à existence parfaite non triviale, évitement fini et suite disjointe, sous dimensions positives. Ne pas assimiler aux spectres à dimensions libres. | [Ordres](Documentation/Theoremes/Ordres.md) |
+
+## Autres résultats structurants
+- III/III.6 : [caractérisation de la simplicité](Documentation/Theoremes/Simplicite.md), sous perfection et hypothèses explicites ; ne pas oublier toutes les résolutions admissibles ni l’absence de carré de pleine hauteur.
+- IV/V : [dualité](Documentation/Theoremes/Dualite.md), espaces cycles/coupures, complémentation arbres/forêts et scission géométrique.
+- P : [planéité et cartes](Documentation/Theoremes/Planeite.md), clôture du périmètre utile ; pas d’équivalence dessin-carte.
+
+## Lot 126 — validé en 126a
+- Réorientation des arêtes, invariance des potentiels, de la dualité et des pièces indexées ; connexité des réseaux avant complétion sous dualité et distinction des pôles ; reconstruction à partir de cartes marquées sur Option E, connexes, Euler 2 et arêtes polaires non bouclées. Voir [ETUDE-126](Documentation/ETUDES/ETUDE-126.md).
+
+## Lot 129 — validé en 129c
+Composition et certificat rectangulaire, grille, évitement fini et suite disjointe, réduction conditionnelle de T14 au carré unité, arithmétique des rectangles larges. Le théorème ordinaire de pavabilité et de rapport rationnel est inconditionnel sous W,H>0 ; le théorème parfait reste conditionnel. Voir [ETUDE-129](Documentation/ETUDES/ETUDE-129.md).
+
+## Historique
+Registre original intégral (archive locale : `Archives/Avant-transition-01/THEOREMES.md`), incluant anciennes reprises, propositions, preuves papier, confirmations et corrections. Les registres détaillés donnent les renvois par domaine. L’inventaire automatique des constantes est opérationnel depuis 134b ; il ne constitue pas un décompte des résultats mathématiques significatifs.
+
+## Lot 130 — VII.2 et certificat rotor-stator, validé en 130a
+Certificat général par coins ; côtés, coordonnées, recouvrement, ordre et perfection des rectangles larges ; partition du carré paramétré en 15 carrés et 6 rectangles. Pas encore de subdivision du motif ni d’évitement unitaire inconditionnel. Voir [ETUDE-130](Documentation/ETUDES/ETUDE-130.md).
+
+## Lot 131 — VII.3–VII.4 validé en 131b
+Séparation arithmétique des tailles, assemblage rotor-stator parfait, évitement fini par racines polynomiales et borne des pièces insérées. T14 : équivalences inconditionnelles validées entre rapport rationnel, existence parfaite non triviale, évitement et suite disjointe, sous dimensions positives. Voir [ETUDE-131](Documentation/ETUDES/ETUDE-131.md).
+
+## Lot 140 — VIII.1, validé en 140c
+Réseaux unitaires à deux sommets (boucles/parallèles), deux faisceaux en série et instances explicites. Potentiels, conductances, arbres et forêts, réorientation, cas dégénérés : [ETUDE-140](Documentation/ETUDES/ETUDE-140.md). Validation formelle confirmée en 140c, sans avertissement ni divergence.
+
+## Lot 141 — VIII.2, validé en 141d
+32×33 : présentations finies des deux réseaux de niveaux, calculs entiers certifiés, potentiels et conductances, matrices, déterminants, arbres/forêts, dualité polaire et reconstruction indexée. [ETUDE-141](Documentation/ETUDES/ETUDE-141.md). Validation globale confirmée en 141d ; les quatre déterminants réduits sont 64, 66, 66 et 64, les conductances inverses et la reconstruction indexée acquises. La normalisation générale reste ouverte.
+
+## Lot 142 — VIII.3, validé en 142b
+Critère exact de simplicité par couples de pièces de coin, transfert entier et décidabilité ; tests sur bandes unitaires, 32×33 et 112×112. Branche réseaux du 112×112, niveaux, grandeurs électriques, déterminants, dénombrements et reconstruction, simplicité des reconstructions. Voir [ETUDE-142](Documentation/ETUDES/ETUDE-142.md). Tous les nouveaux énoncés validés en 142b ; ni minimalité ni unicité du carré d’ordre 21.
+
+## Lot 143 — VIII.4, validé en 143a
+Certificats exacts de cycles, unicité de rotation sous injectivité du couple sommet-face, cartes marquées des deux pavages et reconstructions sur quotients canoniques ; deux rotations d’un réseau à trois parallèles, Euler 2 et 0. [ETUDE-143](Documentation/ETUDES/ETUDE-143.md). Pas de réalisation topologique ou de normalisation générale.
+
+## Lot 144 — VIII.5, validé en 144a
+Famille large originale : perfection ssi n≥2, PGCD des côtés 1 ou 3 pour n>0, primitivité ssi n non congru à 1 modulo 3 ; présentation horizontale paramétrée n≥2. Exemples 130×79 et 2913×1101 reliés par réindexation à la famille, simplicité, réseaux du premier, dualité et reconstruction. Voir [ETUDE-144](Documentation/ETUDES/ETUDE-144.md). Validation globale 144a confirmée.
+
+## IX.E.1 — validé en 147b
+Arithmétique des comptages arbre/forêt, facteur PGCD, divisibilité par le PGCD des dimensions primitives, multiplicateur des véritables dimensions, exemples. Voir [étude 146](Documentation/ETUDES/ETUDE-146.md). Validation globale 147b.
+
+## IX.E.2 — validé en 147b
+Multiplicateurs des potentiels et des courants ancrés, normalisations tension et courant, système entier à un pôle ; pour un pavage primitif, D fois la source polaire est dans l’image du laplacien entier réduit ssi la largeur primitive divise D. Pas encore de groupe quotient. Voir ETUDE-147.
+
+## IX.E.3 — validé en 148b
+Conoyau entier, caractérisation des multiples nuls par l'image entière, cardinal du conoyau d'une matrice non singulière = valeur absolue de son déterminant. Pour réseau connexe, cardinal du groupe critique ancré = nombre d'arbres. Ordre de la classe polaire = largeur primitive pour réseau compatible ; dans le réseau de niveaux, index de son sous-groupe cyclique = m et k = m PGCD(w,h). Voir ETUDE-148. Smith et indépendance de l'ancrage restent différés ; exemples explicites préparés en 149.
+
+## IX.E.4 — validé en 149
+Index polaire = multiplicateur des dimensions primitives pour toute présentation compatible connexe, notamment composantes. Index un ssi le sous-groupe engendré par la classe polaire est le groupe entier. Exemples 32×33, 112×112, 130×79 : indices 2, 336, 1 dans les deux orientations, ordres des classes = largeurs primitives. Voir ETUDE-149. Non-génération par la classe polaire ne signifie pas non-cyclicité du groupe.
+
+## IX.E.5 — validé en 150a
+Certifications de diagonales de Smith par matrices inversibles explicites ; équivalence linéaire du conoyau entier avec le produit de ZMod des facteurs, réétiquetage par équivalence d'indices et transfert au groupe critique ancré. Facteurs non triviaux : 32×33 horizontal (2,32), vertical (66) ; 112×112 horizontal (37632), vertical (2,18816) ; 130×79 horizontal (130), vertical (79). Voir ETUDE-150. La description est le produit complet (facteurs 1 triviaux), sans théorème général d'existence ou unicité de Smith ni normalisation générale de la classe polaire.
+
+## IX.E.6 — validé en 151a
+Le groupe quotient de K par la classe polaire est invariant, à équivalence Z-linéaire près, par ajout de l'arête polaire ; son cardinal est l'index m dans les présentations primitives. Ordre de la classe polaire du réseau complété = w+h, sous hypothèses de compatibilité et connexité. Formule de coordonnées Smith : résidu du produit de la matrice gauche par le vecteur source réétiqueté. Calcul des coordonnées non triviales pour les six certificats. Voir ETUDE-151.
+
+## IX.E.7 — validé en 152d
+Incidence ancrée entière surjective si tous les sommets atteignent le sol. Le conoyau de son Gram est le quotient des vecteurs entiers d'arêtes par la somme du réseau de cycles et du réseau de coupures. Indépendance de l'ancrage dans le cas connexe, isomorphisme des groupes critiques de deux réseaux incidence-duaux. Trois applications aux complétions certifiées ; pas d'isomorphisme affirmé entre réseaux non complétés.
+
+## T15 — Correspondance structurelle générale des pavages (objectif à long terme)
+
+Établir une correspondance générale entre pavages parfaits simples primitifs, réseaux électriques duaux et cartes combinatoires marquées intrinsèquement admissibles, modulo équivalences explicites.
+
+Cadres et outils de référence : correspondance électrique Brooks–Smith–Stone–Tutte ; théorèmes de Whitney et matroïdes graphiques, réguliers et orientés ; polynôme de Tutte et dualité matroïdale ; formes normales de Smith et de Hermite ; jacobien des graphes, théorie de Baker–Norine et analogue graphique de Riemann–Roch ; accouplements de monodromie et réseaux entiers de cycles et de coupures.
+
+Ambition : une théorie structurelle, combinatoire et arithmétique unifiée des pavages en carrés. IX.G puis IX.H constituent des développements approuvés dans cette direction ; aucune correspondance générale ni admissibilité intrinsèque complète n'est affirmée.
+
+## T16 — Classification effective générale des pavages (objectif à long terme)
+
+Établir une procédure finie, constructive et certifiée de classification exhaustive des pavages parfaits simples primitifs à ordre fixé, modulo équivalences explicites.
+
+Cadres et outils de référence : théorème de 2-isomorphisme de Whitney ; polynôme de Tutte et invariants matroïdaux ; formes normales de Smith et de Hermite ; lemme de Burnside et théorème d'énumération de Pólya ; construction canonique de McKay ; théorie des mineurs de graphes, avec examen préalable des hypothèses des applications de Robertson–Seymour.
+
+Ambition : une théorie classificatoire constructive permettant d'aborder l'exhaustivité, la minimalité, l'unicité et l'existence sous contraintes. T16 est un objectif directeur, non un mandat immédiat de classifier un ordre donné ; aucune canonisation ni exhaustivité générale n'est encore établie.
+
+## IX.G.1 — validé en 154
+Naturalité de l'équivalence du quotient entier des arêtes au groupe critique ; classe du vecteur d'arête envoyée sur la différence des sources de ses extrémités, en particulier sur la classe polaire à un signe près.
+
+## IX.G.2–4 — validé en 155b
+Équivalence marquée exacte, à signe près ou préservant le sous-module engendré ; passage au quotient. La dualité d'incidence à arêtes communes transporte chaque classe d'arête ; lorsque celle-ci joint les pôles, les classes polaires correspondent à un signe près selon les orientations. La complétion par arête inverse conserve le quotient également. Pour deux réseaux originaux à indices communs, incidence-duaux après complétion orientée a→b et d→c, les quotients polaires originaux sont Z-linéairement équivalents ; les classes dans les complétions correspondent par négation. Pas d'indépendance générale de présentation.
+
+## IX.G.5 — validé en 156
+Réduction d'une coordonnée Smith modulo un diviseur, surjective. Si elle annule la classe polaire et si le quotient a le même cardinal que le groupe cible positif, l'application induite est une équivalence. Les deux quotients polaires originaux des trois exemples ont respectivement les structures ZMod 2, ZMod 336, ZMod 1. Signe négatif des classes des complétions dans la convention de VIII.
+
+## IX.G.6 — validé en 157
+Égalité des laplaciens entiers donne équivalence marquée exacte. Réorientation et réindexation des arêtes conservent le laplacien et le quotient polaire. Dualité des complétions sous permutation signée arbitraire préservant l'arête polaire : équivalence des quotients originaux (types d'arêtes éventuellement distincts). Le changement du sol b vers r envoie p(a,b) sur p(a,r)−p(b,r), donc l'échange des pôles donne −p(b,a) et préserve le quotient. Pas d'indépendance vis-à-vis de présentations non reliées par ces opérations.
+
+## IX.G.7 — validé en 158a
+Réindexation bijective des sommets avec transport des deux pôles : équivalence des groupes critiques préservant exactement la classe polaire et équivalence des quotients. Présentation du quotient polaire par le conoyau rectangulaire du laplacien, lignes hors des deux pôles, colonnes hors du sol seulement. La suppression des deux lignes et des deux colonnes n'est pas cette présentation. Ces résultats ne requièrent pas la connexité ; la finitude, en revanche, est acquise sous les hypothèses antérieures.
+
+## Repère architectural 161
+Les identifiants scientifiques sont inchangés. Pour les anciens chemins, consulter Outils/Architecture161.json et [le plan](Documentation/ARCHITECTURE-161.md). Aucun théorème ajouté.
+
+État 161 validé : invariance de la bibliothèque scientifique et de la sélection historique, mêmes 268 modules (chemins remappés), 2792 noms, 4487 constantes. Voir [bilan architectural 162](Documentation/BILANS/BILAN-162.md).
+
+## IX.H.1 — validé en 164a (163)
+Rang graphique d'une famille d'arêtes indexées : rang des colonnes de son incidence rationnelle, égal à |V| moins le nombre de composantes du réseau restreint, sur tout corps. Borne par le cardinal, monotonie, sous-modularité. Nullité = dimension de l'espace des circulations ; indépendance = rang plein en colonnes, équivalente à l'absence de circulation non nulle sur tout corps. Hérédité et augmentation des familles indépendantes. Les axiomes du matroïde fini sont exprimés directement sur Finset E, sans construction du type Matroid de Mathlib ; l'identification aux forêts par ponts et les mineurs seront poursuivis.
+
+## IX.H.1 — validé en 164a (164)
+Extension de toute famille indépendante en une base d’un sur-ensemble fini ; les bases sont les indépendants maximaux, de cardinal égal au rang. Égalité de rang sous inclusion équivalente à conservation des classes de connexité ; une insertion est neutre exactement lorsque ses extrémités sont déjà reliées, sinon augmente le rang d’une unité. Indépendance équivalente à la condition de pont pour chaque arête de la restriction ; bases exactement forêts couvrantes des composantes. Boucles et deux arêtes parallèles incompatibles avec l’indépendance. Proofs via espaces des potentiels et axiomes de rang. Étude 164.
+
+## IX.H.2 — validé en 165d
+Suppressions : rang inchangé ou baisse de un, suivant l’accessibilité des extrémités. Contraction : représentants de l’identification des extrémités, conservation des chemins modulo l’arête, équivalence linéaire des potentiels constants sur composantes. Rang du contracté sur S plus rang de {e} égale rang de S∪{e} dans le réseau original ; boucles traitées sans perte de sommet. Transport vers les indices du véritable mineur, dont la suppression de e est explicite. Indépendance sous contraction d’une non-boucle. Bases du réseau connexe = arbres couvrants du projet, exactement comme familles finies. Voir étude 165.
+
+## IX.H.3–4 — validé en 166a
+Somme de rang sur les parties indexées, Tutte entier bivarié, valeur (1,1) égale au nombre de bases et, sous connexité, d’arbres couvrants ; valeur (2,2) égale à 2^|E|. Formule de suppression-contraction uniforme avec les deux exposants de rang ; loi boucle, pont et arête ordinaire ; transport aux vrais mineurs. Voir étude 166.
+
+## IX.H.5–6 — validé en 168a
+Pour deux réseaux incidence-duaux, r_D(S)+r_G(E)=|S|+r_G(E\S) ; complémentation des bases et échange des corangs et nullités. T_D(X,Y)=T_G(Y,X). Pour un réseau connexe à pôles distincts, T du mineur de suppression polaire en (1,1) compte les arbres originaux, T du mineur contracté en (1,1) compte les forêts à deux racines. Positivité des deux valeurs, rapports de conductance/résistance, échange croisé pour deux complétions duales. Étude 167.
+
+## IX.H.7 — validé en 168a
+Pour 32×33, 112×112, 130×79, valeurs exactes de Tutte en (1,1) sur les complétions et leurs deux mineurs polaires (horizontal et vertical), valeurs (2,2) des réseaux originaux et complétés, échange des variables des polynômes complétés, rapport des valeurs polaires égal à la conductance certifiée. Étude 168.

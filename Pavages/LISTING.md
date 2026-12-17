@@ -1,0 +1,41 @@
+# Pavages — architecture 161
+
+37 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+
+- [Area.lean](Area.lean) — Mesure des carrés et égalité fondamentale des aires.
+- [Basic.lean](Basic.lean) — Définitions fondamentales et cinq premiers théorèmes.
+- [BiggsCounting.lean](BiggsCounting.lean) — classes de jonctions, doubles comptages et identité de Biggs.
+- [Bounds.lean](Bounds.lean) — Bornes géométriques et séparation des carrés.
+- [CriticalLevels.lean](CriticalLevels.lean) — Voisinage régulier des niveaux critiques, conservation globale par hauteur et flux aux deux bords.
+- [CrossingGeometry.lean](CrossingGeometry.lean) — croisements, supports, abscisses de scission.
+- [Equivalence.lean](Equivalence.lean) — Pavages empaquetés, équivalence engendrée par transformations, quotient, invariants et représentant primitif.
+- [Existence.lean](Existence.lean) — Existence d’un rectangle parfait primitif non carré et non trivial.
+- [HorizontalSides.lean](HorizontalSides.lean) — Côtés horizontaux fermés, composantes géométriques, hauteur unique et bords extérieurs.
+- [IncidentComposite.lean](IncidentComposite.lean) — critère de composition à partir de la région incidente propre.
+- [IncidentRegion.lean](IncidentRegion.lean) — compacité, sections pleines aux abscisses critiques, connexité et sous-rectangle.
+- [IncidentSections.lean](IncidentSections.lean) — sélection par incidence, bande des hauteurs, sections pleines régulières.
+- [Integer.lean](Integer.lean) — Dénominateur commun, IsIntegral, existence d’une homothétie entière et conservation de la perfection.
+- [LocalCorners.lean](LocalCorners.lean) — coins indexés, fibres des quadrants, cardinalité et injectivité locale.
+- [LocalJunctions.lean](LocalJunctions.lean) — partition locale et classification numérique des jonctions.
+- [LocalQuadrants.lean](LocalQuadrants.lean) — germes de quadrants, coordonnées critiques, rayon commun, couverture et unicité locales.
+- [LocalRayCounts.lean](LocalRayCounts.lean) — transposition, rayons verticaux, bijection coins/paires de rayons et classification géométrique.
+- [LocalRays.lean](LocalRays.lean) — germes horizontaux, occupation locale et extrémités des supports.
+- [LocalSlices.lean](LocalSlices.lean) — Longueurs sur une partie mesurable de la largeur, sections régulières et équilibre à hauteur intérieure.
+- [OrderSpectrum.lean](OrderSpectrum.lean) — Minimum neuf, extraction, simplicité à neuf, adjonction et ordres parfaits et composés à dimensions libres.
+- [PartialComponents.lean](PartialComponents.lean) — supports horizontaux scindés à certains croisements, affectation des côtés.
+- [PartialCutGeometry.lean](PartialCutGeometry.lean) — Supports et coupures dans les résolutions partielles.
+- [Primitive.lean](Primitive.lean) — PGCD des côtés, existence et unicité du rapport d’homothétie primitif, conservation de la perfection.
+- [RectangleBoundary.lean](RectangleBoundary.lean) — Frontière des sous-rectangles, positions des pièces et géométrie locale.
+- [RectangleCrossings.lean](RectangleCrossings.lean) — Croisements sur les deux verticales d’un sous-rectangle, à hauteur strictement intermédiaire.
+- [RectangularFamilies.lean](RectangularFamilies.lean) — propriétés de la frontière et extérieur des sous-rectangles, préparation du sens inverse.
+- [Reindex.lean](Reindex.lean) — Réindexation bijective ; conservation du PGCD, de la perfection, de la primitivité et de l’intégralité.
+- [Scaling.lean](Scaling.lean) — Homothéties positives, conservation de l’ordre et de la perfection.
+- [Simple.lean](Simple.lean) — Définitions géométriques de simplicité et composition ; ordre composé au moins 3.
+- [Slices.lean](Slices.lean) — Sections horizontales régulières et conservation des longueurs.
+- [SplitComponents.lean](SplitComponents.lean) — construction et comptage des coupures (32).
+- [Symmetry.lean](Symmetry.lean) — Réflexions, rotations et transposition secondaire ; invariance de la perfection et de la primitivité.
+- [TileFamilies.lean](TileFamilies.lean) — géométrie et sections des sous-familles.
+- [TilingFiniteness.lean](TilingFiniteness.lean) — code borné injectif des primitifs indexés, surjection vers les classes d'ordre fixé, finitude et majoration quantitative des deux cardinaux.
+- [Transpose.lean](Transpose.lean) — Réflexion dans la diagonale, échange des dimensions, conservation de la perfection.
+- [Trivial.lean](Trivial.lean) — Construction et caractérisation des pavages d’ordre 1.
+- [VerticalSections.lean](VerticalSections.lean) — abscisses régulières, recouvrement vertical au voisinage d'une hauteur et rencontre des côtés horizontaux.

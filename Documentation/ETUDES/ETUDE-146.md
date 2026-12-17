@@ -1,0 +1,26 @@
+# Étude 146 — IX.E.1 : facteurs des comptages électriques
+
+## Accord et périmètre
+16 décembre 2026 : choix direct de IX.E, théorie arithmétique des invariants électriques, en remplacement de la proposition non engagée de classification à neuf. Accord utilisateur « Très bien allons-y ! » ; suivi du quota de cinq heures. Programme : facteurs des comptages, dénominateurs des potentiels, divisibilités primitives, groupe critique et classe polaire, Smith, dualité et exemples. Règles 116 et 125 inchangées. Aucun changement de technique, d'outils ou de conventions géométriques.
+
+## Sources consultées
+Richard P. Stanley, *Smith normal form in combinatorics*, J. Combin. Theory A 144 (2016), 476–495 ; prépublication du 18 avril 2016, https://math.mit.edu/~rstan/papers/snf_survey.pdf. §2.3, th. 2.4 (PGCD des mineurs et produits des facteurs invariants) ; §3, pp. 3–4 et th. 3.1 (laplacien réduit, arbres, conoyau et groupe critique). Les multigraphes sont admis, les boucles ignorées. La convention d'incidence indexée du projet annule leurs contributions. Ce texte constitue un point de départ pour IX.E.4–5 ; aucune formalisation du groupe dans ce lot. Dino Lorenzini, *Smith normal form and Laplacians*, JCTB 98 (2008), 1271–1300, DOI 10.1016/j.jctb.2008.02.002, résumé repéré ; texte non accessible par la recherche effectuée, donc ne pas en attribuer des théorèmes spécifiques. Les références du corpus (matrice-arbre, forêts et dualité polaire) demeurent valables. API naturelle de Lean : Nat.exists_coprime, Nat.gcd_mul_left, Nat.mul_div_cancel, signatures consultées dans la documentation en ligne, compilation verrouillée restant seule décision formelle.
+
+## Preuves mathématiques
+Posons t=τ(G), f=F(a,b), k=gcd(t,f). Accessibilité aux deux pôles implique f>0 ; accessibilité au seul pôle b implique t>0. Les déterminants intégraux correspondants sont les cardinalités des forêts et arbres par ForestEnumeration ; leur non-nullité découle de DeterminantDirichlet. Donc k>0 si f>0, même si t=0. Décomposition t=k*x, f=k*y avec gcd(x,y)=1, y>0 ; unicité de k par gcd(k*x,k*y)=k*gcd(x,y). Conductance x/y, arbres de la complétion k(x+y) si pôles distincts. Factorisation symétrique aux pôles ; les comptages croisés de PolarTreeDuality impliquent l'égalité de k pour des complétions duales. Ne pas confondre réciprocité des conductances et égalité des facteurs sans dualité des complétions.
+
+Pour une représentation compatible d'un pavage primitif de dimensions naturelles w,h, on dispose déjà de Tiling.height_dvd_det_of_network : h divise la valeur absolue du mineur à deux pôles. Celle-ci vaut f. Écrire f=m*h ; si chaque sommet atteint le bas, f>0 et m>0. La conductance géométrique w/h = t/f donne t=m*w par produit en croix, h>0. Donc k=m*gcd(w,h), et le nombre d'arbres complétés vaut m(w+h). Ceci n'exige ni perfection, ni simplicité, ni plongement. Applications aux niveaux et aux composantes, sans les identifier. Les facteurs peuvent différer entre ces représentations ; leur égalité n'est pas affirmée. Le multiplicateur horizontal des niveaux est f/h, pour la véritable hauteur primitive h>0. Par transposition on a une version verticale ; l'égalité des deux multiplicateurs n'est affirmée ici que si les conditions de dualité croisée sont établies, pas pour des niveaux arbitraires.
+
+Pour tout d>0 naturel, D naturel annule les dénominateurs de tous les côtés divisés par d si et seulement si d divise D. Sens direct déjà démontré pour D signé par dvd_natAbs_of_primitive_ratios ; sens inverse par substitution D=d*k et intégralité des côtés. C'est l'interface arithmétique préalable à IX.E.2. Le cas D=0 est inclus, le plus petit positif vaut d.
+
+## Exemples et perspectives
+32×33 : (t,f)=(64,66) horizontal, inverse vertical, k=2, m=2 ; complétions 130. 112×112 : (37632,37632), k=37632, m=336, complétions 75264. 130×79 : (130,79) et inverse, k=1, m=1, complétions 209. Les résultats utilisent les comptages Lean acquis et arithmétique décidable ; aucun nouvel inventaire des forêts. Le groupe critique et la classe polaire sont différés : dans le conoyau du laplacien réduit, l'ordre de la classe du vecteur source est le dénominateur minimal du potentiel de courant unitaire, sous non-singularité. Si les hauteurs sont entières et les côtés de PGCD 1, ce dénominateur devrait être la largeur primitive ; l'indice m devrait suivre de la cardinalité du conoyau. Ne pas assimiler cette perspective à un résultat formalisé, et distinguer le groupe de la complétion de celui du réseau original.
+
+## Candidat
+3 modules, 33 noms sélectionnés ; 216 modules et 2554 noms au total. Compilation locale Lean non disponible ; trois cibles ciblées, branches indépendantes après ElectricalArithmetic, audit global unique après succès. Pas de suppression de linter. Le lot reste volontairement limité aux interfaces sûres et cohérentes avant le passage aux quotients, sans gonfler artificiellement le nombre de lemmes.
+
+## Retour utilisateur 146
+Compilation des trois cibles et audit historique de 2554 noms réussis ; quatre avertissements de section, rapport non promu. Correction groupée dans 147 ; voir ETUDE-147. Aucun affaiblissement des énoncés.
+
+## Validation 147b
+Les trois modules de 146 sont validés dans le contrôle consolidé 147b, sans les quatre avertissements initiaux.

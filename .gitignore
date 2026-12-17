@@ -1,0 +1,40 @@
+# Lean et Lake
+/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.ilean.hash
+*.trace
+
+# Fichiers temporaires du projet
+/temp/*
+!/temp/LISTING.md
+
+# Archives compressées et sauvegardes locales
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Configuration locale et secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Fichiers propres au poste de travail
+.DS_Store
+Thumbs.db
+/Commande bash de base.txt
+
+# Archives historiques locales
+/Archives/

@@ -1,0 +1,67 @@
+# ETUDES
+
+Documents datés : les chemins nus historiques désignent les fichiers de même nom dans ETUDES/ ou BILANS/, ou les documents de référence à la racine. Leur contenu est conservé tel quel ; les statuts actuels figurent dans THEOREMES et DECISIONS.
+
+- [ETUDE-068.md](ETUDE-068.md) — Quels ordres pour les rectangles parfaits ?.
+- [ETUDE-085.md](ETUDE-085.md) — Étude 085 — Reprise critique après 084b.
+- [ETUDE-086.md](ETUDE-086.md) — Étude 086 — Séparateurs et simplicité : preuve préparatoire.
+- [ETUDE-093.md](ETUDE-093.md) — Étude 093 — Reprise critique et dualité des incidences.
+- [ETUDE-100.md](ETUDE-100.md) — Étude 100 — V.2, configurations locales et dénombrement.
+- [ETUDE-108.md](ETUDE-108.md) — Étude 108 — V.3, coupures scindées.
+- [ETUDE-114.md](ETUDE-114.md) — Étude 114 — Séparateurs, simplicité et planéité.
+- [ETUDE-116.md](ETUDE-116.md) — Étude 116 — Séparations et scissions partielles.
+- [ETUDE-117.md](ETUDE-117.md) — Étude 117 — Composition vers séparation et critères de simplicité.
+- [ETUDE-118.md](ETUDE-118.md) — Étude 118 — Plongements plans des réseaux indexés.
+- [ETUDE-119.md](ETUDE-119.md) — Étude 119 — Cartes combinatoires orientées et dualité d’incidence.
+- [ETUDE-122.md](ETUDE-122.md) — VI : noyau électrique, comptage semi-ouvert et reconstruction fermée, lot validé en 122b.
+- [ETUDE-124.md](ETUDE-124.md) — VI : bornes, rationalité, aller-retour et caractérisation existentielle (validé en 124a).
+- [ETUDE-126.md](ETUDE-126.md) — VI : réorientations, connexité et cartes marquées (validé en 126a).
+- [ETUDE-128-T14.md](ETUDE-128-T14.md) — Réexamen de T14, proposition approuvée.
+- [ETUDE-129.md](ETUDE-129.md) — VII.1 et début VII.2, validés en 129c.
+- [ETUDE-130.md](ETUDE-130.md) — VII.2 et certificat rotor-stator, validés en 130a.
+- [ETUDE-131.md](ETUDE-131.md) — VII.3–VII.4 : rotor parfait, évitement et T14, validés en 131b.
+
+- [ETUDE-140.md](ETUDE-140.md) — VIII.1 : réseaux unitaires élémentaires, validé en 140c.
+
+- [ETUDE-141.md](ETUDE-141.md) — VIII.2 : étude transversale du 32×33, validé en 141d.
+
+- [ETUDE-142.md](ETUDE-142.md) — VIII.3 : critère de simplicité et carré 112×112, validé en 142b.
+
+- [ETUDE-143.md](ETUDE-143.md) — VIII.4 : certificats de cartes et reconstructions canoniques, validé en 143a.
+- [ETUDE-144.md](ETUDE-144.md) — VIII.5 : famille large, primitivité, niveaux et exemples, validé en 144a.
+
+- [ETUDE-146.md](ETUDE-146.md) — IX.E.1 : facteurs électriques, validé en 147b.
+
+- [ETUDE-147.md](ETUDE-147.md) — IX.E.2 : dénominateurs exacts et système polaire entier, validé en 147b.
+
+- [ETUDE-148.md](ETUDE-148.md) — IX.E.3 : groupe critique, classe polaire et index, validé en 148b.
+
+- [ETUDE-149.md](ETUDE-149.md) — IX.E.4 : index dans toute présentation compatible et exemples, validé en 149.
+
+- [ETUDE-150.md](ETUDE-150.md) — IX.E.5 : certificats de Smith et structures critiques, validé en 150a.
+
+- [ETUDE-151.md](ETUDE-151.md) — IX.E.6 : quotient polaire, complétion et coordonnées de Smith, validé en 151a.
+
+- [ETUDE-152.md](ETUDE-152.md) — IX.E.7 : réseaux entiers et dualité des groupes critiques, validé en 152d.
+
+- [ETUDE-154.md](ETUDE-154.md) — IX.G.1 : classes d’arêtes, nouveaux objectifs et programme, validé en 154.
+
+- [ETUDE-155.md](ETUDE-155.md) — IX.G.2–4 : dualité marquée et quotient polaire commun, validé en 155b.
+
+- [ETUDE-156.md](ETUDE-156.md) — IX.G.5 : structures certifiées des quotients polaires, validé en 156.
+
+- [ETUDE-157.md](ETUDE-157.md) — IX.G.6 : invariances signées et changement de sol, validé en 157.
+
+- [ETUDE-158.md](ETUDE-158.md) — IX.G.7 : réindexation des sommets et présentation rectangulaire, validé en 158a.
+
+- [ETUDE-163.md](ETUDE-163.md) — IX.H.1 : rang graphique, nullité, hérédité et augmentation ; candidat.
+
+- [ETUDE-164.md](ETUDE-164.md) — bases, connexité et forêts ; candidat.
+
+- [ETUDE-165.md](ETUDE-165.md) — suppression, contraction, rang des mineurs et bases-arbres, validé 165d.
+
+- [ETUDE-166.md](ETUDE-166.md) — polynôme de Tutte, suppression-contraction, spécialisations ; validé 166a.
+
+- [ETUDE-167.md](ETUDE-167.md) — dualité du rang et de Tutte, mineurs polaires ; validé 168a.
+
+- [ETUDE-168.md](ETUDE-168.md) — spécialisations de Tutte sur trois pavages ; validé 168a.

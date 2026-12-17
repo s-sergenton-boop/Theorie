@@ -1,0 +1,7 @@
+# Bilan 118 — Plongements géométriques
+
+118c validé par le journal transmis : 8 modules, +127 déclarations, build 8845 jobs en 20 s, audit 1323 déclarations, axiomes usuels. Inventaire 137 modules : Pavages 76, Reseaux 59, Topologie 2. 118 et 118b : erreurs d’élaboration/paramètres, choix et transport ; 118c les résout. Aucun changement de dépendances, compilation séquentielle sans nouvel incident mémoire.
+
+PlaneDrawings : arcs simples continus paramétrés sur Icc 0 1, injection sommets, extrémités, intérieurs sans sommets ni intersections entre arêtes différentes. Boucles exclues ; arêtes parallèles conservées. HeightDrawings/TrackLayouts/HorizontalContraction/TrackContraction : construction à partir de pistes, contraction horizontale continue finie, séparation. ExteriorPolarArc : arc simple extérieur, deux sommets sur bords opposés. PartialPlaneDrawings/PolarPlaneDrawings : planéité des réseaux de pavages partiellement scindés et de leur complétion indexée, sans perfection ni simplicité. Aucune affirmation sur les faces ou la dualité topologique.
+
+P.3/P.4 : distinguer permutations des demi-arêtes, plongements, dualité algébrique. La reconstruction VI peut exploiter directement la dualité d’incidence déjà validée en V ; aucune nécessité de présumer le théorème général de Whitney ou de Mac Lane. Ne pas déclarer la correspondance carte/dessin acquise. À clôture de P, évaluation du contexte et de l’opportunité de poursuivre dans la même conversation selon la directive utilisateur.

@@ -1,0 +1,15 @@
+# Étude 157 — IX.G.6 : invariances signées et changement de sol
+
+## Égalité du laplacien et réindexation signée
+Si deux réseaux sur les mêmes sommets ont le même laplacien entier, leurs laplaciens réduits sont égaux au même sol ; l'identité des vecteurs de sommets préserve toutes les classes, notamment la source marquée. L'équivalence marquée induit une équivalence du quotient. La réorientation de n'importe quelle arête change le signe de sa colonne d'incidence mais laisse le Gram invariant (EdgeReorientation.reorient_incidence_product). Réindexer les arêtes par une bijection permute les colonnes : dans le produit de Gram, la somme se transporte par la bijection. Aucun besoin de connexité pour ces invariances.
+
+Considérons désormais des réseaux d'indices E,F, complétés dans les conventions de 155b. Soit e:Option E≃Option F une identification avec e(none)=none, et m:Option E→Bool une réorientation. Si le réseau horizontal complété et le réseau vertical complété, tiré en arrière puis réorienté, sont incidence-duaux, le théorème 155b de dualité marquée s'applique à ces deux réseaux d'indices communs. L'arête none relie toujours les mêmes pôles, éventuellement dans le sens opposé. Le quotient du réseau vertical transformé est équivalent au véritable quotient vertical complété, grâce à l'égalité du laplacien ; les deux équivalences de complétion achèvent la composition. Cette formulation couvre une identification signée des arêtes même quand les types d'indices diffèrent. On ne prétend pas que chaque paire de présentations géométriques soit ainsi reliée.
+
+## Changement de sol
+Pour tout chemin de a vers b, le flot signé entier j satisfait B j=δ_a−δ_b. Dans l'équivalence arêtes/groupe critique ancré en r, la classe de j est envoyée sur p(a,r)−p(b,r), par la naturalité de 154. Au sol b, p(b,b)=0, donc cette même classe est p(a,b). Avec la composition d'équivalences de 152d, le changement de sol b→r transporte p(a,b) sur p(a,r)−p(b,r). En prenant r=a, c'est l'opposée de p(b,a). Le sous-groupe engendré et le quotient sont donc conservés sous échange des pôles. Pour un troisième sol, la différence de sources doit être conservée, et non une seule nouvelle source arbitraire.
+
+## Livraison et suite
+3 modules et 16 noms. Branches changement de sol et transport par laplacien indépendantes. La preuve signée dépend du transport. Aucun certificat ni configuration modifié. Pas de nouvelle attribution bibliographique : compositions de résultats du projet, en particulier 152d,154,155b, et EdgeReorientation. L'accord utilisateur autorise des extensions connexes ; réindexation des sommets et une présentation complémentaire du quotient sont envisagées ensuite avant le bilan IX.G.
+
+## Validation 157
+157 : build global 3122 jobs, 265 modules, 2774 noms historiques, 4442 constantes distinctes, 4467 occurrences, 563 imports, 25 redondances, zéro avertissement, anomalie ou divergence, axiomes usuels. 16 origines multiples, 1 origine externe, 1 différence de corps (nombres inchangés). Rapport promu temp/controle134-bxsjfwfg, sources 42e4b3176c7241f0d8fb6fdd0389dc9c811135ca030b8afa8ac26bf7a0365031.

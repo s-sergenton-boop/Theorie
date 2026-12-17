@@ -1,0 +1,121 @@
+-- Les imports et la liste des modules sont fournis par theorie.py.
+open Lean
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.proofs true
+set_option pp.universes true
+
+private def theorieKind134 (c : ConstantInfo) : String :=
+  match c with
+  | .axiomInfo _ => "axiom"
+  | .thmInfo _ => "theorem"
+  | .defnInfo d => match d.hints with
+    | .abbrev => "abbrev"
+    | _ => "def"
+  | .opaqueInfo _ => "opaque"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .quotInfo _ => "quot"
+
+private def theorieEmit134 (xs : List (String × Json)) : IO Unit := do
+  IO.println ("T134 " ++ (Json.mkObj xs).compress)
+
+-- Normalisation limitée aux préfixes des noms privés produits par Lean.
+private def theorieName161 (s : String) : Name :=
+  (s.splitOn ".").foldl Name.str Name.anonymous
+
+private def theorieNormName161 (pairs : List (Name × Name)) (n : Name) : Name :=
+  match pairs.find? (fun p => p.1 == n) with
+  | some p => p.2
+  | none => match n with
+    | .anonymous => .anonymous
+    | .str p s => .str (theorieNormName161 pairs p) s
+    | .num p k => .num (theorieNormName161 pairs p) k
+
+private partial def theorieNormExpr161 (pairs : List (Name × Name)) (e : Expr) : Expr :=
+  e.replace fun x =>
+    match x with
+    | .const n us => if isPrivateName n then some (.const (theorieNormName161 pairs n) us) else none
+    | .proj n i b => if isPrivateName n then some (.proj (theorieNormName161 pairs n) i (theorieNormExpr161 pairs b)) else none
+    | _ => none
+
+-- Témoin de la normalisation, exécuté avant toute extraction.
+run_meta do
+  let a := theorieName161 "_private.New.Module"
+  let b := theorieName161 "_private.Old.Module"
+  let n := Name.str (Name.num a 0) "witness"
+  let n' := Name.str (Name.num b 0) "witness"
+  unless theorieNormExpr161 [(a,b)] (.const n []) == .const n' [] do
+    throwError "Échec du témoin de normalisation 161"
+
+run_meta do
+  let env ← getEnv
+  let wanted : List String := @@MODULES@@
+  let paths : List (String × String) := @@PRIVATE_MAP@@
+  let pairs := paths.map (fun p => (theorieName161 p.1, theorieName161 p.2))
+  let norm (e : Expr) := if pairs.isEmpty then e else theorieNormExpr161 pairs e
+  let hdr := env.header
+  let mut total := 0
+  let mut axMs := 0
+  let start ← IO.monoMsNow
+  for i in [:hdr.moduleNames.size] do
+    let m := hdr.moduleNames[i]!
+    if wanted.contains m.toString then
+      let some md := hdr.moduleData[i]? | throwError "Missing module data for {m}"
+      let cs := md.constants
+      theorieEmit134 [("module", toJson m.toString), ("count", toJson cs.size)]
+      for c in cs do
+        let n := c.name
+        let owner := match env.getModuleIdxFor? n with
+          | some j => hdr.moduleNames[j]!.toString
+          | none => ""
+        let chosen ← Lean.getConstInfo n
+        let sameType := c.type == chosen.type
+        let sameBody := c.value? true == chosen.value? true
+        let t ← IO.monoMsNow
+        let axs ← Lean.collectAxioms n
+        let mut extra : Array String := #[]
+        if !sameBody || !sameType then
+          let vals : Array Lean.Name := match c.value? true with
+            | some e => e.getUsedConstants
+            | none => #[]
+          for dep in c.type.getUsedConstants ++ vals do
+            let _ ← Lean.getConstInfo dep
+            let xs ← Lean.collectAxioms dep
+            for ax in xs do
+              if !extra.contains ax.toString then
+                extra := extra.push ax.toString
+        axMs := axMs + ((← IO.monoMsNow) - t)
+        let sigText := (← Meta.ppExpr c.type).pretty
+        let doc ← Lean.findDocString? env n false
+        let inst ← Meta.isInstance n
+        let ranges ← Lean.findDeclarationRanges? n
+        let body : Option Lean.Expr := c.value? true
+        let deps : Array String := match body with
+          | some e => e.getUsedConstants.map (fun (x : Lean.Name) => x.toString)
+          | none => #[]
+        theorieEmit134 [
+          ("owner", toJson owner), ("sameType", toJson sameType), ("sameBody", toJson sameBody),
+          ("chosenKind", toJson (theorieKind134 chosen)), ("extra", toJson extra),
+          ("name", toJson n.toString), ("module", toJson m.toString),
+          ("kind", toJson (theorieKind134 c)), ("private", toJson (isPrivateName n)),
+          ("structure", toJson (isStructure env n)), ("instance", toJson inst),
+          ("located", toJson ranges.isSome), ("doc", toJson doc),
+          ("signature", toJson sigText), ("typeHash", toJson (toString (hash c.type))),
+          ("bodyHash", toJson (body.map (fun e => toString (hash e)))),
+          ("normalTypeHash", toJson (toString (hash (norm c.type)))),
+          ("normalBodyHash", toJson (body.map (fun e => toString (hash (norm e))))),
+          ("typeDeps", toJson (c.type.getUsedConstants.map (fun (x : Lean.Name) => x.toString))),
+          ("body", toJson body.isSome), ("bodyDeps", toJson deps),
+          ("axioms", toJson (axs.map (fun (x : Lean.Name) => x.toString)))]
+        total := total + 1
+  let elapsed := (← IO.monoMsNow) - start
+  theorieEmit134 [("end", toJson total), ("loaded", toJson hdr.moduleNames.size),
+    ("elapsedMs", toJson elapsed), ("axiomsMs", toJson axMs)]
+
+
+-- Les commandes historiques retrouvent leurs options d’affichage habituelles.
+set_option pp.universes false
+set_option pp.fullNames false
+set_option pp.proofs false

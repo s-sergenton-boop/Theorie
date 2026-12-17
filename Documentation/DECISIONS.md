@@ -1,0 +1,71 @@
+# Décisions humaines — statut et provenance
+
+État documentaire 127b (confirmation de 127a et correction résiduelle candidate). Dans le tableau historique 121, sauf les deux entrées de transition, les accords sont **rapportés** par les documents antérieurs, non vérifiés dans les conversations originales. Les entrées 122 et 125 sont directes. Une orientation achevée n’est pas un mandat d’extension. Les décisions techniques ordinaires restent déléguées dans le périmètre approuvé.
+
+| Repère | Décision / statut | Provenance |
+|---|---|---|
+| Mission initiale, 12 déc. | Permanente : formaliser les théories pertinentes, réutiliser Mathlib, étudier avant de formaliser ; REPRISE et LISTING, WSL et scripts. | METHODOLOGIE, transcription originale |
+| 026 | 025 non exécutée, suspendue ; ne pas installer. | METHODOLOGIE 026 |
+| après 029 | Permanente : reprise critique et trois validations indépendantes. | METHODOLOGIE |
+| 034, 046 | A puis I approuvées, achevées dans leur périmètre. | THEOREMES historique 034/046/067 |
+| 050, 057–062 | Choix I : frontière quelconque, flot vs courant, pôles distincts/reliés, forêts indexées, bornes et finitude sans canonisation ; poids et mineurs généraux différés. | DEFINITIONS notices 049–065 |
+| 067 | Clôture I ; nouvelle conversation recommandée, pas de nouveau choix approuvé. | METHODOLOGIE 067 |
+| 069–084b | II achevée ; classification à neuf et rapport imposé ouverts. | THEOREMES historique |
+| 087 | III (3.3) approuvée ; 3.5 non approuvée. | METHODOLOGIE 087 |
+| 088 | III.6 suspendue, **remplacée par 115**. | METHODOLOGIE 088 |
+| 089 | Permanente : regrouper étapes et diagnostics si opportun. | METHODOLOGIE 089 |
+| 093b | IV.1–IV.3 approuvées ; géométrie alors différée, reprise avec V. | METHODOLOGIE 093b, BILAN-097 |
+| 098, 109 | V et complétion indexée ; scission indexée par composante et abscisse gauche approuvée ; V achevée. | DEFINITIONS 098/109, BILAN-113 |
+| 115 | Reprise III.6, séparations indexées, résolutions partielles, dessins et cartes ; III.6 achevée en 117b. | METHODOLOGIE 115 |
+| 116 | Permanente : lots 150–200 si pertinent, pas de quota de déclarations ; regrouper les étapes compatibles lorsque pertinent et utile, dans une optique d’optimisation de la conversation et des quotas d’usage ; séquencer, corrections groupées, audit global ; choix substantiels soumis. | METHODOLOGIE 116 |
+| 14 déc. | Évaluer opportunité du changement de conversation, pas de changement automatique. | METHODOLOGIE directive 14 déc. |
+| 120 | Clôture P dans périmètre utile, extensions différées ; nouvelle conversation recommandée. VI proposée seulement. | BILAN-119 (accord conditionné à exécution ; présence du document constatée, conversation non disponible) |
+| 14 déc., mission transition | Directe : diagnostic, réorganisation et protocole ; aucun changement Lean, config, dépendances, caches, vérificateur ni orientation. Étapes 4–15 non autorisées par anticipation. | Texte de mission conservé dans Archives/ |
+| 14 déc., accord | Directe : « J'approuve ta proposition. » Architecture et protocole d’ensemble approuvés ; détails techniques délégués. Aucun accord scientifique sur VI. | Conversation de transition |
+
+| 122, reprise après 121 | Directe : « J'approuve d'engager VI ». Reconstruction algébrique puis géométrique engagée ; pas de normalisation générale, pas de bijection présumée, extensions de P différées. | Conversation de reprise, ETUDE-122 |
+
+| 125 | Accord direct : « J'approuve ce principe » (après approbation explicite de l’objectif sans avertissement à la clôture de chaque grande orientation et de ne pas désactiver les linters pour masquer les avertissements). Traiter immédiatement les avertissements susceptibles d’affecter la validité formelle ; examiner les problèmes de généralité, de structure et de réutilisabilité au cours du développement si pertinent ; suivre et grouper les corrections stylistiques à la clôture de l’orientation. Relecture scientifique, correction groupée, compilation et audit global avant clôture. Viser zéro avertissement propre au projet, sans désactivation des linters ni dégradation des énoncés ou de la lisibilité. Complète 116 ; aucune étape d’EVOLUTIONS engagée. | Conversation de reprise, après retour 124a |
+
+| 127b | Accord direct : « Tu as évidemment mon accord pour cela. » Retirer la mention systématique de 025 de REPRISE ; conserver la décision 026 et la traçabilité historique, sans réactiver l’ancienne implantation. La certification de la simplicité des pavages particuliers demeure une question ouverte, à réexaminer selon les acquis actuels. | Conversation de reprise, après 127a |
+
+| 128–129 | Accord direct : « Très bien, j'approuve cette orientation. Je te fais confiance pour bien optimiser cette conversation durant cette orientation. » VII — composition et existence à rapport rationnel imposé, viser B02 (9.45) sous forme d’évitement fini et suite de pavages parfaits non triviaux aux tailles disjointes. Simplicité à rapport fixé, classification et réseaux pondérés généraux hors périmètre. Regrouper confirmation 127b et développement, appliquer 116 et 125 sans multiplication des règles. | Conversation de reprise, ETUDE-128-T14, ETUDE-129 |
+
+## Arbitrages scientifiques toujours ouverts
+VI : noyau 122b, caractérisation existentielle 124a, réorientations et cartes marquées 126a validés dans leur périmètre. VI achevée en 127b, compilation, audit et zéro avertissement projet confirmés. L’identification des réseaux initiaux et la normalisation générale restent ouvertes et hors du premier périmètre. VII approuvée ; T14 validé en 131b, VII clôturée en 132 ; 3.5 classification à neuf non approuvée ; simplicité du 32×33 acquise ; certification générale encore ouverte ; simplicité/minimalité du carré 21 non établies. Correspondance dessin-carte, critères Whitney/Mac Lane, classification surfaces, dessins avec boucles, poids, mineurs non principaux, réponse frontière générale et canonisation différés. Ne pas traiter une piste comme résultat.
+
+Sources : [méthodologie actuelle](../METHODOLOGIE.md), méthodologie historique (archive locale : `Archives/Avant-transition-01/METHODOLOGIE.md`), définitions historiques (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`), théorèmes historiques (archive locale : `Archives/Avant-transition-01/THEOREMES.md`), [BILAN-119](BILANS/BILAN-119.md).
+
+## 15 décembre 2026 · après diagnostic 133
+Accord direct sur l’architecture et le déroulement de la deuxième transition. Inventaire Lean, consultation Python, comparaison des audits, cartographie et mesures, essais progressifs d’imports. Préserver les règles 116 et 125, versions, dépendances et contenu mathématique. Présenter la comparaison avant toute suppression générale des directives. VII clôturée au retour 132.
+
+## 15 décembre 2026 · reprise 139
+Accord direct : « J'approuve l'orientation VIII ». Exemples mathématiques explicites et intégration des théories générales, avec réseaux élémentaires, 32×33, certification de simplicité, cartes/reconstruction et familles larges. Les priorités internes sont adaptables. Les orientations VI et VII restent clôturées ; 116 et 125 inchangées ; aucune nouvelle transition méthodologique, normalisation générale, classification ou extension pondérée approuvée par anticipation. Diagnostic 139 concordant ; état formel 138. Voir [étude 140](ETUDES/ETUDE-140.md), premier lot candidat. Les mentions historiques de nettoyage 132 et de simplicité des exemples restent datées : 132 et 138 validés, 32×33 déjà simple dans Lean, 112×112 non certifié simple dans Lean à ce stade.
+
+### Rappel utilisateur à la validation 140c
+« Je suis d'accord avec toi, il faut appliquer la règle 125 de manière souple. Je te rappelle également qu'il existe la règle 116, qui permet une meilleure optimisation de la conversation. » Application dans le cadre des formulations existantes : lot 141 regroupé, builds séquentiels, poursuite des branches indépendantes en cas d'échec, contrôle global unique après succès. Pas de nouvelle règle ni modification de 116/125.
+
+## 16 décembre 2026 — validation 144a et bilan 145
+VIII validée formellement. Rappel : simplicité du 112×112 et critère de coins acquis en 142b ; minimalité et unicité non prouvées. Le bilan 145 est documentaire. L’utilisateur demande de préserver la qualité en mode Moyen, sans recherche sur les quotas. Aucun accord sur la classification à neuf ni sur une nouvelle transition ; proposition à discuter.
+
+## 16 décembre 2026 — IX.E
+Choix direct utilisateur : théorie arithmétique des invariants électriques, facteurs k et m, dénominateurs, mineurs, groupe critique et Smith. Accord « Très bien allons-y ! ». La classification à neuf demeure non engagée. Optimiser 116, prendre en compte le quota communiqué ; aucune modification des règles ou des versions.
+
+## Reprise après 153 — T15, T16, IX.G et IX.H
+Accord direct : « J'approuve [...] T15 et T16 à intégrer au projet [...] la nouvelle bibliographie sous réserve que ces ouvrages n'aient pas déjà été référencés [...] les orientations IX.G comme orientation immédiate, puis enchaîner sur IX.H. » T15/T16 sont objectifs à long terme. IX.G d'abord (quotient d'arêtes, marqué, dualité polaire, quotient commun, exemples, invariances), puis IX.H (rang et indépendance, suppression/contraction, Tutte, dualité, spécialisations et exemples). Les identifications signées préservent l'arête polaire ; invariance entre orientations distincte de l'indépendance générale de présentation. Pas de classification exhaustive ni de changement méthodologique engagé par anticipation. Règles 116/125 inchangées.
+
+## Validation 156 — latitude d'extension de IX.G
+Accord direct : « Tu peux élargir IX.G si tu penses que certains résultats proches et/ou connexes qui complètent ou prolonge efficacement cette orientation peuvent être intégrés dès maintenant, n'hésite pas. » Développements connexes autorisés dans IX.G ; IX.H ensuite. Ne pas engager T15/T16 au-delà d'étapes justifiées, ni changer les règles ou la configuration.
+
+## 161 — Réorganisation avant IX.H
+Affectation approuvée ; sauvegarde complète confirmée. Lot 160 suspendu jusqu’au bilan architectural. Aucune modification scientifique.
+
+161 validée par le contrôle consolidé communiqué par l’utilisateur. Clôture documentaire 162 ; IX.H reste l’orientation approuvée à engager ensuite, en adaptant les imports et chemins du candidat 160 non installé.
+
+## Rappel 116 au retour 164a
+L’utilisateur demande explicitement de regrouper plusieurs étapes lorsque pertinent et utile pour optimiser conversation et quota. La formulation de la ligne 116 explicite ce rappel, sans changer l’objectif indicatif ni la règle 125, ni introduire un seuil obligatoire de déclaration. Le regroupement demeure fondé sur la cohérence scientifique et les dépendances.
+
+Formulation explicitement approuvée par l’utilisateur au retour du lot 165.
+
+## 169 — Clôture IX.H
+Orientation IX.H approuvée après IX.G, réalisée et validée par le retour 168a. Les commandes Bash doivent accompagner systématiquement les livraisons (rappel direct au retour 166a). Le bilan 169 ne vaut pas approbation d’une nouvelle orientation ; choix substantiels soumis à l’utilisateur.

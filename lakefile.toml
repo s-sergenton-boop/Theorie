@@ -1,0 +1,41 @@
+name = "theorie"
+version = "0.1.0"
+defaultTargets = ["Fondations", "Graphes", "Reseaux", "Pavages", "Interfaces", "Constructions", "Exemples", "Certification"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Fondations"
+globs = ["Fondations.+"]
+
+[[lean_lib]]
+name = "Graphes"
+globs = ["Graphes.+"]
+
+[[lean_lib]]
+name = "Reseaux"
+globs = ["Reseaux.+"]
+
+[[lean_lib]]
+name = "Pavages"
+globs = ["Pavages.+"]
+
+[[lean_lib]]
+name = "Interfaces"
+globs = ["Interfaces.+"]
+
+[[lean_lib]]
+name = "Constructions"
+globs = ["Constructions.+"]
+
+[[lean_lib]]
+name = "Exemples"
+globs = ["Exemples.+"]
+
+[[lean_lib]]
+name = "Certification"
+globs = ["Certification.+"]
+

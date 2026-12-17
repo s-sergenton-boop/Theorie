@@ -1,0 +1,16 @@
+# Fondations — architecture 161
+
+12 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+
+- [CauchyBinet.lean](CauchyBinet.lean) — énumération de référence des sous-ensembles de cardinal fixé ; regroupement des injections par image et permutations ; formule rectangulaire de Cauchy-Binet sur anneau commutatif.
+- [CauchyBinetExpansion.lean](CauchyBinetExpansion.lean) — développement du déterminant d'un produit rectangulaire par fonctions d'indexation ; annulation pour colonnes répétées, somme restreinte aux fonctions injectives ; anneau commutatif, types finis quelconques.
+- [CauchyBinetGram.lean](CauchyBinetGram.lean) — formule de Gram en carrés de mineurs, puis en déterminants de Gram des restrictions de colonnes aux sous-types (anneau commutatif).
+- [HorizontalSegments.lean](HorizontalSegments.lean) — Compacts connexes du plan à hauteurs finies et unions des composantes de segments horizontaux.
+- [IncidenceCokernel.lean](IncidenceCokernel.lean) — conoyau de Gram (2 noms).
+- [IntegerCokernelReindex.lean](IntegerCokernelReindex.lean) — invariance par réétiquetage (1 nom).
+- [IntegerMatrixCokernel.lean](IntegerMatrixCokernel.lean) — quotient, classe, multiples nuls et index cyclique (6 noms).
+- [IntegerMatrixCokernelCard.lean](IntegerMatrixCokernelCard.lean) — déterminant et cardinal du quotient (3 noms).
+- [IntegerPolarQuotient.lean](IntegerPolarQuotient.lean) — quotient par classe distinguée et stabilité par mise à jour (6 noms).
+- [IntegerSystems.lean](IntegerSystems.lean) — changement d’anneau pour la comatrice appliquée à un système linéaire ; divisibilité des dénominateurs rationnels et de leur PPCM par le déterminant entier absolu. Indépendant de la structure Network.
+- [IntersectionGraph.lean](IntersectionGraph.lean) — graphe d’intersection, composantes des unions finies de fermés connexes.
+- [MarkedIntegerQuotients.lean](MarkedIntegerQuotients.lean) — conservation exacte, signée, de sous-module et quotient (7 noms).

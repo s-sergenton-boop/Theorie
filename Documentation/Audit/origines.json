@@ -1,0 +1,281 @@
+{
+ "Submodule.quotEquivOfEq.congr_simp": {
+  "bodies": [
+   true
+  ],
+  "modules": [
+   "Reseaux.GroupesCritiques.CriticalEdgeClasses"
+  ],
+  "owner": "Mathlib.RingTheory.TensorProduct.Quotient",
+  "types": [
+   true
+  ]
+ },
+ "Theorie.Pavages.Square.area.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Pavages.Area",
+   "Pavages.Bounds"
+  ],
+  "owner": "Pavages.Area",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.Square.carrier.eq_1": {
+  "bodies": [
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Pavages.IncidentRegion",
+   "Pavages.OrderSpectrum",
+   "Pavages.Trivial"
+  ],
+  "owner": "Pavages.OrderSpectrum",
+  "types": [
+   true,
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.Square.mk.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Interfaces.PolarRoundTrip",
+   "Pavages.OrderSpectrum"
+  ],
+  "owner": "Interfaces.PolarRoundTrip",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.cornerBox.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Constructions.RotorStencil",
+   "Constructions.WideRectangleLayout"
+  ],
+  "owner": "Constructions.WideRectangleLayout",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.rectangle.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Pavages.OrderSpectrum",
+   "Pavages.Trivial"
+  ],
+  "owner": "Pavages.OrderSpectrum",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.translatedRectangle.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Pavages.IncidentComposite",
+   "Pavages.OrderSpectrum"
+  ],
+  "owner": "Pavages.OrderSpectrum",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.wideA.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.wideB.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.widePair.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.widePair.eq_2": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.widePair.eq_def": {
+  "bodies": [
+   false,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.CriticalGroup.congr_simp": {
+  "bodies": [
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Carre112x112.Example112x112CriticalGroup",
+   "Exemples.Rectangle130x79.WideExample2CriticalGroup",
+   "Exemples.Rectangle32x33.Example32x33CriticalGroup"
+  ],
+  "owner": "Exemples.Carre112x112.Example112x112CriticalGroup",
+  "types": [
+   true,
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.current.eq_1": {
+  "bodies": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Graphes.Projection",
+   "Graphes.SimpleSupport",
+   "Interfaces.ComponentNetwork",
+   "Interfaces.Rational",
+   "Reseaux.DeterminantDirichlet",
+   "Reseaux.EffectiveResistanceProperties",
+   "Reseaux.PotentialBounds"
+  ],
+  "owner": "Interfaces.Rational",
+  "types": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.divergence.eq_1": {
+  "bodies": [
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Interfaces.ComponentKirchhoff",
+   "Interfaces.LevelNetwork",
+   "Reseaux.Energy"
+  ],
+  "owner": "Interfaces.LevelNetwork",
+  "types": [
+   true,
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.treeForestFactor.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.ElectricalArithmeticExamples",
+   "Interfaces.PrimitiveElectricalArithmetic"
+  ],
+  "owner": "Exemples.ElectricalArithmeticExamples",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.groundedSource.congr_simp": {
+  "bodies": [
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.GroupesCritiques.CriticalEdgeClasses",
+   "Reseaux.GroupesCritiques.ReversePolarCompletion",
+   "Reseaux.GroupesCritiques.SmithCoordinates"
+  ],
+  "owner": "Reseaux.GroupesCritiques.SmithCoordinates",
+  "types": [
+   true,
+   true,
+   true
+  ]
+ }
+}
