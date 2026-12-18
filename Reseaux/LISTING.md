@@ -1,6 +1,6 @@
 # Reseaux — architecture 161
 
-48 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+65 modules directement présents (IX.I validée en 182c). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [GroupesCritiques/](GroupesCritiques/LISTING.md)
 - [Basic.lean](Basic.lean) — réseaux indexés par leurs arêtes, courant et divergence.
@@ -53,3 +53,42 @@
 
 ## IX.H.6 — validé en 168a
 - [PolarTutte.lean](PolarTutte.lean) — polarisation et rang, valeurs des mineurs, positivité, conductance/résistance, échange des valeurs sous dualité.
+
+## IX.I.1 — validation ciblée 171a
+- [TransferCoefficients.lean](TransferCoefficients.lean) — sources signées, coefficients croisés, transpedances, réciprocité, changement de sol, relations électriques. 39 déclarations, build et axiomes ciblés réussis.
+
+## IX.I.1–2 — validation ciblée 172b
+- [TransferForms.lean](TransferForms.lean) — formes bilinéaires et sources générales équilibrées, positivité, identités entières.
+- [ElectricalRankOne.lean](ElectricalRankOne.lean) — mises à jour des laplaciens et coefficients, adjonction/suppression, divisibilité entière.
+
+## IX.I.2 — validation ciblée 173a
+- [TransferContraction.lean](TransferContraction.lean) — contraction indexée, transformation des coefficients et monotonie quantitative.
+
+## IX.I.2–3 — validation ciblée 174a/174b
+- [IntegerTransferMinors.lean](IntegerTransferMinors.lean) — comptages des arbres des mineurs, transformations entières, identification de paire.
+- [CurrentReduction.lean](CurrentReduction.lean) — courants complets, PGCD intrinsèque et divisibilité des dimensions complètes.
+
+## IX.I.4 — validation ciblée 176
+- [ReductionDivisibility.lean](ReductionDivisibility.lean) — divisibilité du PGCD des courants, dimensions réduites et irréductibilité.
+
+## IX.I.4 — validation ciblée 177a
+- [ReductionPerfectionArithmetic.lean](ReductionPerfectionArithmetic.lean) — lemme des facteurs premiers communs (6.17).
+- [ReductionPolarTransformations.lean](ReductionPolarTransformations.lean) — invariance sous adjonction polaire, réduction avec courant nul et suppression connexe.
+
+## IX.I.4 — validation ciblée 178a
+- [TransferCutBounds.lean](TransferCutBounds.lean) — flux absolu des coupures de seuil, borne stricte et positivité des différences de transfert.
+
+## IX.I.4 — validation ciblée 179
+- [ImperfectionCutStructure.lean](ImperfectionCutStructure.lean) — exclusion des coupures triviales dans la complétion polaire.
+- [ImperfectionTransferArithmetic.lean](ImperfectionTransferArithmetic.lean) — inégalité de PGCD pour une adjonction polaire, B02 6.19.
+
+## IX.I.4 — validation ciblée 180a/b
+- [ImperfectionReorientation.lean](ImperfectionReorientation.lean) — invariance des transpedances, magnitudes et réduction.
+- [ImperfectionReduction.lean](ImperfectionReduction.lean) — B02 6.16, 6.20 et 6.21 qualifié.
+
+## IX.I.4 — validation ciblée 181a
+- [PerfectionCurrentInterface.lean](PerfectionCurrentInterface.lean) — transfert de l'injectivité entière aux courants effectifs, potentiel commun mis à l'échelle.
+
+## IX.I — compléments validés 182b/c
+- [ReductionNormalization.lean](ReductionNormalization.lean) — unicité du multiplicateur de la normalisation primitive.
+- [TransferRegression.lean](TransferRegression.lean) — contrôles exacts sur réseaux élémentaires, dont triangle de complexité première et imperfection triviale.

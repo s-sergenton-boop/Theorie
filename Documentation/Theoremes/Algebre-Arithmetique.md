@@ -229,3 +229,44 @@ Rangs duaux et échange des variables de Tutte par complémentation ; comptages 
 
 ## IX.H.7 — validé en 168a
 Spécialisations exactes de Tutte dans les trois exemples : valeurs polaires (1,1), valeurs (2,2), dualité bivariée, conductance.
+
+## IX.I.1 — validation ciblée 171a
+39 déclarations : sources signées, coefficients croisés sur corps, transpedances entières, réciprocité, inversion et composition des couples, formule des quatre diagonales, relation par Cramer et changement de coefficients. Sous connexité, indépendance du sol en Q/R/Z, potentiel de divergence prescrite, identification avec courant unitaire et résistance effective. Diagonale entière = nombre de forêts à deux racines pour pôles distincts ; transpedance = nombre d'arbres fois coefficient rationnel/réel (via changement de coefficients). Voir [étude 171](../ETUDES/ETUDE-171.md) et module TransferCoefficients. Compilation ciblée et axiomes usuels contrôlés, audit global différé.
+
+## IX.I.1–2 — validation ciblée 172b ; candidat 173
+47 déclarations du lot 172 compilées et contrôlées : formes, positivité, transpedances, rang un, adjonction/suppression, divisibilité. Candidat 173 : transformation par contraction et loi quantitative de Rayleigh (de Jong–Shokrieh 2022, th. 8.2, spécialisation aux couples, étude 173).
+
+## IX.I.2 — 173a validé ciblé ; IX.I.2–3, candidat 174
+Neuf déclarations de contraction/Rayleigh validées ciblées. Complément candidat : comptages des mineurs, transformations entières, réduction comme PGCD des courants et divisibilité des dimensions complètes.
+
+## IX.I.3 — 174a validé partiellement ; candidat 175
+CurrentReduction, 10 déclarations validées ciblées (PGCD, positivité, normalisation, divisibilité des deux dimensions). 174b : correctif syntaxique de la contraction entière, à valider. Candidat 175 : caractérisation des dénominateurs et identification réduction/index polaire, relations aux dimensions primitives.
+
+## IX.I.4 — candidat 176
+174b et 175 validés ciblés (15 déclarations). Candidat 176 : B02 6.12–6.15, k|m², gcd(w,h)|m, côté réduit carré divisant m, irréductibilité équivalente à k=1 ; somme H+V première impliquant m=1, non perfection à elle seule. Interfaces aux pavages primitifs. Voir étude 176. 6.16, 6.20–6.21 (perfection) restent ouverts.
+
+## IX.I.4 — validation ciblée 176, candidat 177
+176 : 10 déclarations validées ciblées. 177 : B02 (6.11) qualifié, (6.17), invariance des transpedances de source polaire et arithmétique finale de (6.16). Borne stricte et structure des imperfections non triviales à établir.
+
+## IX.I.4 — validation ciblée 177a, candidat 178
+177 : 8 déclarations validées ciblées. 178 : estimation stricte de transfert sous hypothèse intermédiaire de troisième arête dans la coupure, par bilan de seuil et positivité des contributions ; choix de la différence positive par la forme bilinéaire. Lien avec l'exclusion des imperfections triviales restant à établir.
+
+## IX.I.4 — 178 : build et axiomes réussis, correctif 178a ; candidat 179
+178 : 5 déclarations, un avertissement de variable de section ; correctif ciblé à valider. Candidat 179 : exclusion structurelle des coupures triviales, borne puis inégalité de PGCD de B02 (6.19) pour une adjonction, courants signés égaux. Voir étude 179.
+
+## IX.I.4 — validation ciblée 178a/179, candidat 180
+178a/179 : 16 déclarations validées ciblées. 180 : répétition de l'adjonction, réduction issue d'une imperfection non triviale (6.16), injectivité des magnitudes actives (6.20 et 6.21 qualifié). Orientation et coupures invariantes. Passage géométrique à examiner.
+
+## IX.I.4 — 180a, correctif 180b, candidat 181
+180a : 7 déclarations validées ciblées, 5 autres compilées avec axiomes usuels (avertissements de binders, correctif 180b). B02 6.16, 6.20 et 6.21 qualifié compilés. 181 : injectivité électrique effective et perfection des pavages reconstruits ou présentés par réseau compatible. Audit global différé.
+
+## IX.I — validation ciblée 180b, 181a partiel, candidat 182
+180b : 5 validées ciblées, 181a : 2 validées ciblées ; correctif 181b sur la dernière preuve géométrique. Candidat 182 : unicité du multiplicateur primitif, interface compatible générique, tests élémentaires exacts de l'étude 170. Clôture conditionnée au bilan et à l'audit global.
+
+## IX.I — état global validé 182c
+181b : 3 déclarations (perfection géométrique) ; 182 : 1 (présentation
+compatible), 182b : 1 (unicité de normalisation), 182c : 7 (certificats
+élémentaires). Toutes validées sans avertissement. 180 noms supplémentaires
+depuis 169 ; build et audit globaux réussis, contrôle consolidé temp/controle134-966pgnbx/rapport.json.
+Les titres candidats antérieurs constituent la chronologie des études,
+non des travaux ouverts. [Bilan 183](../BILANS/BILAN-183.md).

@@ -29,7 +29,7 @@ def state():
         outils=group([P('Outils/theorie.py'),P('Outils/Inspection.lean.in'),P('Outils/Architecture161.json'),P('Outils/Migration161.py')]),
         documents=group(p for d in ['.',*dirs,'Outils','Documentation'] for p in (P(d).rglob('*.md') if d!='.' else P(d).glob('*.md'))))
 def locked():
-    require(group(technical)=='5d58da1616014556dfdd14c5ef7ffd89e3f71e63a34c7ffd41fb6982848f3469','configuration ou Verifier.sh différent du verrou 161')
+    require(group(technical)=='68cb4f41f2bcf29e95977acc2f7b7a3f175569f30983a29145039880cb0d7cde','configuration ou Verifier.sh différent du verrou 161')
     libs={}
     base=P('.lake/packages')
     for pkg in load('lake-manifest.json')['packages']:

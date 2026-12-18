@@ -11,3 +11,5 @@
 - [REPRISE-159.md](REPRISE-159.md) — reprise historique conservée à l’identique ; chemins relatifs à l’ancienne racine.
 
 - [Audit consolidé](Audit/LISTING.md) — inventaire et rapport de référence.
+
+- [Programme prévisionnel IX.I–IX.L](PROGRAMME-IX-I-L.md) — ordre approuvé, périmètres à préciser ; formalisation soumise à réexamen.

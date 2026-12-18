@@ -47,3 +47,10 @@ Pour trouver une signature, employer par exemple `python3 Outils/theorie.py cher
 - Après échec post-installation, reprendre via python3 Outils/Migration161.py ; ne pas promouvoir avec le contrôle ordinaire avant résolution.
 
 161 validée : comparaison complète dans temp/controle134-y8vg115v/migration161.json ; référence renforcée temp/migration161-rxgplalv. Le contrôle ordinaire reprend après promotion, sans relancer la migration. Les rapports historiques restent intacts. Les empreintes normalisées sont des empreintes structurelles, pas une preuve cryptographique de l’identité des expressions.
+
+## 183a — Verrou de publication actualisé
+Sur approbation explicite, seule la constante d'empreinte du verrou
+dans theorie.py est actualisée, à la suite de la divergence de
+.gitignore exactement démontrée par l'empreinte d'archive. Aucune
+modification des vérifications, tests, inspections ou critères de
+promotion. Empreintes complètes et justification : [Bilan 183](../Documentation/BILANS/BILAN-183.md).

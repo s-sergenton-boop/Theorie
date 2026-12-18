@@ -1,6 +1,6 @@
 # Interfaces — architecture 161
 
-50 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+54 modules directement présents (IX.I validée en 182c). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [ComponentBounds.lean](ComponentBounds.lean) — support simple des composantes, voisins de hauteur supérieure/inférieure, frontière à deux hauteurs.
 - [ComponentDeterminant.lean](ComponentDeterminant.lean) — déterminant réduit des composantes, non-nullité et divisibilité primitive ; PGCD avec le déterminant des niveaux, hauteur et largeur transposée.
@@ -52,3 +52,15 @@
 - [SplitDuality.lean](SplitDuality.lean) — complétions, orthogonalité, dualité et déterminants (6).
 - [SplitIncidence.lean](SplitIncidence.lean) — produit signé et contributions polaires (25).
 - [SplitNetwork.lean](SplitNetwork.lean) — réseau, projection, pôles et connexité (17).
+
+## IX.I.3 — validation ciblée 175
+- [PrimitiveCurrentReduction.lean](PrimitiveCurrentReduction.lean) — identification du PGCD des courants avec le multiplicateur des dimensions primitives.
+
+## IX.I.4 — validation ciblée 176
+- [PrimitiveReductionDivisibility.lean](PrimitiveReductionDivisibility.lean) — divisibilité du PGCD des dimensions primitives et du côté d'un carré.
+
+## IX.I.4 — validation ciblée 181b
+- [PerfectionArithmetic.lean](PerfectionArithmetic.lean) — critères arithmétiques de perfection pour la reconstruction et les présentations compatibles.
+
+## IX.I — complément validé 182
+- [PrimitiveReductionCompatible.lean](PrimitiveReductionCompatible.lean) — dimensions et réduction dans toute présentation compatible primitive.

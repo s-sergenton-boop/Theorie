@@ -1,0 +1,86 @@
+# Programme scientifique prévisionnel — orientations IX.I à IX.L
+
+Accord direct de l'utilisateur, après reprise critique de l'état scientifique 169
+(commit scientifique 99b5fdcba2a97176b92e68c3793951311443864e).
+Les quatre orientations suivantes sont approuvées dans cet ordre. Les seize
+étapes sont prévisionnelles : leur périmètre sera précisé par l'étude des
+publications scientifiques originales, des acquis de Théorie et de Mathlib.
+
+## IX.I — Théorie algébrique des coefficients de transfert et arithmétique des réseaux électriques
+
+### IX.I.1 — Théorie des coefficients de transfert
+Transpedances de Brooks–Smith–Stone–Tutte, formes bilinéaires associées aux laplaciens réduits, réciprocité de Maxwell, identités de composition, relations avec les résistances effectives et indépendance du sommet de référence.
+
+### IX.I.2 — Transformations électriques
+Identités de Sherman–Morrison et de Woodbury, complément de Schur, transformations des coefficients de transfert et des résistances effectives lors de l'adjonction, de la suppression et de la contraction d'arêtes.
+
+### IX.I.3 — Arithmétique de la réduction électrique
+Théorie de la réduction des courants entiers de Brooks–Smith–Stone–Tutte, relations entre PGCD, dimensions primitives, déterminants, cofacteurs et invariants des groupes critiques marqués.
+
+### IX.I.4 — Arithmétique de la perfection
+Théorèmes 6.12, 6.15 et 6.16 et corollaires 6.20 et 6.21 de Brooks–Smith–Stone–Tutte (1940), conditions de divisibilité, imperfections électriques et critères arithmétiques de perfection des rectangles et des carrés.
+
+## IX.J — Théorie des réseaux pondérés et généralisation du théorème de la matrice-arbre
+
+### IX.J.1 — Théorie des réseaux électriques pondérés
+Matrices d'incidence et laplaciens pondérés, lois de Kirchhoff, principes de Dirichlet et de Thomson, conductances et résistances effectives pondérées.
+
+### IX.J.2 — Théorie pondérée des arbres et des forêts
+Théorème pondéré de la matrice-arbre de Kirchhoff, formule de Cauchy–Binet, polynômes générateurs multivariés des arbres couvrants et des forêts enracinées, relations avec les polynômes de bases des matroïdes graphiques.
+
+### IX.J.3 — Théorème général de la matrice-arbre
+Théorème de tous les mineurs de Chaiken, interprétation combinatoire des mineurs principaux et non principaux des laplaciens, correspondances entre ensembles de racines, permutations et sommes signées de forêts.
+
+### IX.J.4 — Théorème des courants de transfert
+Théorème de Burton–Pemantle, matrices de projection sur les espaces de coupures, identités déterminantales de dénombrement des arbres couvrants contenant des familles d'arêtes prescrites et généralisations pondérées.
+
+## IX.K — Théorie des réseaux euclidiens entiers, des groupes discriminants et des Jacobiens des graphes
+
+### IX.K.1 — Théorie métrique des réseaux entiers
+Réseaux euclidiens entiers de cycles et de coupures de Bacher–de la Harpe–Nagnibeda, bases fondamentales, matrices de Gram, orthogonalité, déterminants et covolumes.
+
+### IX.K.2 — Caractérisations métriques des graphes
+Théorèmes de Bacher–de la Harpe–Nagnibeda relatifs à la bipartition, au caractère eulérien, à la maille, à la connexité par arêtes, à la non-séparabilité et à l'indécomposabilité orthogonale des réseaux entiers.
+
+### IX.K.3 — Théorie des groupes discriminants
+Réseaux duaux, groupes discriminants, formes bilinéaires finies, relations entre réseaux de cycles et de coupures, identification avec les groupes critiques et comportement sous dualité.
+
+### IX.K.4 — Jacobien et accouplement de monodromie
+Théorie des diviseurs et du Jacobien des graphes, accouplement de monodromie étudié par Shokrieh, symétrie, bilinéarité, non-dégénérescence, expressions par les inverses du laplacien et relations avec les classes polaires.
+
+## IX.L — Théorie structurelle des matroïdes graphiques et théorèmes de reconstruction
+
+### IX.L.1 — Isomorphismes et connexité des matroïdes
+Théorie des isomorphismes de matroïdes graphiques, circuits et cocircuits, séparations, connexité matroïdale et relations avec les propriétés de connexité des graphes, suivant notamment Whitney et Oxley.
+
+### IX.L.2 — Théorème de 2-isomorphie de Whitney
+Identifications et scissions de sommets, torsions de Whitney, invariance des matroïdes graphiques, caractérisation des graphes 2-isomorphes et reconstruction des graphes 3-connexes à partir de leurs matroïdes.
+
+### IX.L.3 — Géométrie des réseaux euclidiens graphiques
+Polyèdres de Voronoï des réseaux entiers de cycles et de coupures, caractérisation des circuits et des coupures minimales, isométries de réseaux et reconstruction combinatoire suivant Bacher–de la Harpe–Nagnibeda.
+
+### IX.L.4 — Théorèmes de Torelli pour les graphes
+Tores jacobiens et d'Albanese métriques, théorème de Torelli de Caporaso–Viviani, équivalence cyclique, contraction des arêtes séparatrices et caractérisation des graphes par leurs structures métriques intrinsèques.
+
+## Consignes scientifiques et méthodologiques
+
+- Conserver la littérature scientifique comme fondement des développements, conformément à la mission initiale ;
+- Vérifier les références, les attributions, les hypothèses et les démonstrations des résultats envisagés ;
+- Éviter les développements mathématiques originaux prématurés et les redondances avec Théorie ou Mathlib ;
+- Considérer T15 et T16 comme des objectifs scientifiques de long terme, sans réinterpréter T16 comme un objectif d'énumération informatique ;
+- Considérer ce programme comme prévisionnel et soumettre à l'approbation de l'utilisateur toute modification substantielle de son contenu ou de son organisation ;
+- Maintenir les règles méthodologiques existantes, notamment celles issues des lots 116 et 125.
+
+L'approbation de ce programme ne constitue pas une autorisation de formaliser
+immédiatement et sans réexamen l'ensemble des seize étapes. L'étude préparatoire
+d'IX.I et ses objectifs précis doivent être soumis à approbation avant Lean.
+
+Voir [étude bibliographique](ETUDES/ETUDE-170-BIBLIOGRAPHIE.md) et
+[étude préparatoire IX.I](ETUDES/ETUDE-170-IX-I.md). Le dépôt GitHub est un
+miroir public en lecture seule ; la référence opérationnelle demeure ~/Theorie.
+Aucun changement méthodologique durable n'est autorisé par l'expérimentation.
+
+## État après le bilan 183
+IX.I.1–4 réalisées et validées (182c), clôture documentaire [183](BILANS/BILAN-183.md).
+IX.J–IX.L inchangées et non engagées. Pause demandée ; reprendre par
+l'étude préparatoire de IX.J et la soumission des objectifs précis.

@@ -65,3 +65,30 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [ETUDE-167.md](ETUDE-167.md) — dualité du rang et de Tutte, mineurs polaires ; validé 168a.
 
 - [ETUDE-168.md](ETUDE-168.md) — spécialisations de Tutte sur trois pavages ; validé 168a.
+
+- [ETUDE-170-BIBLIOGRAPHIE.md](ETUDE-170-BIBLIOGRAPHIE.md) — reprise bibliographique comparative, références, lectures et réserves.
+- [ETUDE-170-IX-I.md](ETUDE-170-IX-I.md) — objectifs d'IX.I soumis à approbation, pas de formalisation.
+
+- [ETUDE-171.md](ETUDE-171.md) — IX.I.1, coefficients de transfert, validation ciblée 171a.
+
+- [ETUDE-172.md](ETUDE-172.md) — IX.I.1 (formes et transpedances) et IX.I.2 (rang un), validation ciblée 172b.
+
+- [ETUDE-173.md](ETUDE-173.md) — contraction électrique, loi quantitative de Rayleigh, validation ciblée 173a.
+
+- [ETUDE-174.md](ETUDE-174.md) — complément entier des mineurs et réduction (174a/174b validés ciblés).
+
+- [ETUDE-175.md](ETUDE-175.md) — dénominateurs exacts, ordre et index polaires, liens aux pavages ; 175 et 174b validés ciblés.
+
+- [ETUDE-176.md](ETUDE-176.md) — validé ciblé : B02 6.12–6.15, arithmétique de 6.21, interfaces primitives.
+
+- [ETUDE-177.md](ETUDE-177.md) — validé ciblé (177a) : B02 6.11 qualifié, 6.17 et invariance polaire.
+
+- [ETUDE-178.md](ETUDE-178.md) — validé ciblé (178a) : estimation par coupures de seuil, B02 6.16.
+
+- [ETUDE-179.md](ETUDE-179.md) — validé ciblé : correctif 178a, non-trivialité des coupures et inégalité (6.19).
+
+- [ETUDE-180.md](ETUDE-180.md) — validé ciblé (180a/b) : B02 6.16, 6.20, 6.21 qualifié.
+
+- [ETUDE-181.md](ETUDE-181.md) — validé ciblé (181a/b) : interface courants et perfection géométrique.
+
+- [ETUDE-182.md](ETUDE-182.md) — validé (182c) : unicité de réduction, présentation compatible, tests élémentaires et audit global.

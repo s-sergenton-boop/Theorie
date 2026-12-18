@@ -1,6 +1,8 @@
 # Définitions — registre conceptuel actuel
 
-État formel 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
+État courant : IX.I validée en 182c/183 ; voir [bilan 183](Documentation/BILANS/BILAN-183.md).
+
+État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
 ## Pavages et fondations
 Tiling W H n, Square : famille indexée de carrés fermés axiaux positifs, intérieurs disjoints et union exacte. IsPerfect = injectivité des côtés (n=1 autorisé, contrairement à B02). IsComposite = sous-famille propre ≥2 pièces de réunion rectangulaire ; IsSimple = non-composé. IsIntegral iff côtés entiers ; IsPrimitive = PGCD des côtés 1, non celui des dimensions. PackedTiling.Equivalent : homothétie positive, réindexation, réflexion, transposition ; non équivalence historique B02 §7.1. Certificats naturels : constructions auxiliaires, non définitions. HComponent : composantes des côtés fermés, contacts ponctuels inclus, segments ; LevelNetwork agrège par hauteur, projection non nécessairement injective. IntersectionGraph auxiliaire simple, distinct du réseau électrique.
@@ -151,3 +153,19 @@ Network.ContractVertex e : représentants v tels que v≠head e ou v=tail e. con
 
 ## IX.H.3–4 — validé en 166a
 Network.rankGenerating S x y : somme sur A⊆S de x^(r(S)−r(A)) y^(|A|−r(A)), à valeurs dans un semi-anneau commutatif. Network.tutteValue S x y : substitution x−1,y−1 dans un anneau commutatif. Network.tuttePolynomial S : même formule dans MvPolynomial (Fin 2) ℤ, variables X 0 et X 1. Les indices demeurent distincts en présence d’arêtes parallèles.
+
+## IX.I.1 — validation ciblée 171a
+pairSource R a b(v)=delta_a(v)-delta_b(v), groundedPairSource restriction hors du sol g.
+Network.groundedTransfer K g a b c d = s_cd^T L_g^(-1) s_ab, sur un corps ; Network.groundedTranspedance g a b c d = s_cd^T adj(L_g) s_ab entier. Indépendance du sol et interprétation électrique sous connexité ; couples dégénérés autorisés. Network.groundedTransferPotential = prolongement nul de la solution réduite (réel). Inverse totalisé algébrique, pas d'interprétation de la solution si singularité. Voir étude 171, correction 171a.
+
+## IX.I.1–2 — validation ciblée 172b
+groundedTransferForm forme bilinéaire de l'inverse réduit ; groundedGeneralPotential pour sources pleines ; sourceTransfer sur couples de sources pleines, indépendant du sol si équilibrées et réseau connexe. Pas de nouvelle définition publique dans le candidat 173.
+
+## IX.I.3 — validation ciblée 174a
+Network.fullCurrent a b e := transpedance de ab observée sur l'arête orientée e, sol b ; Network.currentReduction a b := PGCD des valeurs absolues des fullCurrent sur les indices d'arêtes (positif sous connexité et pôles distincts).
+
+## IX.I.4 — validation ciblée 179
+Network.NoPolarPairCut : aucune coupure formée exactement par les deux indices distingués n'a ses deux pôles du même côté. Exclusion de l'une des causes d'imperfection triviale de B02, indépendante de l'orientation. Voir ImperfectionCutStructure et étude 179.
+
+## IX.I — état validé
+Les définitions et conventions ci-dessus sont validées globalement en 182c ; [bilan 183](Documentation/BILANS/BILAN-183.md).

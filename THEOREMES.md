@@ -1,6 +1,8 @@
 # Théorèmes — registre scientifique actuel
 
-État formel 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
+État courant : 182c/183, 311 modules, 3161 noms audités, 5031 constantes distinctes ; [bilan 183](Documentation/BILANS/BILAN-183.md) et [audit consolidé](Documentation/Audit/LISTING.md). IX.J non engagée.
+
+État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
 ## Domaines
 - [Fondations et réseaux géométriques](Documentation/Theoremes/Fondations.md) — T01, T02, T03, T04, T05, T06, T08, T09, T11, T12
@@ -138,3 +140,9 @@ Pour deux réseaux incidence-duaux, r_D(S)+r_G(E)=|S|+r_G(E\S) ; complémentatio
 
 ## IX.H.7 — validé en 168a
 Pour 32×33, 112×112, 130×79, valeurs exactes de Tutte en (1,1) sur les complétions et leurs deux mineurs polaires (horizontal et vertical), valeurs (2,2) des réseaux originaux et complétés, échange des variables des polynômes complétés, rapport des valeurs polaires égal à la conductance certifiée. Étude 168.
+
+## IX.I.1 — validation ciblée 171a
+Voir [Algèbre matricielle](Documentation/Theoremes/Algebre-Arithmetique.md) et [étude 171](Documentation/ETUDES/ETUDE-171.md). 39 déclarations concernant les coefficients de transfert ; pas de nouveau numéro T, pas d'audit global nouveau. IX.I.1–2 : 47 déclarations validées ciblées en 172b. IX.I.2 : 173a validé ciblé (9 déclarations contraction/Rayleigh). IX.I.2–3 : 174a/174b validés ciblés (17 déclarations). IX.I.3 : 175 validé ciblé (8 déclarations, dénominateurs/index polaires). IX.I.4 : 176 validé ciblé (10 déclarations, B02 6.12–6.15) ; 177 validé ciblé (8 déclarations, 6.11 qualifié, 6.17) ; 178a/179 validés ciblés (16 déclarations, coupures et 6.19) ; 180a/b : 12 validées ciblées ; 181a/b : 5 validées ; 182–182c : 9 validées (normalisation, présentation compatible, tests élémentaires).
+
+## IX.I — clôturée en 183
+182c : 311 modules, 3161 noms audités, axiomes usuels, aucun avertissement ; +23 modules et +180 noms depuis 169. Contrôle consolidé temp/controle134-966pgnbx/rapport.json. B02 6.12–6.16, 6.20 et 6.21 qualifié, interfaces à la perfection sous exclusions structurelles. Voir [Bilan 183](Documentation/BILANS/BILAN-183.md) pour les hypothèses et limites. Pas de nouveau numéro T ; IX.J non engagée.

@@ -28,13 +28,17 @@ These objectives guide the development of the library and are not claimed to hav
 
 ## Formal reference state
 
-Reference: milestone 169, December 2026.
+Reference: milestone 183 (validated scientific state 182c), December 2026.
 
-- 288 Lean modules;
-- 4,750 distinct inspected constants;
-- 2,981 declarations in the historical audit selection.
+- 311 Lean modules;
+- 5,031 distinct inspected constants (5,056 occurrences);
+- 3,161 declarations in the historical audit selection.
 
-The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms.
+The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/LISTING.md) and [scientific milestone 183](Documentation/BILANS/BILAN-183.md).
+
+Milestone 183 completes orientation IX.I: transfer coefficients, bilinear forms and Maxwell reciprocity, rank-one electrical transformations, integral current reduction and marked critical-group invariants, and arithmetic criteria for perfection with the necessary structural hypotheses. The treatment of the 1940 results of Brooks–Smith–Stone–Tutte records the qualification of Corollary 6.21 and a certified elementary counterexample to its unrestricted reading.
+
+Weighted networks (orientation IX.J) have not been started. The long-term classification objective is a mathematical goal and is not being reinterpreted as a numerical enumeration target.
 
 ## Building the project
 
@@ -56,6 +60,8 @@ The scientific and methodological documentation is currently written primarily i
 - [Methodology](METHODOLOGIE.md)
 - [Current scientific state](REPRISE.md)
 - [Detailed documentation](Documentation/LISTING.md)
+- [Scientific programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md)
+- [Consolidated audit artifacts](Documentation/Audit/LISTING.md)
 
 ## License
 

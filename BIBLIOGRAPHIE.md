@@ -374,3 +374,12 @@ Lectures antérieures de IX.E : voir ETUDE-146–152 (notamment Stanley). Pour 1
 
 ## IX.H.1 — lecture préparatoire 160, reprise 163
 B25 : James Oxley, Matroid Theory, 2e éd. (2011), pp. 11–12 (§1.1, exemple 1.1.8 et passage sur les circuits de taille 1 et 2) et p. 21 (§1.3, axiomes R1–R3 et théorème 1.3.2), texte ciblé consulté dans le PDF déjà référencé. Voir ETUDE-163. Les preuves du projet partent de l'incidence et du rang déjà établi, plutôt que d'introduire d'emblée les cycles combinatoires. Documentation publique Mathlib consultée (Matrix.Rank et FiniteDimensional.Lemmas, finrank_span_range_col/ancien alias, rank_le_card_width, finrank_sup_add_finrank_inf_eq) ; fichier brut de la révision verrouillée inaccessible lors de cette lecture, signatures à confirmer par compilation.
+
+## Reprise après 169 — lot documentaire 170
+Voir [étude bibliographique comparative](Documentation/ETUDES/ETUDE-170-BIBLIOGRAPHIE.md) : B02, B08, B11, B12, B25, B27 et B28 complétés par des lectures ciblées et des références nouvelles, avec limites d'accès et pistes différées. Voir [étude IX.I](Documentation/ETUDES/ETUDE-170-IX-I.md) : B02 §§2, 5, 6, Sherman–Morrison et Woodbury (notices, originaux non obtenus), Henderson–Searle (rapport Cornell §§2–4), API de Mathlib vérifiée sur la révision verrouillée. Pas de nouvelle numérotation B à ce stade ; les statuts historiques ci-dessus sont conservés.
+
+## IX.I.2 — lecture ciblée 173
+R. de Jong et F. Shokrieh, *Metric graphs, cross ratios, and Rayleigh's laws*, Rocky Mountain J. Math. 52 (2022), no 4, 1403–1422, [article publié](https://par.nsf.gov/servlets/purl/10425770), [prépublication](https://arxiv.org/abs/1810.02638). Introduction (théorème B et (1-1)–(1-3)), déf. 6.1, lemme 6.2, prop. 8.1, th. 8.2 et preuve consultés dans le texte publié. Spécialisation unitaire et preuve adaptée : [étude 173](Documentation/ETUDES/ETUDE-173.md). Référence [11] de l'article non consultée ; pas de revendication de priorité.
+
+## IX.I.2–3 — relecture ciblée 174
+B02, p. 316 après (2.14), définition de la réduction et du débit réduit ; pp. 325–326, (6.11)–(6.16), texte original consulté. Le PGCD des courants complets est distinct de celui des dimensions primitives. Voir [étude 174](Documentation/ETUDES/ETUDE-174.md) et les réserves d'ETUDE-170-IX-I ; pas de nouvelle lecture intégrale.

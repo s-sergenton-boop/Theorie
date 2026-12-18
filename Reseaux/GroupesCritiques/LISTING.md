@@ -1,6 +1,6 @@
 # Reseaux/GroupesCritiques — architecture 161
 
-18 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../../Documentation/ARCHITECTURE-161.md).
+19 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../../Documentation/ARCHITECTURE-161.md).
 
 - [CommonPolarQuotient.lean](CommonPolarQuotient.lean) — quotient commun des réseaux originaux et signe de la classe complétée (2 noms).
 - [CriticalEdgeClasses.lean](CriticalEdgeClasses.lean) — naturalité du quotient entier et classes d'arêtes (7 noms).
@@ -20,3 +20,8 @@
 - [SignedPolarDuality.lean](SignedPolarDuality.lean) — réindexation des arêtes et dualité de complétions le long d'une permutation signée (5 noms).
 - [SmithCoordinates.lean](SmithCoordinates.lean) — formule de coordonnées après transport (3 noms).
 - [VertexCriticalRelabelling.lean](VertexCriticalRelabelling.lean) — réindexation des sommets et équivalence polaire marquée (9 noms).
+
+## IX.I.3 — validation ciblée 175
+- [CurrentReductionCritical.lean](CurrentReductionCritical.lean) — dénominateurs exacts, ordre et index polaires, facteur arithmétique.
+
+IX.I validée globalement en 182c ; voir [bilan 183](../../Documentation/BILANS/BILAN-183.md).

@@ -69,3 +69,37 @@ Formulation explicitement approuvée par l’utilisateur au retour du lot 165.
 
 ## 169 — Clôture IX.H
 Orientation IX.H approuvée après IX.G, réalisée et validée par le retour 168a. Les commandes Bash doivent accompagner systématiquement les livraisons (rappel direct au retour 166a). Le bilan 169 ne vaut pas approbation d’une nouvelle orientation ; choix substantiels soumis à l’utilisateur.
+
+## 170 — Programme prévisionnel IX.I–IX.L
+Accord direct : quatre orientations et seize étapes, dans l'ordre fixé dans [PROGRAMME-IX-I-L.md](PROGRAMME-IX-I-L.md). Le programme n'autorise pas une formalisation immédiate sans réexamen. Étude bibliographique conservée, objectifs précis d'IX.I soumis pour approbation. Normalisation/symétries non prioritaires sans justification ; T15/T16 objectifs à long terme, T16 non réinterprété en énumération. Règles 116/125 inchangées. Lot exclusivement documentaire, aucune compilation ni modification Lean. GitHub en lecture seule ; installation locale sous supervision.
+
+## 171 — Approbation des objectifs IX.I
+Accord direct : « J'approuve ta proposition. » (réponse à l'étude préparatoire 170).
+Objectifs IX.I approuvés, y compris les qualifications de 6.11 et 6.21 et
+l'examen de la démonstration de 6.16 ; pas de changement du programme IX.I–L.
+Lot 171 candidat pour IX.I.1, non validé ; respecter 116/125. Pas de modification
+distante ni d'autorisation anticipée d'un changement substantiel.
+
+## 183 — Clôture IX.I et pause
+Objectifs approuvés en 171 couverts, validation globale 182c et contrôle
+consolidé réussis ; voir [Bilan 183](BILANS/BILAN-183.md).
+Instruction directe : « Après avoir clôturé IX.I, fait une pause s'il te plaît. »
+Précision directe ultérieure : « Ma précédente demande est de faire une pause
+après la clôture de IX.I pas de la clôturer prématurément. »
+IX.J non engagée ; le programme prévisionnel reste approuvé mais l'étude
+préparatoire et l'accord sur ses objectifs précèdent toute formalisation.
+La méthode GitHub n'est pas rendue permanente par cette expérimentation.
+
+## 183a — Actualisation du verrou technique approuvée
+Accord direct : « J'approuve », après preuve que le seul changement
+de .gitignore suffit à reconstituer le verrou 161 (empreinte d'archive
+et empreintes locales concordantes avec 169). Autorisation limitée au
+remplacement de la constante attendue dans Outils/theorie.py, aucun
+relâchement des vérifications. Voir BILAN-183, section dédiée.
+
+## Publication de l'état 183
+Demande directe de l'utilisateur après la clôture validée : actualiser le
+miroir public avec l'intégralité de l'état scientifique, respecter .gitignore,
+publier les pièces de certification pertinentes, commit et push ordinaires
+sans réécriture, vérification des références locale et distante.
+Aucun développement nouveau ni engagement de IX.J ; pause maintenue.

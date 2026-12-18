@@ -25,3 +25,5 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [BILAN-162.md](BILAN-162.md) — migration architecturale 161 validée, conservation des déclarations et des dépendances, six empreintes brutes explicitées.
 
 - [BILAN-169.md](BILAN-169.md) — clôture IX.H, rang graphique, mineurs, polynôme de Tutte, dualité et applications.
+
+- [BILAN-183.md](BILAN-183.md) — clôture IX.I, transferts, réduction et perfection ; validation 182c.

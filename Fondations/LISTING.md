@@ -1,6 +1,6 @@
 # Fondations — architecture 161
 
-12 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+13 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [CauchyBinet.lean](CauchyBinet.lean) — énumération de référence des sous-ensembles de cardinal fixé ; regroupement des injections par image et permutations ; formule rectangulaire de Cauchy-Binet sur anneau commutatif.
 - [CauchyBinetExpansion.lean](CauchyBinetExpansion.lean) — développement du déterminant d'un produit rectangulaire par fonctions d'indexation ; annulation pour colonnes répétées, somme restreinte aux fonctions injectives ; anneau commutatif, types finis quelconques.
@@ -14,3 +14,8 @@
 - [IntegerSystems.lean](IntegerSystems.lean) — changement d’anneau pour la comatrice appliquée à un système linéaire ; divisibilité des dénominateurs rationnels et de leur PPCM par le déterminant entier absolu. Indépendant de la structure Network.
 - [IntersectionGraph.lean](IntersectionGraph.lean) — graphe d’intersection, composantes des unions finies de fermés connexes.
 - [MarkedIntegerQuotients.lean](MarkedIntegerQuotients.lean) — conservation exacte, signée, de sous-module et quotient (7 noms).
+
+## IX.I.2 — validation ciblée 172a
+- [RankOneUpdates.lean](RankOneUpdates.lean) — Woodbury spécialisé, déterminant et inverse de rang un.
+
+IX.I validée globalement en 182c ; voir [bilan 183](../Documentation/BILANS/BILAN-183.md).

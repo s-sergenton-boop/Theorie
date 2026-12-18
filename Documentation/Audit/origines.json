@@ -254,7 +254,7 @@
    "Exemples.ElectricalArithmeticExamples",
    "Interfaces.PrimitiveElectricalArithmetic"
   ],
-  "owner": "Exemples.ElectricalArithmeticExamples",
+  "owner": "Interfaces.PrimitiveElectricalArithmetic",
   "types": [
    true,
    true

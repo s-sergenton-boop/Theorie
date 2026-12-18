@@ -215,3 +215,22 @@ Rapport promu : temp/controle134-y8vg115v/rapport.json. 268 modules, 2792 noms h
 
 ## Validation 168a et bilan 169
 168a : 288 modules, 2981 noms historiques audités, axiomes usuels uniquement, 4750 constantes distinctes, 4775 occurrences, 608 imports et 25 redondances, build global 3150 jobs. Zéro avertissement, anomalie ou divergence. Tests témoins réussis. Rapport promu temp/controle134-07ohmir8/rapport.json. Clôture documentaire uniquement ; rapport 168a conservé. Voir [Bilan 169](BILANS/BILAN-169.md).
+
+## Validation 182c et clôture documentaire 183 — IX.I
+311 modules, 3161 noms historiques audités (+23 modules, +180 noms depuis
+169), axiomes usuels uniquement, build global 3173 jobs, 3 s. Contrôle
+consolidé réussi : temp/controle134-966pgnbx/rapport.json ; 5031 constantes distinctes, 5056 occurrences, 660 imports, 30 redondances ; origines multiples 16, externes 1, différences de corps 1 ; sources SHA-256 6c1d0c656a113502a1c025e919ca838a8e86a16b19940069ee2bed4f76ea8886.
+Zéro avertissement, anomalie ou divergence ; les observations de provenance
+restent distinctes. Journal historique temp/theorie-182c-audit-global.9DHAhGAM.log.
+Voir [bilan 183](BILANS/BILAN-183.md). Actualisation approuvée de la seule empreinte technique dans le pilote,
+.gitignore seule divergence historique (voir section dédiée du bilan) ;
+sources Lean, cinq fichiers techniques et méthodologie inchangés ; pause avant IX.J.
+
+## Actualisation du miroir public — état 183
+L'état scientifique 182c, clôturé en 183, est le nouvel état destiné à la
+publication ordinaire à la suite du commit 169. Les huit pièces du rapport
+promu sont copiées intégralement dans [Audit](Audit/LISTING.md) avec contrôle
+des empreintes ; les archives, caches et journaux locaux restent exclus.
+Aucun nouveau développement ou build n'est engagé lors de la publication.
+IX.J non engagée. Le commit de publication doit être vérifié contre main
+distant ; la référence scientifique reste 183.
