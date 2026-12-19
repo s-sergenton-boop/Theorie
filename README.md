@@ -28,17 +28,17 @@ These objectives guide the development of the library and are not claimed to hav
 
 ## Formal reference state
 
-Reference: milestone 183 (validated scientific state 182c), December 2026.
+Reference: milestone 185 (validated scientific state B-003), December 2026.
 
-- 311 Lean modules;
-- 5,031 distinct inspected constants (5,056 occurrences);
-- 3,161 declarations in the historical audit selection.
+- 328 Lean modules;
+- 5,338 distinct inspected constants (5,364 occurrences);
+- 3,377 declarations in the historical audit selection.
 
-The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/LISTING.md) and [scientific milestone 183](Documentation/BILANS/BILAN-183.md).
+The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/LISTING.md) and [scientific milestone 185](Documentation/BILANS/BILAN-185.md).
 
 Milestone 183 completes orientation IX.I: transfer coefficients, bilinear forms and Maxwell reciprocity, rank-one electrical transformations, integral current reduction and marked critical-group invariants, and arithmetic criteria for perfection with the necessary structural hypotheses. The treatment of the 1940 results of Brooks–Smith–Stone–Tutte records the qualification of Corollary 6.21 and a certified elementary counterexample to its unrestricted reading.
 
-Weighted networks (orientation IX.J) have not been started. The long-term classification objective is a mathematical goal and is not being reinterpreted as a numerical enumeration target.
+Milestone 185 completes IX.J.1 on weighted electrical networks: weighted Laplacians, Dirichlet and Thomson principles, effective resistance, Rayleigh monotonicity, transfer forms and coefficients, rational-to-real compatibility and exact regression certificates. All 58 approved objectives of IX.J.1 are validated, with 17 new modules, 17 definitions and 199 theorems. IX.J.2 and subsequent stages have not been started. The long-term classification objective is a mathematical goal and is not being reinterpreted as a numerical enumeration target.
 
 ## Building the project
 

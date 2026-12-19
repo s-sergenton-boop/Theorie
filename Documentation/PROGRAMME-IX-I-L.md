@@ -84,3 +84,11 @@ Aucun changement méthodologique durable n'est autorisé par l'expérimentation.
 IX.I.1–4 réalisées et validées (182c), clôture documentaire [183](BILANS/BILAN-183.md).
 IX.J–IX.L inchangées et non engagées. Pause demandée ; reprendre par
 l'étude préparatoire de IX.J et la soumission des objectifs précis.
+
+## État après le bilan 185
+
+IX.J.1 réalisée suivant les 58 objectifs de l'[étude 184](ETUDES/ETUDE-184-IX-J-1.md),
+intégrée et certifiée localement au [bilan 185](BILANS/BILAN-185.md).
+IX.J.2, IX.J.3, IX.J.4 et IX.K–IX.L : programme prévisionnel inchangé,
+non engagés. Pas d'approbation automatique des étapes ultérieures. Le miroir
+public reste à 183 jusqu'à la clôture d'IX.J. Attendre instructions.

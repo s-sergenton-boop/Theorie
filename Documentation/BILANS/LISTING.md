@@ -27,3 +27,5 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [BILAN-169.md](BILAN-169.md) — clôture IX.H, rang graphique, mineurs, polynôme de Tutte, dualité et applications.
 
 - [BILAN-183.md](BILAN-183.md) — clôture IX.I, transferts, réduction et perfection ; validation 182c.
+
+- [BILAN-185.md](BILAN-185.md) — IX.J.1 validée, intégration et certification définitive du test B, bilan méthodologique.

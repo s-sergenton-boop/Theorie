@@ -383,3 +383,6 @@ R. de Jong et F. Shokrieh, *Metric graphs, cross ratios, and Rayleigh's laws*, R
 
 ## IX.I.2–3 — relecture ciblée 174
 B02, p. 316 après (2.14), définition de la réduction et du débit réduit ; pp. 325–326, (6.11)–(6.16), texte original consulté. Le PGCD des courants complets est distinct de celui des dimensions primitives. Voir [étude 174](Documentation/ETUDES/ETUDE-174.md) et les réserves d'ETUDE-170-IX-I ; pas de nouvelle lecture intégrale.
+
+## Lot documentaire 184 — préparation IX.J.1
+[Étude IX.J.1](Documentation/ETUDES/ETUDE-184-IX-J-1.md) : Doyle–Snell (B13), §1.3, Thomson, exercice 1.3.11 et §1.4 ; Lyons–Peres (2016), chap. 2, §§2.1–2.4, (2.7)–(2.10), exercice 2.13 et monotonie de Rayleigh ; de Jong–Shokrieh (2022), §§3–6, (3-1), déf. 4.3 et prop. 5.2. Lectures ciblées des textes, références, liens, limites et objectifs mathématiques détaillés dans l'étude. Pas de nouvelle numérotation B ni de revendication de lecture intégrale ou des originaux historiques. Acquis validés au bilan 183 ; résultats pondérés attendus non validés. Conservation documentaire seule.

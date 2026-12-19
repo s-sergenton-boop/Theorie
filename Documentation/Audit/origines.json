@@ -245,6 +245,21 @@
    true
   ]
  },
+ "Theorie.Reseaux.Network.reducedIncidence.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.GroupesCritiques.CriticalEdgeClasses",
+   "Reseaux.WeightedLaplacian"
+  ],
+  "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.Network.treeForestFactor.eq_1": {
   "bodies": [
    true,

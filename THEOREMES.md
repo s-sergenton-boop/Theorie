@@ -146,3 +146,14 @@ Voir [Algèbre matricielle](Documentation/Theoremes/Algebre-Arithmetique.md) et 
 
 ## IX.I — clôturée en 183
 182c : 311 modules, 3161 noms audités, axiomes usuels, aucun avertissement ; +23 modules et +180 noms depuis 169. Contrôle consolidé temp/controle134-966pgnbx/rapport.json. B02 6.12–6.16, 6.20 et 6.21 qualifié, interfaces à la perfection sous exclusions structurelles. Voir [Bilan 183](Documentation/BILANS/BILAN-183.md) pour les hypothèses et limites. Pas de nouveau numéro T ; IX.J non engagée.
+
+## IX.J.1 — validée en B-003, clôture 185
+
+58/58 objectifs A–H ; laplaciens et réseaux pondérés, Dirichlet et Thomson
+pondérés, conductance/résistance, Rayleigh, formes de transfert, réciprocité
+et compatibilité unitaire et rationnelle, invariances et certificats exacts.
+328 modules, 3377 noms audités, 5338 constantes ; zéro avertissement,
+anomalie ou divergence, 5031 constantes historiques préservées.
+Voir [bilan 185](Documentation/BILANS/BILAN-185.md) et
+[registre exhaustif](Documentation/ETUDES/ETUDE-185-INTEGRATION.md).
+Aucun nouveau numéro T ; IX.J.2 non engagée.

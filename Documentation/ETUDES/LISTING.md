@@ -92,3 +92,8 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [ETUDE-181.md](ETUDE-181.md) — validé ciblé (181a/b) : interface courants et perfection géométrique.
 
 - [ETUDE-182.md](ETUDE-182.md) — validé (182c) : unicité de réduction, présentation compatible, tests élémentaires et audit global.
+
+- [ETUDE-184-IX-J-1.md](ETUDE-184-IX-J-1.md) — étude scientifique préparatoire IX.J.1, acquis 183 distincts des objectifs attendus A–H ; conservation autorisée, aucune formalisation ni mission engagée.
+
+- [ETUDE-185-INTEGRATION.md](ETUDE-185-INTEGRATION.md) — registre exhaustif des déclarations et adaptations du test B, certifiées.
+- [ETUDE-185-TEST-A.md](ETUDE-185-TEST-A.md) — rapport intégral d'expertise indépendante A, reproduit à l'identique ; conservation documentaire.

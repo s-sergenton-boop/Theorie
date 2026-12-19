@@ -234,3 +234,29 @@ des empreintes ; les archives, caches et journaux locaux restent exclus.
 Aucun nouveau développement ou build n'est engagé lors de la publication.
 IX.J non engagée. Le commit de publication doit être vérifié contre main
 distant ; la référence scientifique reste 183.
+
+## État SCIENTIFIQUE local 185 — IX.J.1 validée par B-003
+
+Base publique 183 ad8d08e0060f511e329fa0174cddfeebbb86f70d ; IX.J.1
+validée localement, pas de publication. 328 modules, 3377 déclarations
+sélectionnées, 5338 constantes distinctes ; 5364 occurrences inspectées.
+Build global 3190 jobs (6 s), AUDIT=OK 3377, aucun avertissement,
+anomalie ni divergence. Préservation des 5031 constantes historiques
+et 5056 occurrences : zéro écart. 17 modules et 216 noms ajoutés ;
+307 constantes nouvelles dont 91 autres générées par Lean. Rapport
+temp/controle134-xmt97a2i/rapport.json, empreinte
+c3f9274a751e0323ae44bc593a74492f826d1d7552134ca0a1d952e05a3d0122.
+Garde comparative testB-preservation.json ; B-001 à B-004 tracés dans
+[bilan 185](BILANS/BILAN-185.md). Après clôture, seuls les documents
+diffèrent du rapport (sources, outil, technique inchangés).
+Documentation/Audit conserve l'état public 183, publication réservée à
+la clôture de IX.J. Lean/Mathlib verrouillés, METHODOLOGIE inchangée.
+
+## Actualisation du miroir public — état 185
+
+19 décembre 2026 : publication du seul lot IX.J.1 autorisée par l’utilisateur.
+Les huit pièces publiques sont des copies intégrales du contrôle B-003,
+vérifiées par empreintes. Les 328 sources Lean concordent exactement avec
+le rapport certifié. Aucun développement, build ou audit nouveau ;
+méthodologie, outils et verrou technique inchangés. IX.J.2 non engagée.
+La référence scientifique reste 185 ; publication Git à vérifier.

@@ -270,3 +270,22 @@ compatible), 182b : 1 (unicité de normalisation), 182c : 7 (certificats
 depuis 169 ; build et audit globaux réussis, contrôle consolidé temp/controle134-966pgnbx/rapport.json.
 Les titres candidats antérieurs constituent la chronologie des études,
 non des travaux ouverts. [Bilan 183](../BILANS/BILAN-183.md).
+
+## IX.J.1 — validation consolidée B-003 (185)
+
+Sur anneau commutatif, L_c=B diag(c) Bᵀ ; coefficients, symétrie, sommes
+nulles, linéarité, transport, boucles/réorientation et réduction. Sur R :
+I_c=c∇p, BI_c=L_cp ; Ohm, loi des mailles, Green, énergie, noyau par
+composantes pour c>0. Laplacien réduit positif défini/inversible exactement
+sous accès à la frontière (c>0), Dirichlet et Thomson avec égalités et
+unicité sous hypothèses. Courant orthogonal à ker B pour la forme résistive
+à divergence donnée, existence pour source équilibrée sous connexité
+à la masse. Conductance, résistance (pôles reliés), minima, symétrie,
+homogénéité et monotonie de Rayleigh à pondérations positives.
+Z(s,t)=t_gᵀ L_(c,g)⁻¹ s_g, convention injection puis mesure ; réciprocité,
+indépendance du sol et énergies sous conditions d'interprétation.
+Y_(f,e)=c_f Z(e,f), réciprocité pondérée. Spécialisation c=1, réorientation
+et transport rationnel–réel, exemples exacts.
+17 définitions et 199 théorèmes nouveaux, 58 objectifs validés.
+[Correspondances Lean](../ETUDES/ETUDE-185-INTEGRATION.md) ;
+[bilan](../BILANS/BILAN-185.md). IX.J.2–4 différées.

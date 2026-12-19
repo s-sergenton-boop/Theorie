@@ -15,11 +15,11 @@
 
 - [Outils/](Outils/LISTING.md) — inventaire et contrôle consolidé validés depuis 134b.
 
-## Sources Lean (183, IX.I validée)
+## Sources Lean (185, IX.J.1 validée)
 
 - [Fondations/](Fondations/LISTING.md) — 13 modules.
 - [Graphes/](Graphes/LISTING.md) — 43 modules.
-- [Reseaux/](Reseaux/LISTING.md) — 84 modules.
+- [Reseaux/](Reseaux/LISTING.md) — 101 modules.
 - [Pavages/](Pavages/LISTING.md) — 37 modules.
 - [Interfaces/](Interfaces/LISTING.md) — 54 modules.
 - [Constructions/](Constructions/LISTING.md) — 19 modules.

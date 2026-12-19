@@ -103,3 +103,15 @@ miroir public avec l'intégralité de l'état scientifique, respecter .gitignore
 publier les pièces de certification pertinentes, commit et push ordinaires
 sans réécriture, vérification des références locale et distante.
 Aucun développement nouveau ni engagement de IX.J ; pause maintenue.
+
+## 184–185 — expérimentation distribuée, test B et clôture IX.J.1
+
+Autorisation de conserver l'étude 184, puis consigne directe de l'utilisateur :
+missions Instant dans le laboratoire, expertise A consultative, pilotage,
+intégration et certification définitive par la conversation principale.
+Programme d'intégration approuvé avant modification. 17 modules nouveaux,
+215 déclarations retenues et un certificat de convention de transfert ;
+aucune source historique ni expérimentale modifiée. B-003 réussi, clôture
+documentaire 185. L'expérience ne vaut pas autorisation de changer
+durablement METHODOLOGIE.md. IX.J.2 non engagée ; pas de publication GitHub
+avant la clôture d'IX.J ; attendre les instructions.

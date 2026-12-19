@@ -1,6 +1,6 @@
 # Reseaux — architecture 161
 
-65 modules directement présents (IX.I validée en 182c). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+82 modules directement présents (IX.J.1 validée en B-003, bilan 185). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [GroupesCritiques/](GroupesCritiques/LISTING.md)
 - [Basic.lean](Basic.lean) — réseaux indexés par leurs arêtes, courant et divergence.
@@ -92,3 +92,23 @@
 ## IX.I — compléments validés 182b/c
 - [ReductionNormalization.lean](ReductionNormalization.lean) — unicité du multiplicateur de la normalisation primitive.
 - [TransferRegression.lean](TransferRegression.lean) — contrôles exacts sur réseaux élémentaires, dont triangle de complexité première et imperfection triviale.
+
+## IX.J.1 — validation consolidée B-003 (bilan 185)
+
+- [`WeightedLaplacian.lean`](WeightedLaplacian.lean) — laplacien pondéré complet/réduit sur anneau commutatif ; identités, orientation, morphisme, spécialisation (18 déclarations).
+- [`WeightedCurrent.lean`](WeightedCurrent.lean) — courant physique, loi d'Ohm, Kirchhoff, parcours fermés, Green (15 déclarations).
+- [`WeightedEnergy.lean`](WeightedEnergy.lean) — énergies, semi-positivité, noyau, composantes, orientation (17 déclarations).
+- [`WeightedReducedLaplacian.lean`](WeightedReducedLaplacian.lean) — positivité définie, (non-)inversibilité, déterminant, symétrie (11 déclarations).
+- [`WeightedDirichlet.lean`](WeightedDirichlet.lean) — problème aux limites, sources équilibrées, unicité, compatibilité (9 déclarations).
+- [`WeightedDirichletPrinciple.lean`](WeightedDirichletPrinciple.lean) — décomposition, minimum, égalité, troncature et bornes (9 déclarations).
+- [`WeightedThomsonPrinciple.lean`](WeightedThomsonPrinciple.lean) — orthogonalité résistive, minimum des flots, unicité (5 déclarations).
+- [`WeightedEffectiveResistance.lean`](WeightedEffectiveResistance.lean) — potentiel à deux pôles, conductance, résistance, normalisation et minima (26 déclarations).
+- [`WeightedEffectiveResistanceProperties.lean`](WeightedEffectiveResistanceProperties.lean) — symétrie, homogénéité, monotonie de Rayleigh (7 déclarations).
+- [`WeightedTransferForms.lean`](WeightedTransferForms.lean) — potentiels mis à la masse, formes de transfert, réciprocité et résistance (24 déclarations).
+- [`WeightedTransferCoefficients.lean`](WeightedTransferCoefficients.lean) — coefficients de potentiel et de courant, boucles, sol et réciprocité pondérée (12 déclarations).
+- [`WeightedCompatibility.lean`](WeightedCompatibility.lean) — raccordement aux réseaux unitaires et à IX.I (11 déclarations).
+- [`WeightedReorientation.lean`](WeightedReorientation.lean) — invariance électrique et transformation signée des transferts (10 déclarations).
+- [`SourceReorientation.lean`](SourceReorientation.lean) — source élémentaire réorientée, auxiliaire indépendant de la pondération (1 déclarations).
+- [`WeightedRational.lean`](WeightedRational.lean) — transport exact rationnel–réel des matrices et grandeurs électriques (13 déclarations).
+- [`ZeroExtendRational.lean`](ZeroExtendRational.lean) — extension par zéro et injection rationnel–réel (1 déclarations).
+- [`WeightedRegression.lean`](WeightedRegression.lean) — cinq familles de certificats et certificat supplémentaire des conventions de transfert (27 déclarations).

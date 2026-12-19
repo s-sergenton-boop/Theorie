@@ -169,3 +169,21 @@ Network.NoPolarPairCut : aucune coupure formée exactement par les deux indices 
 
 ## IX.I — état validé
 Les définitions et conventions ci-dessus sont validées globalement en 182c ; [bilan 183](Documentation/BILANS/BILAN-183.md).
+
+## IX.J.1 — réseaux pondérés (185, validée)
+
+Les 17 définitions suivantes complètent les définitions unitaires sans
+changer Network. c est une fonction sur les indices d'arêtes, r=1/c
+pour les conductances strictement positives.
+
+- Network.weightedLaplacian et weightedReducedLaplacian (B diag(c) Bᵀ et restriction hors frontière) sur anneau commutatif.
+- Network.weightedCurrent : I_c(p)=c·∇p ; Network.weightedEnergy : somme c(∇p)² ; weightedFlowEnergy : somme (1/c) f².
+- Network.weightedDirichletPotential : construction totalisée par inverse réduit et extension par zéro, spécification sous c>0 et accès à la frontière.
+- Network.IsWeightedUnitPotential, weightedUnitPotential : conditions et construction de Dirichlet à deux pôles distincts.
+- Network.weightedEffectiveConductance : flux du potentiel unitaire, éventuellement nul pour pôles déconnectés.
+- Network.weightedEffectiveResistance, weightedUnitCurrentPotential, weightedUnitFlow : résistance, potentiel et courant normalisés, sous connexité des pôles.
+- Network.weightedGroundedGeneralPotential : potentiel mis à la masse par inverse ; weightedGroundedTransferForm : forme bilinéaire réduite ; weightedSourceTransfer : premier argument injecté, second mesuré (t_gᵀ L⁻¹ s_g).
+- Network.weightedPotentialTransfer et weightedCurrentTransfer : transferts d'arête, courant physique égal à c_f fois le transfert de potentiel vers f.
+
+Les définitions matricielles totalisées ne dispensent pas des hypothèses des
+théorèmes d'interprétation. Voir [bilan 185](Documentation/BILANS/BILAN-185.md).
