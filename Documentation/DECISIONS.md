@@ -115,3 +115,21 @@ aucune source historique ni expérimentale modifiée. B-003 réussi, clôture
 documentaire 185. L'expérience ne vaut pas autorisation de changer
 durablement METHODOLOGIE.md. IX.J.2 non engagée ; pas de publication GitHub
 avant la clôture d'IX.J ; attendre les instructions.
+
+## 186 — Approbation du programme scientifique IX.J.2
+L'utilisateur confirme que le lot 185 est publié (commit b7b3a68),
+demande l'étude préparatoire et approuve explicitement le programme
+de 45 objectifs A–H présenté, comprenant F (théorème matriciel des
+forêts à racines variables) et G5 (formule non probabiliste à une arête).
+Voir [étude 186](ETUDES/ETUDE-186-IX-J-2.md).
+Conservation exclusivement documentaire ; aucun découpage en missions
+ni formalisation engagé. Les autres étapes restent prévisionnelles ;
+METHODOLOGIE inchangée. Aucun accès distant en écriture.
+
+## 187 — Intégration IX.J.2, décision P3 en attente
+
+P1 et P2 acquis. Intégration technique des 21 missions dans 27 modules, 166 déclarations nouvelles, quatre redondances traitées et deux certificats anonymes G4 conservés. Les sept adaptations et les choix architecturaux ordinaires sont documentés dans [le registre 187](ETUDES/ETUDE-187-INTEGRATION.md). Aucune nouvelle décision scientifique substantielle ni modification méthodologique. P3 reste réservée à l’utilisateur ; aucune autorisation de publication ou de lancement IX.J.3.
+
+## Confirmation P3 — 19 décembre 2026
+
+Approbation explicite de l’utilisateur : intégration et certification scientifique d’IX.J.2 validées, avec maintien des réserves du rapport final de phase 5. P1, P2 et P3 acquis ; phase 5 close. La phase 6 prépare la publication du lot 187, incluant le lot documentaire 186. Aucun changement scientifique ou méthodologique, aucune nouvelle compilation ni aucun nouvel audit. Le push reste soumis à autorisation explicite après présentation du rapport préalable. IX.J.3 non engagée.

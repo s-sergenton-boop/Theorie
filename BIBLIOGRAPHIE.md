@@ -386,3 +386,22 @@ B02, p. 316 après (2.14), définition de la réduction et du débit réduit ; p
 
 ## Lot documentaire 184 — préparation IX.J.1
 [Étude IX.J.1](Documentation/ETUDES/ETUDE-184-IX-J-1.md) : Doyle–Snell (B13), §1.3, Thomson, exercice 1.3.11 et §1.4 ; Lyons–Peres (2016), chap. 2, §§2.1–2.4, (2.7)–(2.10), exercice 2.13 et monotonie de Rayleigh ; de Jong–Shokrieh (2022), §§3–6, (3-1), déf. 4.3 et prop. 5.2. Lectures ciblées des textes, références, liens, limites et objectifs mathématiques détaillés dans l'étude. Pas de nouvelle numérotation B ni de revendication de lecture intégrale ou des originaux historiques. Acquis validés au bilan 183 ; résultats pondérés attendus non validés. Conservation documentaire seule.
+
+## Lot documentaire 186 — IX.J.2, lectures ciblées
+[Étude IX.J.2](Documentation/ETUDES/ETUDE-186-IX-J-2.md).
+Kirchhoff (1847), début de la traduction Delphenich (lois et dénominateur
+en résistances) ; Caracciolo et al. (B11), pp. 1–2, (1)–(3) ;
+Sokal arXiv:math/0503607v1, §§2.3, 4.3, 6.1 (prop. 6.1 et (6.1)–(6.3)),
+6.3 ((6.8)–(6.9)) ; Chebotarev–Shamis arXiv:math/0602575v2, §3,
+th. 5–6, lemmes 2–4 et preuve du th. 3 ; Lyons–Peres, chap. 4,
+formule de résistance effective, suppression-contraction et ex. 4.16 ;
+Gurau–Rivasseau–Sfondrini, §2.2, p. 16, th. 2.6–2.7 et (2.12).
+Chaiken (B12), résumé éditeur, preuve intégrale différée à IX.J.3.
+Références et liens précis, limites de lecture et ressources Mathlib
+à la révision verrouillée dans l'étude. Acquis 185 distincts des
+45 résultats attendus approuvés. Pas de nouvelle numérotation B,
+aucune revendication de lecture intégrale ou compilation.
+
+## Intégration 187 — IX.J.2
+
+Intégration fondée sur les lectures ciblées de l’étude 186 et les missions expertisées P2. Voir [registre 187](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](Documentation/BILANS/BILAN-187.md). Aucune nouvelle lecture externe revendiquée, aucune nouvelle numérotation B.

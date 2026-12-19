@@ -216,7 +216,7 @@
    "Reseaux.EffectiveResistanceProperties",
    "Reseaux.PotentialBounds"
   ],
-  "owner": "Interfaces.Rational",
+  "owner": "Reseaux.DeterminantDirichlet",
   "types": [
    true,
    true,
@@ -238,7 +238,7 @@
    "Interfaces.LevelNetwork",
    "Reseaux.Energy"
   ],
-  "owner": "Interfaces.LevelNetwork",
+  "owner": "Reseaux.Energy",
   "types": [
    true,
    true,
@@ -254,7 +254,7 @@
    "Reseaux.GroupesCritiques.CriticalEdgeClasses",
    "Reseaux.WeightedLaplacian"
   ],
-  "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
+  "owner": "Reseaux.WeightedLaplacian",
   "types": [
    true,
    true
@@ -270,6 +270,21 @@
    "Interfaces.PrimitiveElectricalArithmetic"
   ],
   "owner": "Interfaces.PrimitiveElectricalArithmetic",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.weightedRootedForestSum.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.WeightedMatrixForest",
+   "Reseaux.WeightedTreeEdgeResistance"
+  ],
+  "owner": "Reseaux.WeightedTreeEdgeResistance",
   "types": [
    true,
    true

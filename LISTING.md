@@ -25,3 +25,7 @@
 - [Constructions/](Constructions/LISTING.md) — 19 modules.
 - [Exemples/](Exemples/LISTING.md) — 47 modules.
 - [Certification/](Certification/LISTING.md) — 14 modules.
+
+## État validé 187 — IX.J.2
+
+[Registre scientifique exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) ; [bilan 187](Documentation/BILANS/BILAN-187.md). Certification technique acquise, P3 approuvée. Publication 187 préparée en phase 6 ; référence publique antérieure 185.

@@ -260,3 +260,11 @@ vérifiées par empreintes. Les 328 sources Lean concordent exactement avec
 le rapport certifié. Aucun développement, build ou audit nouveau ;
 méthodologie, outils et verrou technique inchangés. IX.J.2 non engagée.
 La référence scientifique reste 185 ; publication Git à vérifier.
+
+## Candidat local 187 — certification IX.J.2
+
+355 modules, 3543 déclarations auditées, 5555 constantes distinctes, 5582 occurrences. Zéro avertissement, anomalie ou divergence. Préservation historique vérifiée dans le périmètre de la comparaison officielle. Voir [bilan 187](BILANS/BILAN-187.md). P3 en attente ; référence publique 185 inchangée.
+
+## Confirmation scientifique 187 — IX.J.2 validée
+
+P3 approuvée le 19 décembre 2026. 355 modules, 3543 déclarations auditées, 5555 constantes distinctes, 5582 occurrences, 746 imports directs, 37 redondances structurelles, 3217 tâches Lake. Aucun avertissement final, anomalie ou divergence ; axiomes usuels uniquement. Rapport original : temp/controle134-xw1xd04q/rapport.json, SHA-256 b345bf76ec17738ad9ae65c72e9658fefcb3059f3d9ad61077a2631f517094a9. Sources SHA-256 79ec4a4cf3fe5da2730fdd5342cabc09c4983af5748727ddbcba5ea5d4a0dd82. Les contrôles préalables de phase 6 confirment les empreintes des sources, de la technique, des outils et des pièces certifiées. Seul le groupe documentaire a évolué depuis la certification. Réserves historiques maintenues ; voir [bilan 187](BILANS/BILAN-187.md). Publication préparée sans nouvelle compilation ni nouvel audit. IX.J.3 non engagée.

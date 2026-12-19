@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : 182c/183, 311 modules, 3161 noms audités, 5031 constantes distinctes ; [bilan 183](Documentation/BILANS/BILAN-183.md) et [audit consolidé](Documentation/Audit/LISTING.md). IX.J non engagée.
+État courant : IX.J.2 intégrée dans le candidat 187, certification technique réussie, P3 en attente ; 355 modules, 3543 déclarations auditées, 5555 constantes distinctes. Voir [bilan 187](Documentation/BILANS/BILAN-187.md).
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -22,7 +22,7 @@
 | T04 | Kirchhoff | Conservation locale par composante, flux ±W, courant = côté. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T05 | Laplacien | L=AAᵀ, identité énergétique, inversibilité du réduit sous accès à la frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T06 | Dirichlet | Unicité et existence rationnelle sous hypothèses de frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées et mineurs non principaux différés. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
+| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées des mineurs principaux intégrées en 187 ; mineurs non principaux différés. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
 | T08 | Commensurabilité | Dimensions, côtés et coordonnées normalisés par H rationnels. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T09 | Primitivité | Échelle positive primitive unique pour pavage indexé fixé ; bornes et finitude modulo équivalence, sans canonisation. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
 | T10 | Reconstruction | Dualité et complétions acquises ; Reconstruction fermée et critère de perfection acquis en 122b ; caractérisation existentielle à dimensions et ordre fixés validée en 124a ; normalisation générale non établie. | [Dualite](Documentation/Theoremes/Dualite.md) |
@@ -157,3 +157,11 @@ anomalie ou divergence, 5031 constantes historiques préservées.
 Voir [bilan 185](Documentation/BILANS/BILAN-185.md) et
 [registre exhaustif](Documentation/ETUDES/ETUDE-185-INTEGRATION.md).
 Aucun nouveau numéro T ; IX.J.2 non engagée.
+
+## IX.J.2 — intégration 187
+
+Les 45 objectifs A–H de l’étude 186 sont couverts : sommes pondérées, Cauchy–Binet pondéré, Kirchhoff et matrice-arbre, polynômes multivariés des arbres et forêts, polynôme des bases graphiques, théorème des forêts matricielles, rapports électriques et certificats exacts.
+
+27 modules nouveaux, 166 déclarations explicites nouvelles (12 définitions et 154 théorèmes), quatre redondances traitées et deux certificats anonymes G4 conservés. Compilation globale et audit consolidé réussis ; aucune constante historique supprimée ni modification détectée de type ou de corps. Aucun nouveau numéro T.
+
+Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et le [bilan 187](Documentation/BILANS/BILAN-187.md). P3 en attente ; IX.J.3 non engagée.

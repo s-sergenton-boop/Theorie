@@ -97,3 +97,7 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 
 - [ETUDE-185-INTEGRATION.md](ETUDE-185-INTEGRATION.md) — registre exhaustif des déclarations et adaptations du test B, certifiées.
 - [ETUDE-185-TEST-A.md](ETUDE-185-TEST-A.md) — rapport intégral d'expertise indépendante A, reproduit à l'identique ; conservation documentaire.
+
+- [ETUDE-186-IX-J-2.md](ETUDE-186-IX-J-2.md) — étude scientifique préparatoire IX.J.2, 45 objectifs approuvés A–H ; aucune formalisation ni mission engagée.
+
+- [Étude 187 — Registre scientifique d’intégration IX.J.2](ETUDE-187-INTEGRATION.md) : 170 correspondances déclaratives, 45 objectifs, P3 approuvée.

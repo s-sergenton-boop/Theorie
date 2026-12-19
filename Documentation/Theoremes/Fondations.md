@@ -157,3 +157,9 @@ Les énoncés détaillés, hypothèses, noms de lemmes, tentatives et correctifs
 - L285 : 044 — Bilan critique de l’orientation A, 12 décembre 2026
 
 Voir également lignes 30–117 (inventaire technique initial, certification, transformations, premières revues).
+
+## IX.J.2 — intégration 187
+
+Sommes pondérées sur les familles historiques ; non-négativité, positivité et support strictement positif. Identités électriques déterminantales, rapports pondérés de conductance et résistance, somme des poids des arbres contenant une arête non bouclée. Les hypothèses globales d’accès aux pôles et de connexité sont préservées. Compatibilité unitaire certifiée ; réseaux élémentaires, boucles, parallèles, composantes disjointes et poids nuls contrôlés dans leurs périmètres respectifs.
+
+Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 en attente.

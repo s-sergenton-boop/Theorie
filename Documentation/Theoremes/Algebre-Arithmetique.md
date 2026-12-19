@@ -289,3 +289,9 @@ et transport rationnel–réel, exemples exacts.
 17 définitions et 199 théorèmes nouveaux, 58 objectifs validés.
 [Correspondances Lean](../ETUDES/ETUDE-185-INTEGRATION.md) ;
 [bilan](../BILANS/BILAN-185.md). IX.J.2–4 différées.
+
+## IX.J.2 — intégration 187
+
+Cauchy–Binet pondéré, développement diagonal par mineurs principaux, théorèmes pondérés matrice-arbre et matrice-forêt. Polynômes multivariés des arbres, forêts et bases graphiques : coefficients exacts, multiaffinité, degrés des monômes présents, suppression-contraction et transports vers les vrais mineurs. Polynôme conjoint arêtes-racines et coefficients déterminantaux selon le nombre de racines. Les mineurs non principaux généraux restent hors du périmètre acquis.
+
+Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 en attente.

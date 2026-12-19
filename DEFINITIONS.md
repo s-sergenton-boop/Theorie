@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.I validée en 182c/183 ; voir [bilan 183](Documentation/BILANS/BILAN-183.md).
+État courant : IX.J.2 intégrée dans le candidat 187, certification technique réussie, P3 en attente ; 355 modules, 3543 déclarations auditées, 5555 constantes distinctes. Voir [bilan 187](Documentation/BILANS/BILAN-187.md).
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -187,3 +187,22 @@ pour les conductances strictement positives.
 
 Les définitions matricielles totalisées ne dispensent pas des hypothèses des
 théorèmes d'interprétation. Voir [bilan 185](Documentation/BILANS/BILAN-185.md).
+
+## IX.J.2 — intégration 187
+
+Douze nouvelles définitions, sans modification des définitions historiques :
+
+- edgeSetWeight : produit des poids sur une famille finie d’indices d’arêtes.
+- edgeSetExponent : exposant caractéristique d’une famille finie, à support fini.
+- retainedEdgeEmbedding : plongement canonique des indices retenus dans les indices originaux.
+- Network.weightedRootedForestSum : somme des poids multiplicatifs sur les forêts enracinées historiques.
+- Network.weightedSpanningTreeSum : somme des poids multiplicatifs sur les arbres couvrants historiques.
+- positiveEdgeSupport : famille des indices de poids réel strictement positif.
+- Network.rootedForestPolynomial : polynôme multivarié des forêts enracinées.
+- Network.spanningTreePolynomial : polynôme multivarié des arbres couvrants.
+- Network.basisPolynomial : polynôme multivarié des bases graphiques de la famille considérée.
+- Network.allRootedForestPolynomial : polynôme conjoint des indices d’arêtes et des racines.
+- Network.weightedAllRootedForestSum : somme pondérée sur les familles de forêts et leurs choix distincts de racines.
+- Elementary.twoComponentNetwork : réseau fini de certification à deux composantes.
+
+Les familles historiques et les conventions de Network sont conservées. Les poids nuls sont admis dans les résultats combinatoires appropriés, sans extension automatique de leur interprétation électrique. Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md). P3 en attente.

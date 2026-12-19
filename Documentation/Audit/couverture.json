@@ -1,11 +1,11 @@
 {
  "abbrev": {
   "direct": 40,
-  "non retrouvé": 139,
+  "non retrouvé": 142,
   "référence transitive": 73
  },
  "candidats publics localisés": {
-  "direct": 3377,
+  "direct": 3543,
   "non retrouvé": 70,
   "référence transitive": 138
  },
@@ -15,14 +15,14 @@
   "référence transitive": 26
  },
  "def": {
-  "direct": 595,
+  "direct": 607,
   "non retrouvé": 71,
   "référence transitive": 21
  },
  "ensemble": {
-  "direct": 3377,
-  "non retrouvé": 607,
-  "référence transitive": 1354
+  "direct": 3543,
+  "non retrouvé": 637,
+  "référence transitive": 1375
  },
  "génération certain": {
   "direct": 0,
@@ -30,14 +30,14 @@
   "référence transitive": 33
  },
  "génération indéterminé": {
-  "direct": 3377,
+  "direct": 3543,
   "non retrouvé": 94,
   "référence transitive": 150
  },
  "génération possible": {
   "direct": 0,
-  "non retrouvé": 493,
-  "référence transitive": 1171
+  "non retrouvé": 523,
+  "référence transitive": 1192
  },
  "inductive": {
   "direct": 1,
@@ -51,13 +51,13 @@
  },
  "privé": {
   "direct": 0,
-  "non retrouvé": 88,
+  "non retrouvé": 97,
   "référence transitive": 12
  },
  "public": {
-  "direct": 3377,
-  "non retrouvé": 519,
-  "référence transitive": 1342
+  "direct": 3543,
+  "non retrouvé": 540,
+  "référence transitive": 1363
  },
  "recursor": {
   "direct": 0,
@@ -70,8 +70,8 @@
   "référence transitive": 4
  },
  "theorem": {
-  "direct": 2726,
-  "non retrouvé": 358,
-  "référence transitive": 1221
+  "direct": 2880,
+  "non retrouvé": 385,
+  "référence transitive": 1242
  }
 }

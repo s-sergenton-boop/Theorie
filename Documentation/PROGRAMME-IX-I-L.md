@@ -92,3 +92,15 @@ intégrée et certifiée localement au [bilan 185](BILANS/BILAN-185.md).
 IX.J.2, IX.J.3, IX.J.4 et IX.K–IX.L : programme prévisionnel inchangé,
 non engagés. Pas d'approbation automatique des étapes ultérieures. Le miroir
 public reste à 183 jusqu'à la clôture d'IX.J. Attendre instructions.
+
+## État après l'étude 186
+Le lot 185 a été publié avec autorisation (commit b7b3a68) : ceci
+actualise le constat historique du paragraphe précédent sur le miroir.
+IX.J.1 est certifiée et clôturée. IX.J.2 : [étude 186](ETUDES/ETUDE-186-IX-J-2.md)
+et programme détaillé de 45 objectifs approuvés ; formalisation et missions
+non engagées. IX.J.3–4 et IX.K–IX.L non engagées, sans approbation automatique
+des objectifs détaillés ultérieurs. Prochaine publication non engagée.
+
+## État validé 187
+
+IX.J.2 : 45/45 objectifs intégrés et certifiés techniquement ; [registre exhaustif](ETUDES/ETUDE-187-INTEGRATION.md), [bilan 187](BILANS/BILAN-187.md). P3 approuvée le 19 décembre 2026. IX.J.3–4 et IX.K–IX.L non engagées. Programme prévisionnel inchangé ; aucune approbation automatique des étapes suivantes.

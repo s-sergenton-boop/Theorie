@@ -29,3 +29,5 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [BILAN-183.md](BILAN-183.md) — clôture IX.I, transferts, réduction et perfection ; validation 182c.
 
 - [BILAN-185.md](BILAN-185.md) — IX.J.1 validée, intégration et certification définitive du test B, bilan méthodologique.
+
+- [Bilan 187 — Intégration et certification IX.J.2](BILAN-187.md) : état scientifique validé, P3 approuvée.
