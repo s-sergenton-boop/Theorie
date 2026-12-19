@@ -4,11 +4,13 @@
 
 **Statut :** énoncés présents dans les sources, validation formelle globale 119e rapportée ; ni recompilation ni nouvelle revue conceptuelle/mathématique exhaustive. Les formulations ci-dessous sont des synthèses ; consulter les signatures exactes. Les études et décisions historiques ne valent pas validation indépendante.
 
+**Actualisation E7 :** état scientifique courant 189, IX.J.3 validée en P3 ; les notices historiques conservent leur portée datée. Voir [état de référence](../ETAT-REFERENCE.md).
+
 ## Acquis et portée
-Dirichlet, Thomson, Schur, déterminants, TU, Cauchy-Binet, forêts et arbres unitaires. C=τ/F, R=F/τ sous hypothèses. H primitif divise les déterminants à deux pôles des niveaux et composantes, W par transposition. Dimensions et côtés primitifs ≤2^n, finitude à ordre fixé modulo équivalence, sans canonisation ni algorithme. Extensions pondérées, mineurs non principaux, réponse générale différés.
+Dirichlet, Thomson, Schur, déterminants, TU, Cauchy-Binet, forêts et arbres unitaires. C=τ/F, R=F/τ sous hypothèses. H primitif divise les déterminants à deux pôles des niveaux et composantes, W par transposition. Dimensions et côtés primitifs ≤2^n, finitude à ordre fixé modulo équivalence, sans canonisation ni algorithme. Extensions pondérées intégrées en 185–187 ; théorème général des mineurs quelconques non orientés pondérés acquis en 189. Voir les sections IX.J.1–3 ci-dessous.
 
 ## Limites et distinctions
-Déterminants principaux unitaires ; une racine donne les arbres, deux racines les forêts séparant les pôles. Pour les formules de résistance, pôles distincts et reliés. Pas de généralisation pondérée ni canonisation.
+Déterminants principaux unitaires ; une racine donne les arbres, deux racines les forêts séparant les pôles. Pour les formules de résistance, pôles distincts et reliés. Le théorème général pondéré des mineurs quelconques (189) vaut sur un anneau commutatif, sans hypothèse de positivité, de connexité ni d’inversibilité. Les interprétations électriques conservent leurs hypothèses propres. Pas de canonisation générale.
 
 ## Correspondances Lean
 `Network.reducedLaplacian_det_eq_card_rootedSpanningForests`, `Network.reducedLaplacian_singleton_det_eq_card_spanningTrees`, `finite_tilingClassesOfOrder`.
@@ -308,3 +310,22 @@ Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../
 - Certificats exacts à une arête, à racine commune, K4 et cas limites ; distinction entre calculs directs et spécialisations.
 
 Voir le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md), notamment les sections 4 et 5 pour les hypothèses et la nature des certificats.
+
+## Relations scientifiques de référence E7
+
+Synthèse transversale des acquisitions validées en 185, 187 et 189 ; les signatures Lean font foi.
+
+- **Unitaire et pondéré (185).** `Network.weightedLaplacian_one` et `Network.weightedReducedLaplacian_one` ([WeightedLaplacian](../../Reseaux/WeightedLaplacian.lean)) restituent les laplaciens unitaires pour des poids égaux à 1. `Network.weightedSourceTransfer_one` ([WeightedCompatibility](../../Reseaux/WeightedCompatibility.lean)) restitue le transfert unitaire.
+- **Transferts particuliers et généraux (185–189).** `Network.weightedSourceTransfer_pairSource_eq_groundedElementaryTransfer` ([GroundedForestTransfer](../../Reseaux/GroundedForestTransfer.lean)) spécialise le transfert général réel aux sources par paires. `Network.weightedSourceTransfer_eq_gradient_pairing` ([WeightedTransferForms](../../Reseaux/WeightedTransferForms.lean)) donne le couplage énergétique sous positivité stricte, accès à la masse et somme nulle de la source injectée.
+- **Arbres et forêts enracinées (187).** `Network.weightedSpanningTreeSum_eq_rootedForestSum` identifie les arbres au cas singleton ; `Network.weightedRootedForestSum_one` restitue le dénombrement unitaire ([WeightedForestEnumeration](../../Reseaux/WeightedForestEnumeration.lean)). `Network.weightedReducedLaplacian_det_eq_rootedForestSum` établit la formule déterminant-forêts ([WeightedMatrixTree](../../Reseaux/WeightedMatrixTree.lean)).
+- **Polynômes de bases et d’arbres (187).** `Network.basisPolynomial_univ_eq_spanningTreePolynomial` identifie les deux polynômes lorsque tous les sommets atteignent la racine ([BasisPolynomial](../../Graphes/BasisPolynomial.lean)). `Network.spanningTreePolynomial_eval₂` restitue la somme pondérée par évaluation ([ForestPolynomials](../../Reseaux/ForestPolynomials.lean)).
+- **Forêts doublement enracinées et séparatrices (189).** `Network.isDoubleRootedForest_pair_iff_separation` caractérise la séparation des racines relativement à la masse dans une forêt couvrante à deux composantes ([TwoComponentForestSeparation](../../Reseaux/TwoComponentForestSeparation.lean)). `Network.groundedElementaryTransferNumerator_eq_separatingForestSum` exprime le numérateur diagonal comme somme des poids des forêts séparatrices ([TwoComponentForestTransfer](../../Reseaux/TwoComponentForestTransfer.lean)).
+- **Mineurs principaux et quelconques (189).** `Network.weightedAllMinorsMatrixTree` et `Network.weightedAllMinorsMatrixTree_fin` donnent la formule signée de Chaiken sur un anneau commutatif, pour des sommets indexés par Fin n et des ensembles de racines de même cardinal ([WeightedAllMinorsMatrixTree](../../Reseaux/WeightedAllMinorsMatrixTree.lean)). `Network.weightedReducedLaplacian_det_eq_rootedForestSum_of_allMinors` restitue le cas principal ([WeightedAllMinorsCompatibility](../../Reseaux/WeightedAllMinorsCompatibility.lean)).
+
+### Inverses et interprétation électrique
+
+Dans [GroundedForestInverse](../../Reseaux/GroundedForestInverse.lean), `Network.groundedCofactor_eq_doubleRootedForestSum` exprime les cofacteurs par les forêts doublement enracinées. `Network.weightedReducedLaplacian_inv_apply_eq_doubleRootedForestSum` utilise les inverses totalisés, sans supposer leur inversibilité effective. Celle-ci est caractérisée séparément par `Network.weightedReducedLaplacian_singleton_isUnit_iff_spanningTreeSum`.
+
+Dans [TwoComponentForestTransfer](../../Reseaux/TwoComponentForestTransfer.lean), `Network.weightedEffectiveResistance_eq_separatingForestRatio` établit le quotient forêt/arbre pour les conductances réelles strictement positives, les pôles distincts et tous les sommets reliés au pôle de référence. Ces hypothèses physiques ne sont pas imposées au théorème algébrique général de Chaiken.
+
+Les interfaces scientifiques fondées sur Mathlib sont présentées dans [Fondations](Fondations.md). Voir également le [registre scientifique](../../THEOREMES.md) et le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md).

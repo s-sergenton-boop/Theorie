@@ -33,6 +33,9 @@ Tiling W H n, Square : famille indexée de carrés fermés axiaux positifs, int�
 - L276–279 : 111c — Incidences géométriques
 
 ## Réseaux et algèbre
+
+**Synthèse transversale E7 :** les conventions historiques unitaires ci-dessous sont complétées par les définitions pondérées et les transferts de IX.J.1, les sommes et polynômes de IX.J.2, puis les forêts doublement enracinées et les mineurs quelconques de IX.J.3. Voir les sections correspondantes en fin de registre et les [relations scientifiques](Documentation/Theoremes/Algebre-Arithmetique.md). Les constructions totalisées restent distinctes de leurs interprétations sous hypothèses.
+
 Network V E : tail/head, identités d’arêtes, boucles et parallèles, conductances unitaires. Incidence A : + au tail, − au head ; courant Aᵀp, divergence Ai, L=AAᵀ. Dirichlet frontière quelconque ; distinguer courant de potentiel et flot arbitraire. Grandeurs effectives sous conditions de pôles distincts et reliés. Restriction par sous-type d’arêtes, ne pas fusionner les parallèles. Forêts couvrantes enracinées : une racine par composante ; cofacteurs principaux, cas limites dans notices 057–061b3.
 
 **Notices historiques à consulter** (lignes du registre original, parfois propositions remplacées) :

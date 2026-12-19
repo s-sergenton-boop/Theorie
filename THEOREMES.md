@@ -4,6 +4,8 @@
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
+**Synthèse transversale E7 :** [relations scientifiques des lots 185, 187 et 189](Documentation/Theoremes/Algebre-Arithmetique.md) et [interfaces scientifiques fondées sur Mathlib](Documentation/Theoremes/Fondations.md). Les identifiants historiques T01–T14 sont conservés ; aucune nouvelle certification ni aucun nouvel identifiant T.
+
 ## Domaines
 - [Fondations et réseaux géométriques](Documentation/Theoremes/Fondations.md) — T01, T02, T03, T04, T05, T06, T08, T09, T11, T12
 - [Algèbre matricielle et arithmétique](Documentation/Theoremes/Algebre-Arithmetique.md) — T07, T08, T09
@@ -22,7 +24,7 @@
 | T04 | Kirchhoff | Conservation locale par composante, flux ±W, courant = côté. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T05 | Laplacien | L=AAᵀ, identité énergétique, inversibilité du réduit sous accès à la frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T06 | Dirichlet | Unicité et existence rationnelle sous hypothèses de frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées des mineurs principaux intégrées en 187 ; mineurs non principaux différés. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
+| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées des mineurs principaux intégrées en 187 ; théorème général des mineurs quelconques pondérés pour les réseaux non orientés acquis et certifié en 189 (Chaiken). | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
 | T08 | Commensurabilité | Dimensions, côtés et coordonnées normalisés par H rationnels. | [Fondations](Documentation/Theoremes/Fondations.md) |
 | T09 | Primitivité | Échelle positive primitive unique pour pavage indexé fixé ; bornes et finitude modulo équivalence, sans canonisation. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
 | T10 | Reconstruction | Dualité et complétions acquises ; Reconstruction fermée et critère de perfection acquis en 122b ; caractérisation existentielle à dimensions et ordre fixés validée en 124a ; normalisation générale non établie. | [Dualite](Documentation/Theoremes/Dualite.md) |

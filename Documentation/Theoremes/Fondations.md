@@ -4,6 +4,8 @@
 
 **Statut :** énoncés présents dans les sources, validation formelle globale 119e rapportée ; ni recompilation ni nouvelle revue conceptuelle/mathématique exhaustive. Les formulations ci-dessous sont des synthèses ; consulter les signatures exactes. Les études et décisions historiques ne valent pas validation indépendante.
 
+**Actualisation E7 :** état scientifique courant 189, IX.J.3 validée en P3 ; les notices historiques conservent leur portée datée. Voir [état de référence](../ETAT-REFERENCE.md).
+
 ## Acquis et portée
 Tiling W H n : carrés fermés positifs axiaux, intérieurs disjoints, recouvrement exact. Aire/énergie, Kirchhoff niveaux/composantes. Dirichlet et transposition ⇒ W/H, x/H, y/H, côtés/H rationnels. Intégralité iff côtés intégraux ; unique échelle positive donnant côtés entiers PGCD 1 (pas forcément PGCD W,H). IsPerfect = injectivité côtés ; B02 ajoute 1<n. IsComposite = sous-famille propre ≥2 pièces de réunion rectangulaire. Certificats primitifs 32×33 ordre9 et 112×112 ordre21. PackedTiling.Equivalent : homothétie positive, réindexation, réflexion, transposition ; invariants ordre/perfection/carré ; représentants primitifs, pas de canonisation. Network V E : tail/head, indices, boucles/parallèles, conductances unitaires, incidence A, L=AAᵀ. Accès à frontière ⇒ unicité et inversibilité réduit ℝ ℚ, extension rationnelle. Topologie/IntersectionGraph : composantes des unions finies de fermés connexes ↔ graphe d’intersection. HComponent : côtés horizontaux fermés, contacts ponctuels inclus, supports segments, pôles distincts, courant=côté>0, pas de boucle ; perfection ⇒ paires d’extrémités injectives. Divergence 0 interne, ±W aux pôles, flux = longueur. Chemins haut vers tout sommet vers bas. Projection surjective LevelNetwork conserve pôles, extrémités, courant et énergie, divergence agrégée.
 
@@ -173,3 +175,16 @@ Le module `Graphes.DoubleRootedForests` introduit les forêts doublement enracin
 Les résultats génériques demeurent indépendants des hypothèses électriques. Les cinq redondances identifiées par P2 sont écartées conformément aux arbitrages humains.
 
 Voir le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md).
+
+## Interfaces scientifiques de référence E7
+
+Les constructions du projet s’articulent avec les structures et résultats de Mathlib, sans identification abusive des représentations.
+
+- [SimpleSupport](../../Graphes/SimpleSupport.lean) : `Network.edgePair` utilise `Sym2` ; `Network.simpleSupport` construit un `SimpleGraph` sous hypothèse d’absence de boucles. `Network.simpleSupport_reachable` conserve l’accessibilité. `Network.supportEdge_surjective` établit la surjectivité de la projection des indices vers les arêtes du support simple ; `Network.supportEdgeEquiv` exige en outre l’injectivité des paires d’extrémités. Les indices d’arêtes parallèles restent distincts dans le réseau.
+- [IncidenceSpaces](../../Graphes/IncidenceSpaces.lean) : `Network.connectivityGraph` élimine les adjacences réflexives ; `Network.connectivityGraph_reachable` conserve l’accessibilité. `Network.finrank_cutSpace_add_components` relie la dimension de l’espace des coupures au nombre de composantes connexes, dans le cadre linéaire de sa signature.
+- [IncidenceUnimodular](../../Graphes/IncidenceUnimodular.lean) : `HasSignedUnitColumns.isTotallyUnimodular` et `Network.incidence_isTotallyUnimodular` établissent l’unimodularité totale au sens de `Matrix.IsTotallyUnimodular`, y compris pour les réseaux comportant des boucles ou des arêtes parallèles.
+- [ForestPolynomials](../../Reseaux/ForestPolynomials.lean) : `Network.spanningTreePolynomial_eval₂` relie les polynômes multivariés de Mathlib aux sommes pondérées des arbres.
+
+Ces interfaces scientifiques sont distinctes des interfaces géométriques propres aux pavages. Elles ne constituent ni une identification générale entre réseaux indexés et graphes simples, ni une identification revendiquée avec une structure de matroïde de Mathlib.
+
+Voir les six autres familles de relations scientifiques dans [Algèbre matricielle et arithmétique](Algebre-Arithmetique.md), ainsi que le [registre scientifique](../../THEOREMES.md).

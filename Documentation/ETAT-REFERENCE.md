@@ -297,3 +297,13 @@ Comparaison avec 187 : 409 constantes supplémentaires, aucune suppression histo
 Les huit pièces publiques d’audit sont des copies intégrales vérifiées du contrôle définitif du 19 décembre 2026 à 17:08:55 UTC. Le contrôle préalable 086 confirme que seules les empreintes documentaires ont évolué ; sources, outils et technique demeurent conformes à la certification. Le périmètre nominatif de publication vérifié en 087 comprend 54 fichiers, dont 27 nouveaux modules Lean. Aucune nouvelle compilation ni aucun nouvel audit.
 
 La publication distante est soumise à autorisation humaine explicite de push ; sa réalisation doit être constatée par comparaison des références Git locale et distante.
+
+## Consolidation documentaire E7
+
+Le lot 189 demeure la référence scientifique validée en P3 : 382 modules Lean, 3866 déclarations auditées et 5964 constantes distinctes. Ces trois indicateurs décrivent des périmètres différents et ne doivent pas être confondus. Lean 4.33.1 et Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` restent les références techniques de cet état.
+
+La consolidation E7 actualise la présentation scientifique des acquisitions 185, 187 et 189 : cas unitaires et pondérés, transferts particuliers et généraux, arbres et forêts enracinées, polynômes de bases et d’arbres, forêts doublement enracinées et séparatrices, mineurs principaux et quelconques, interfaces scientifiques fondées sur Mathlib.
+
+Points d’entrée : [registre des théorèmes](../THEOREMES.md), [registre des définitions](../DEFINITIONS.md), [relations algébriques](Theoremes/Algebre-Arithmetique.md), [interfaces scientifiques](Theoremes/Fondations.md), [bilan 189](BILANS/BILAN-189.md) et [registre exhaustif 189](ETUDES/ETUDE-189-INTEGRATION.md).
+
+E7 est une consolidation documentaire, sans nouveau lot scientifique, sans nouvelle compilation ni nouvelle certification. Les hypothèses des résultats électriques sont distinguées de la généralité algébrique du théorème de Chaiken. Les notices historiques et les conventions fondamentales sont conservées.
