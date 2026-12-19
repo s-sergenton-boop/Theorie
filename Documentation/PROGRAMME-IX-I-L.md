@@ -104,3 +104,12 @@ des objectifs détaillés ultérieurs. Prochaine publication non engagée.
 ## État validé 187
 
 IX.J.2 : 45/45 objectifs intégrés et certifiés techniquement ; [registre exhaustif](ETUDES/ETUDE-187-INTEGRATION.md), [bilan 187](BILANS/BILAN-187.md). P3 approuvée le 19 décembre 2026. IX.J.3–4 et IX.K–IX.L non engagées. Programme prévisionnel inchangé ; aucune approbation automatique des étapes suivantes.
+
+## État après l'étude 188
+Publication du lot 187 confirmée (commit 100f262b32ea715d87c05996f9a03ae610bcb1e2), IX.J.2 intégrée et certifiée. IX.J.3 et IX.J.4 : [étude conjointe 188](ETUDES/ETUDE-188-IX-J-3-4.md), 73 objectifs A–L approuvés (34+39), périmètre non dirigé et fini pondéré ; résultats attendus, aucune formalisation ni mission engagée. Les orientations IX.K–IX.L restent prévisionnelles et non engagées. Aucune publication supplémentaire ; attendre instructions.
+
+## État validé 189
+
+IX.J.3 : 34/34 objectifs intégrés et certifiés scientifiquement, 27 nouveaux modules, 323 déclarations explicites conservées. Voir le [registre exhaustif 189](ETUDES/ETUDE-189-INTEGRATION.md). P1, P2 et P3 acquis ; état scientifique validé 189.
+
+IX.J.4 : 39 objectifs approuvés dans l’étude 188, mais aucune production ni intégration engagée au titre du lot 189. Son lancement requiert une instruction humaine distincte. IX.K–IX.L restent prévisionnelles et non engagées. Aucun changement du programme scientifique approuvé.

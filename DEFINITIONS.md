@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.J.2 intégrée dans le candidat 187, certification technique réussie, P3 en attente ; 355 modules, 3543 déclarations auditées, 5555 constantes distinctes. Voir [bilan 187](Documentation/BILANS/BILAN-187.md).
+État courant : IX.J.3 intégrée et validée en P3 au lot 189 ; 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Voir [bilan 189](Documentation/BILANS/BILAN-189.md).
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -205,4 +205,45 @@ Douze nouvelles définitions, sans modification des définitions historiques :
 - Network.weightedAllRootedForestSum : somme pondérée sur les familles de forêts et leurs choix distincts de racines.
 - Elementary.twoComponentNetwork : réseau fini de certification à deux composantes.
 
-Les familles historiques et les conventions de Network sont conservées. Les poids nuls sont admis dans les résultats combinatoires appropriés, sans extension automatique de leur interprétation électrique. Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md). P3 en attente.
+Les familles historiques et les conventions de Network sont conservées. Les poids nuls sont admis dans les résultats combinatoires appropriés, sans extension automatique de leur interprétation électrique. Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md). P3 approuvée.
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+Les 34 nouvelles définitions suivantes appartiennent à l’espace de noms `Theorie.Reseaux` ; aucune définition historique n’est modifiée.
+
+- `Network.IsDoubleRootedForest`.
+- `Network.doubleRootedForestCoefficient`.
+- `Network.doubleRootedSpanningForests`.
+- `Network.forestSeparationIndicator`.
+- `Network.forestSignedSeparation`.
+- `Network.groundedElementaryTransfer`.
+- `Network.groundedElementaryTransferNumerator`.
+- `Network.groundedForestNumerator`.
+- `Network.groundedInverseKernel`.
+- `Network.reachedRoot`.
+- `Network.rootCorrespondence`.
+- `Network.rootCorrespondencePerm`.
+- `Network.rootCorrespondencePermOfCard`.
+- `Network.separatingTwoComponentSpanningForests`.
+- `Network.signedDoubleRootedForestSum`.
+- `Network.twoComponentSpanningForests`.
+- `augmentedColumns`.
+- `augmentedMinorExponent`.
+- `chaikenCommonRootNetwork`.
+- `chaikenEdgelessNetwork`.
+- `chaikenK4NegativeForest`.
+- `chaikenK4Network`.
+- `chaikenK4PositiveForest`.
+- `chaikenSingleEdgeNetwork`.
+- `deletedPositionSign`.
+- `finAugmentedColumns`.
+- `leadingColumnIndex`.
+- `orderedComplementEquiv`.
+- `orderedDeletedMinor`.
+- `trailingColumnIndex`.
+- `trailingColumnPerm`.
+- `truncateComplementEnumeration`.
+- `truncateRootEnumeration`.
+- `vertexUnitColumns`.
+
+Les constructions totalisées, notamment les inverses et quotients, ne dispensent pas des hypothèses des théorèmes d’inversibilité et d’interprétation physique. Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md).

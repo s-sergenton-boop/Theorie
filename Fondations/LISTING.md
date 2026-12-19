@@ -1,6 +1,6 @@
 # Fondations — architecture 161
 
-13 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+28 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [CauchyBinet.lean](CauchyBinet.lean) — énumération de référence des sous-ensembles de cardinal fixé ; regroupement des injections par image et permutations ; formule rectangulaire de Cauchy-Binet sur anneau commutatif.
 - [CauchyBinetExpansion.lean](CauchyBinetExpansion.lean) — développement du déterminant d'un produit rectangulaire par fonctions d'indexation ; annulation pour colonnes répétées, somme restreinte aux fonctions injectives ; anneau commutatif, types finis quelconques.
@@ -19,3 +19,28 @@
 - [RankOneUpdates.lean](RankOneUpdates.lean) — Woodbury spécialisé, déterminant et inverse de rang un.
 
 IX.I validée globalement en 182c ; voir [bilan 183](../Documentation/BILANS/BILAN-183.md).
+
+## IX.J.2 — intégration 187, complément documentaire
+
+- [DiagonalDeterminant.lean](DiagonalDeterminant.lean) — acquis 187 ; 1 directives nominatives d’audit.
+- [EdgeSetMonomialTransport.lean](EdgeSetMonomialTransport.lean) — acquis 187 ; 1 directives nominatives d’audit.
+- [EdgeSetMonomials.lean](EdgeSetMonomials.lean) — acquis 187 ; 7 directives nominatives d’audit.
+- [FiniteEdgeWeights.lean](FiniteEdgeWeights.lean) — acquis 187 ; 10 directives nominatives d’audit.
+- [RetainedEdgeTransport.lean](RetainedEdgeTransport.lean) — acquis 187 ; 4 directives nominatives d’audit.
+- [WeightedCauchyBinet.lean](WeightedCauchyBinet.lean) — acquis 187 ; 4 directives nominatives d’audit.
+
+Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATION.md).
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+- [AugmentedColumns.lean](AugmentedColumns.lean) — 22 déclarations explicites auditées.
+- [ComplementaryMinorSigns.lean](ComplementaryMinorSigns.lean) — 5 déclarations explicites auditées.
+- [GroundedMinorCoordinates.lean](GroundedMinorCoordinates.lean) — 6 déclarations explicites auditées.
+- [OrderedEnumerationTransport.lean](OrderedEnumerationTransport.lean) — 3 déclarations explicites auditées.
+- [OrderedMinors.lean](OrderedMinors.lean) — 6 déclarations explicites auditées.
+- [RootComplementSigns.lean](RootComplementSigns.lean) — 6 déclarations explicites auditées.
+- [RootPairSigns.lean](RootPairSigns.lean) — 11 déclarations explicites auditées.
+- [SignedComplementaryMinors.lean](SignedComplementaryMinors.lean) — 39 déclarations explicites auditées.
+- [WeightedMixedCauchyBinet.lean](WeightedMixedCauchyBinet.lean) — 1 déclarations explicites auditées.
+
+Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

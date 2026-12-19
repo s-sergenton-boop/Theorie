@@ -405,3 +405,11 @@ aucune revendication de lecture intégrale ou compilation.
 ## Intégration 187 — IX.J.2
 
 Intégration fondée sur les lectures ciblées de l’étude 186 et les missions expertisées P2. Voir [registre 187](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](Documentation/BILANS/BILAN-187.md). Aucune nouvelle lecture externe revendiquée, aucune nouvelle numérotation B.
+
+## Lot documentaire 188 — IX.J.3–4, lectures ciblées
+[Étude conjointe 188](Documentation/ETUDES/ETUDE-188-IX-J-3-4.md).
+Chaiken (B12), DOI 10.1137/0603033, résumé éditeur et passages numérisés (forêts, racines, parité, annulation) ; Wagner, Combinatorics of Electrical Networks, §I, th. 7 et passages sur Cauchy–Binet ; Burton–Pemantle (1993), introduction, th. 4.2, passages de preuve et cor. 4.4 ; Lyons–Peres (2016), chap. 4 §4.2, (4.3)–(4.8) et attribution historique du cas à deux arêtes à B02 ; Lyons (2003), section 2, (2.1)–(2.2), passage section 8 ; de Jong–Shokrieh (2022), §§7C–7D, th. 7.8, (7-1)–(7-2). Références, liens, limites de lecture, hypothèses et ressources Mathlib verrouillée dans l'étude. Pas de nouvelle numérotation B, ni revendication de lecture intégrale ou compilation. Acquis 187 distincts des 73 résultats attendus.
+
+## Intégration 189 — IX.J.3
+
+Intégration fondée sur les lectures ciblées de l’étude 188 et les six missions Mission017A–F expertisées P2. Théorème pondéré des mineurs quelconques de Chaiken dans le cadre non dirigé, cofacteurs forestiers, inverses et formes de transfert. Voir le [registre scientifique 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md). Aucune nouvelle lecture externe revendiquée, aucune nouvelle numérotation B. IX.J.4 reste hors périmètre.

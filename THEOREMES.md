@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : IX.J.2 intégrée dans le candidat 187, certification technique réussie, P3 en attente ; 355 modules, 3543 déclarations auditées, 5555 constantes distinctes. Voir [bilan 187](Documentation/BILANS/BILAN-187.md).
+État courant : IX.J.3 intégrée et validée en P3 au lot 189 ; 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Voir [bilan 189](Documentation/BILANS/BILAN-189.md).
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -164,4 +164,14 @@ Les 45 objectifs A–H de l’étude 186 sont couverts : sommes pondérées, Cau
 
 27 modules nouveaux, 166 déclarations explicites nouvelles (12 définitions et 154 théorèmes), quatre redondances traitées et deux certificats anonymes G4 conservés. Compilation globale et audit consolidé réussis ; aucune constante historique supprimée ni modification détectée de type ou de corps. Aucun nouveau numéro T.
 
-Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et le [bilan 187](Documentation/BILANS/BILAN-187.md). P3 en attente ; IX.J.3 non engagée.
+Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et le [bilan 187](Documentation/BILANS/BILAN-187.md). P3 approuvée ; IX.J.3 validée au lot 189.
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+Les 34 objectifs A–F de l’étude 188 sont couverts : mineurs ordonnés et signes complémentaires, forêts doublement enracinées, mineurs signés d’incidence, théorème pondéré de Chaiken, cofacteurs et inverses réduits, formes de transfert, sommes forestières de séparation et certificats exacts.
+
+Le théorème général des mineurs quelconques est établi pour les réseaux non orientés pondérés sur un anneau commutatif quelconque, sans hypothèse de positivité, de connexité ou d’inversibilité. Les interprétations électriques conservent leurs hypothèses propres.
+
+27 modules nouveaux, 323 déclarations explicites conservées (34 définitions et 289 théorèmes), cinq redondances éliminées par arbitrage humain. Certification globale : 382 modules, 3866 déclarations auditées, 5964 constantes distinctes ; aucun avertissement, aucune anomalie ni divergence. Aucun acquis historique supprimé. Aucun nouveau numéro T.
+
+Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md). P3 acquise ; IX.J.4 non engagée.

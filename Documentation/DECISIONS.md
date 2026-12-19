@@ -133,3 +133,22 @@ P1 et P2 acquis. Intégration technique des 21 missions dans 27 modules, 166 dé
 ## Confirmation P3 — 19 décembre 2026
 
 Approbation explicite de l’utilisateur : intégration et certification scientifique d’IX.J.2 validées, avec maintien des réserves du rapport final de phase 5. P1, P2 et P3 acquis ; phase 5 close. La phase 6 prépare la publication du lot 187, incluant le lot documentaire 186. Aucun changement scientifique ou méthodologique, aucune nouvelle compilation ni aucun nouvel audit. Le push reste soumis à autorisation explicite après présentation du rapport préalable. IX.J.3 non engagée.
+
+## 188 — Approbation du programme conjoint IX.J.3–4
+L'utilisateur confirme la publication du lot 187 (commit 100f262b32ea715d87c05996f9a03ae610bcb1e2), demande l'étude conjointe et approuve les 73 objectifs A–L présentés : 34 pour Chaiken dans le cadre non dirigé pondéré, 39 pour les courants de transfert finis pondérés, dont 11 objectifs de certificats. Les extensions dirigées, infinies et la théorie générale des mesures déterminantales sont différées. Voir [étude 188](ETUDES/ETUDE-188-IX-J-3-4.md). Conservation exclusivement documentaire, référence scientifique 187 inchangée. Aucun découpage en missions, aucun Lean, aucune compilation ni publication ; METHODOLOGIE inchangée. Attendre instructions.
+
+## 189 — Intégration IX.J.3, décision P3 en attente
+
+Mandat humain limité aux 34 objectifs IX.J.3 de l’étude 188. P1 et P2 acquis ; traitement des 14 réserves non bloquantes accepté. Intégration des six missions dans 27 modules, avec conservation des acquis historiques et des hypothèses scientifiques.
+
+Arbitrages humains : conservation de la classification agrégée P2 sans reconstruction des classifications nominatives manquantes ; élimination des cinq déclarations de classe C ; remplacement par les résultats généraux historiques ou Mathlib et par des preuves algébriques directes ; suppression de huit lignes locales inutilisées. Aucune modification des sources expérimentales, des sources Lean historiques ou de METHODOLOGIE.
+
+323 déclarations conservées, dont 34 définitions et 289 théorèmes. Certification globale et conservation patrimoniale acquises. Voir le [registre 189](ETUDES/ETUDE-189-INTEGRATION.md). Le maintien de trois imports explicites redondants supplémentaires demeure une proposition architecturale soumise à P3.
+
+P3 réservée à l’utilisateur. Phase 6 non engagée ; aucune autorisation de commit ou de push. IX.J.4 strictement exclue.
+
+## Confirmation P3 du lot 189 — 19 décembre 2026
+
+Approbation explicite de l’utilisateur : « J’approuve », en réponse à la soumission officielle du rapport final de phase 5. Intégration et certification scientifique IX.J.3 validées, architecture définitive approuvée, maintien des quatre réserves résiduelles accepté, dont les trois imports redondants explicites.
+
+P1, P2 et P3 acquis ; phase 5 close. Phase 6 engagée pour préparer la publication des lots 188 et 189. Aucun changement scientifique ou méthodologique. Le push reste soumis à autorisation explicite distincte. IX.J.4 non engagée.

@@ -1,6 +1,6 @@
 # Graphes — architecture 161
 
-43 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+47 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [BoundaryExtrema.lean](BoundaryExtrema.lean) — extrema de la frontière extérieure dans un ordre linéaire et frontière à deux sommets.
 - [EdgeSeparations.lean](EdgeSeparations.lean) — frontières des partitions indexées, séparations non triviales, arêtes parallèles et complétion.
@@ -55,3 +55,17 @@
 ## IX.H.5 — validé en 168a
 - [GraphicRankDuality.lean](GraphicRankDuality.lean) — bases complémentaires, formule de rang dual, échange corang-nullité.
 - [TutteDuality.lean](TutteDuality.lean) — dualité du polynôme par complémentation des parties.
+
+## IX.J.2 — intégration 187, complément documentaire
+
+- [BasisPolynomial.lean](BasisPolynomial.lean) — acquis 187 ; 16 directives nominatives d’audit.
+- [BasisPolynomialMinors.lean](BasisPolynomialMinors.lean) — acquis 187 ; 6 directives nominatives d’audit.
+- [EdgeBasisMinors.lean](EdgeBasisMinors.lean) — acquis 187 ; 5 directives nominatives d’audit.
+
+Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATION.md).
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+- [DoubleRootedForests.lean](DoubleRootedForests.lean) — 14 déclarations explicites auditées.
+
+Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

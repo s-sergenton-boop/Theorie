@@ -1,10 +1,10 @@
 # Audit consolidé
 
-État formel de référence 187, IX.J.2 validée en P3 (19 décembre 2026).
+État formel de référence 189, IX.J.3 validée en P3 (19 décembre 2026).
 
-355 modules Lean, 3 543 noms de la sélection historique, 5 555 constantes distinctes et 5 582 occurrences ; 746 imports et 37 redondances structurelles. Compilation globale (3 217 jobs), tests témoins, audit historique et inspection consolidée réussis, sans avertissement projet, anomalie ni divergence. Axiomes usuels uniquement.
+382 modules Lean, 3 866 noms de la sélection historique, 5 964 constantes distinctes et 5 994 occurrences ; 795 imports et 40 redondances structurelles. Compilation globale (3 244 jobs), tests témoins, audit historique et inspection consolidée réussis, sans avertissement projet, anomalie ni divergence. Axiomes usuels uniquement.
 
-Les huit fichiers suivants sont des copies intégrales du rapport consolidé original `temp/controle134-xw1xd04q/rapport.json`, vérifiées par empreintes. Les autres pièces et journaux restent dans l’installation locale.
+Les huit fichiers suivants sont des copies intégrales des pièces du contrôle consolidé original `temp/controle134-8aqezi3n/`, vérifiées par empreintes. Les autres pièces et journaux restent dans l’installation locale.
 
 - [rapport.json](rapport.json) — synthèse du contrôle.
 - [index.tsv](index.tsv) — index des déclarations.
@@ -19,6 +19,10 @@ Ces fichiers décrivent un état validé ; ils ne constituent pas une nouvelle c
 
 Les chemins locaux éventuellement présents sont ceux de l’environnement ayant produit le rapport original. Ils sont conservés sans modification des pièces conformément à la publication 169.
 
-L'état public antérieur est conservé dans l'historique Git au commit [b7b3a68](https://github.com/s-sergenton-boop/Theorie/tree/b7b3a68afd4c008b371e2a5bcaf458c1f3346b2f/Documentation/Audit). Aucun audit nouveau n'est lancé pour cette publication ; la certification reste celle du lot 187 (CONTROLE_134b=OK).
+L’état public antérieur 187 est conservé dans l’historique Git au commit [100f262](https://github.com/s-sergenton-boop/Theorie/tree/100f262b32ea715d87c05996f9a03ae610bcb1e2/Documentation/Audit). Aucun audit nouveau n’est lancé pour cette publication ; la certification reste celle du lot 189, contrôle définitif du 19 décembre 2026 à 17:08:55 UTC.
 
-Empreinte SHA-256 du rapport original : `b345bf76ec17738ad9ae65c72e9658fefcb3059f3d9ad61077a2631f517094a9`. Son empreinte documentaire précède la consolidation finale ; les sources certifiées sont inchangées. Les limites de couverture et les réserves historiques sont consignées dans le [bilan 187](../BILANS/BILAN-187.md).
+Empreinte SHA-256 du rapport original : `ffbff4e6e697ce33820815e6d00820a9a33f8237ae0c1b622a32e59d91090770`.
+
+Empreinte SHA-256 des sources certifiées : `6a0d42ad57025227d66fce6a2d77a83c756f599dbdf44be8bbe0e2fd36bc07d9`.
+
+L’empreinte documentaire du rapport précède la consolidation finale. Les limites de couverture, les réserves maintenues et la conservation patrimoniale sont consignées dans le [bilan 189](../BILANS/BILAN-189.md) et le [registre exhaustif](../ETUDES/ETUDE-189-INTEGRATION.md).

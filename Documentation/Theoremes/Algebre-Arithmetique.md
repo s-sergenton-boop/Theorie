@@ -294,4 +294,17 @@ et transport rationnel–réel, exemples exacts.
 
 Cauchy–Binet pondéré, développement diagonal par mineurs principaux, théorèmes pondérés matrice-arbre et matrice-forêt. Polynômes multivariés des arbres, forêts et bases graphiques : coefficients exacts, multiaffinité, degrés des monômes présents, suppression-contraction et transports vers les vrais mineurs. Polynôme conjoint arêtes-racines et coefficients déterminantaux selon le nombre de racines. Les mineurs non principaux généraux restent hors du périmètre acquis.
 
-Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 en attente.
+Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 approuvée.
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+- Cauchy-Binet mixte pondéré et développement complémentaire signé sur anneau commutatif.
+- Annulation et valeurs unitaires des mineurs d’incidence forestiers ; produit signé associé à la correspondance des racines.
+- Théorème général des mineurs quelconques : `Network.weightedAllMinorsMatrixTree` et `Network.weightedAllMinorsMatrixTree_fin`.
+- Compatibilité avec les mineurs principaux, réorientation, échange des racines et spécialisations entières.
+- Cofacteurs forestiers : `Network.groundedCofactor_eq_doubleRootedForestSum`.
+- Inverse totalisé et critère d’inversibilité : `Network.weightedReducedLaplacian_inv_apply_eq_doubleRootedForestSum` et `Network.weightedReducedLaplacian_singleton_isUnit_iff_spanningTreeSum`.
+- Formes de transfert, sommes signées de séparation indépendantes de l’ancrage et rapports de résistance sous les hypothèses requises.
+- Certificats exacts à une arête, à racine commune, K4 et cas limites ; distinction entre calculs directs et spécialisations.
+
+Voir le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md), notamment les sections 4 et 5 pour les hypothèses et la nature des certificats.

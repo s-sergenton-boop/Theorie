@@ -31,3 +31,5 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [BILAN-185.md](BILAN-185.md) — IX.J.1 validée, intégration et certification définitive du test B, bilan méthodologique.
 
 - [Bilan 187 — Intégration et certification IX.J.2](BILAN-187.md) : état scientifique validé, P3 approuvée.
+
+- [Bilan 189 — Intégration et certification IX.J.3](BILAN-189.md) : 34 objectifs couverts, certification scientifique et patrimoniale acquise ; P3 acquise.

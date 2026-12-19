@@ -101,3 +101,7 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [ETUDE-186-IX-J-2.md](ETUDE-186-IX-J-2.md) — étude scientifique préparatoire IX.J.2, 45 objectifs approuvés A–H ; aucune formalisation ni mission engagée.
 
 - [Étude 187 — Registre scientifique d’intégration IX.J.2](ETUDE-187-INTEGRATION.md) : 170 correspondances déclaratives, 45 objectifs, P3 approuvée.
+
+- [ETUDE-188-IX-J-3-4.md](ETUDE-188-IX-J-3-4.md) — étude scientifique conjointe IX.J.3–4, 73 objectifs A–L approuvés (34+39) ; acquis 187 distincts des résultats attendus, aucune formalisation ni mission engagée.
+
+- [Étude 189 — Registre scientifique d’intégration IX.J.3](ETUDE-189-INTEGRATION.md) : 328 correspondances expérimentales, 323 déclarations conservées, 34 objectifs couverts, 14 réserves traitées ; certification acquise, P3 acquise.

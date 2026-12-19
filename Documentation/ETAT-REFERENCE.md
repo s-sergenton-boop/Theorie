@@ -268,3 +268,32 @@ La référence scientifique reste 185 ; publication Git à vérifier.
 ## Confirmation scientifique 187 — IX.J.2 validée
 
 P3 approuvée le 19 décembre 2026. 355 modules, 3543 déclarations auditées, 5555 constantes distinctes, 5582 occurrences, 746 imports directs, 37 redondances structurelles, 3217 tâches Lake. Aucun avertissement final, anomalie ou divergence ; axiomes usuels uniquement. Rapport original : temp/controle134-xw1xd04q/rapport.json, SHA-256 b345bf76ec17738ad9ae65c72e9658fefcb3059f3d9ad61077a2631f517094a9. Sources SHA-256 79ec4a4cf3fe5da2730fdd5342cabc09c4983af5748727ddbcba5ea5d4a0dd82. Les contrôles préalables de phase 6 confirment les empreintes des sources, de la technique, des outils et des pièces certifiées. Seul le groupe documentaire a évolué depuis la certification. Réserves historiques maintenues ; voir [bilan 187](BILANS/BILAN-187.md). Publication préparée sans nouvelle compilation ni nouvel audit. IX.J.3 non engagée.
+
+## État validé 189 — certification définitive, P3 acquise
+
+Référence scientifique antérieure : 187, commit `100f262b32ea715d87c05996f9a03ae610bcb1e2`. Le lot 189 constitue le nouvel état scientifique validé en P3.
+
+| Indicateur | Lot 189 |
+|---|---:|
+| Modules | 382 |
+| Jobs de compilation | 3244 |
+| Déclarations auditées | 3866 |
+| Constantes distinctes | 5964 |
+| Occurrences inspectées | 5994 |
+| Imports redondants | 40 |
+| Origines multiples | 20 |
+| Origines externes | 0 |
+| Variantes de corps signalées | 1 |
+| Avertissements | 0 |
+| Anomalies | 0 |
+| Divergences | 0 |
+
+Rapport local : `temp/controle134-8aqezi3n/rapport.json`, SHA256 `ffbff4e6e697ce33820815e6d00820a9a33f8237ae0c1b622a32e59d91090770`. Lean 4.33.1 et Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` inchangés.
+
+Comparaison avec 187 : 409 constantes supplémentaires, aucune suppression historique, deux changements d’attribution de constantes générées, aucune autre variation signalée. Voir le [registre 189](ETUDES/ETUDE-189-INTEGRATION.md). Les pièces publiques de 189 sont préparées localement en phase 6 ; leur publication distante relève de la procédure Git autorisée.
+
+### Préparation de publication 189
+
+Les huit pièces publiques d’audit sont des copies intégrales vérifiées du contrôle définitif du 19 décembre 2026 à 17:08:55 UTC. Le contrôle préalable 086 confirme que seules les empreintes documentaires ont évolué ; sources, outils et technique demeurent conformes à la certification. Le périmètre nominatif de publication vérifié en 087 comprend 54 fichiers, dont 27 nouveaux modules Lean. Aucune nouvelle compilation ni aucun nouvel audit.
+
+La publication distante est soumise à autorisation humaine explicite de push ; sa réalisation doit être constatée par comparaison des références Git locale et distante.

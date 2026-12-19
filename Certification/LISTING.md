@@ -1,6 +1,6 @@
 # Certification — architecture 161
 
-14 modules directement présents. Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+22 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [Certificate.lean](Certificate.lean) — Critère de recouvrement par égalité des aires, fermeture, séparation ; constructeur de pavages à partir de certificats entiers.
 - [CornerPartition.lean](CornerPartition.lean) — certificat général de partition par coins.
@@ -16,3 +16,21 @@
 - [RectangularFamilyCertificate.lean](RectangularFamilyCertificate.lean) — caractérisation géométrique des sous-familles rectangulaires, containment et séparation (8 noms).
 - [RotationPairCertificates.lean](RotationPairCertificates.lean) — 4 noms sélectionnés ; cartes et interfaces.
 - [SimplicityReindex.lean](SimplicityReindex.lean) — 2 noms sélectionnés.
+
+## IX.J.2 — intégration 187, complément documentaire
+
+- [WeightedDisconnected.lean](WeightedDisconnected.lean) — acquis 187 ; 9 directives nominatives d’audit.
+- [WeightedSeriesMixed.lean](WeightedSeriesMixed.lean) — acquis 187 ; 11 directives nominatives d’audit.
+- [WeightedTriangle.lean](WeightedTriangle.lean) — acquis 187 ; 6 directives nominatives d’audit.
+- [WeightedZeroBridge.lean](WeightedZeroBridge.lean) — acquis 187 ; 2 directives nominatives d’audit.
+
+Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATION.md).
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+- [ChaikenCommonRoot.lean](ChaikenCommonRoot.lean) — 11 déclarations explicites auditées.
+- [ChaikenEdgeless.lean](ChaikenEdgeless.lean) — 6 déclarations explicites auditées.
+- [ChaikenK4.lean](ChaikenK4.lean) — 33 déclarations explicites auditées.
+- [ChaikenSingleEdge.lean](ChaikenSingleEdge.lean) — 9 déclarations explicites auditées.
+
+Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

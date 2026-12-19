@@ -1,16 +1,4 @@
 {
- "Submodule.quotEquivOfEq.congr_simp": {
-  "bodies": [
-   true
-  ],
-  "modules": [
-   "Reseaux.GroupesCritiques.CriticalEdgeClasses"
-  ],
-  "owner": "Mathlib.RingTheory.TensorProduct.Quotient",
-  "types": [
-   true
-  ]
- },
  "Theorie.Pavages.Square.area.eq_1": {
   "bodies": [
    true,
@@ -254,7 +242,7 @@
    "Reseaux.GroupesCritiques.CriticalEdgeClasses",
    "Reseaux.WeightedLaplacian"
   ],
-  "owner": "Reseaux.WeightedLaplacian",
+  "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
   "types": [
    true,
    true
@@ -290,6 +278,39 @@
    true
   ]
  },
+ "Theorie.Reseaux.Network.weightedSpanningTreeSum.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.GroundedForestTransfer",
+   "Reseaux.WeightedTreeEdgeResistance"
+  ],
+  "owner": "Reseaux.WeightedTreeEdgeResistance",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.deletedPositionSign.eq_1": {
+  "bodies": [
+   true,
+   true,
+   true
+  ],
+  "modules": [
+   "Certification.ChaikenCommonRoot",
+   "Certification.ChaikenK4",
+   "Certification.ChaikenSingleEdge"
+  ],
+  "owner": "Certification.ChaikenCommonRoot",
+  "types": [
+   true,
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.groundedSource.congr_simp": {
   "bodies": [
    true,
@@ -301,7 +322,7 @@
    "Reseaux.GroupesCritiques.ReversePolarCompletion",
    "Reseaux.GroupesCritiques.SmithCoordinates"
   ],
-  "owner": "Reseaux.GroupesCritiques.SmithCoordinates",
+  "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
   "types": [
    true,
    true,

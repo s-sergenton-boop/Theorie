@@ -1,6 +1,6 @@
 # Reseaux — architecture 161
 
-82 modules directement présents (IX.J.1 validée en B-003, bilan 185). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+109 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [GroupesCritiques/](GroupesCritiques/LISTING.md)
 - [Basic.lean](Basic.lean) — réseaux indexés par leurs arêtes, courant et divergence.
@@ -112,3 +112,40 @@
 - [`WeightedRational.lean`](WeightedRational.lean) — transport exact rationnel–réel des matrices et grandeurs électriques (13 déclarations).
 - [`ZeroExtendRational.lean`](ZeroExtendRational.lean) — extension par zéro et injection rationnel–réel (1 déclarations).
 - [`WeightedRegression.lean`](WeightedRegression.lean) — cinq familles de certificats et certificat supplémentaire des conventions de transfert (27 déclarations).
+
+## IX.J.2 — intégration 187, complément documentaire
+
+- [ForestPolynomialCoefficients.lean](ForestPolynomialCoefficients.lean) — acquis 187 ; 14 directives nominatives d’audit.
+- [ForestPolynomialInvariance.lean](ForestPolynomialInvariance.lean) — acquis 187 ; 7 directives nominatives d’audit.
+- [ForestPolynomials.lean](ForestPolynomials.lean) — acquis 187 ; 8 directives nominatives d’audit.
+- [ForestRootCount.lean](ForestRootCount.lean) — acquis 187 ; 3 directives nominatives d’audit.
+- [JointForestPolynomial.lean](JointForestPolynomial.lean) — acquis 187 ; 3 directives nominatives d’audit.
+- [WeightedEffectiveDeterminants.lean](WeightedEffectiveDeterminants.lean) — acquis 187 ; 2 directives nominatives d’audit.
+- [WeightedEffectiveForestRatios.lean](WeightedEffectiveForestRatios.lean) — acquis 187 ; 3 directives nominatives d’audit.
+- [WeightedForestBoundaryCases.lean](WeightedForestBoundaryCases.lean) — acquis 187 ; 7 directives nominatives d’audit.
+- [WeightedForestEnumeration.lean](WeightedForestEnumeration.lean) — acquis 187 ; 9 directives nominatives d’audit.
+- [WeightedForestPositivity.lean](WeightedForestPositivity.lean) — acquis 187 ; 14 directives nominatives d’audit.
+- [WeightedMatrixForest.lean](WeightedMatrixForest.lean) — acquis 187 ; 5 directives nominatives d’audit.
+- [WeightedMatrixTree.lean](WeightedMatrixTree.lean) — acquis 187 ; 7 directives nominatives d’audit.
+- [WeightedTreeEdgeEnumeration.lean](WeightedTreeEdgeEnumeration.lean) — acquis 187 ; 3 directives nominatives d’audit.
+- [WeightedTreeEdgeResistance.lean](WeightedTreeEdgeResistance.lean) — acquis 187 ; 1 directives nominatives d’audit.
+
+Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATION.md).
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+- [AugmentedIncidence.lean](AugmentedIncidence.lean) — 9 déclarations explicites auditées.
+- [DoubleRootedForestEnumeration.lean](DoubleRootedForestEnumeration.lean) — 16 déclarations explicites auditées.
+- [DoubleRootedForestPairSigns.lean](DoubleRootedForestPairSigns.lean) — 5 déclarations explicites auditées.
+- [DoubleRootedForestTransport.lean](DoubleRootedForestTransport.lean) — 14 déclarations explicites auditées.
+- [GroundedForestInverse.lean](GroundedForestInverse.lean) — 11 déclarations explicites auditées.
+- [GroundedForestTransfer.lean](GroundedForestTransfer.lean) — 17 déclarations explicites auditées.
+- [IntegerIncidenceMinors.lean](IntegerIncidenceMinors.lean) — 6 déclarations explicites auditées.
+- [SignedIncidenceMinors.lean](SignedIncidenceMinors.lean) — 8 déclarations explicites auditées.
+- [TwoComponentForestSeparation.lean](TwoComponentForestSeparation.lean) — 26 déclarations explicites auditées.
+- [TwoComponentForestTransfer.lean](TwoComponentForestTransfer.lean) — 8 déclarations explicites auditées.
+- [WeightedAllMinorsBoundaryCases.lean](WeightedAllMinorsBoundaryCases.lean) — 11 déclarations explicites auditées.
+- [WeightedAllMinorsCompatibility.lean](WeightedAllMinorsCompatibility.lean) — 12 déclarations explicites auditées.
+- [WeightedAllMinorsMatrixTree.lean](WeightedAllMinorsMatrixTree.lean) — 8 déclarations explicites auditées.
+
+Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

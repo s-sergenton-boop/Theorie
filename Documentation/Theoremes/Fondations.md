@@ -162,4 +162,14 @@ Voir également lignes 30–117 (inventaire technique initial, certification, tr
 
 Sommes pondérées sur les familles historiques ; non-négativité, positivité et support strictement positif. Identités électriques déterminantales, rapports pondérés de conductance et résistance, somme des poids des arbres contenant une arête non bouclée. Les hypothèses globales d’accès aux pôles et de connexité sont préservées. Compatibilité unitaire certifiée ; réseaux élémentaires, boucles, parallèles, composantes disjointes et poids nuls contrôlés dans leurs périmètres respectifs.
 
-Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 en attente.
+Voir [registre exhaustif](../ETUDES/ETUDE-187-INTEGRATION.md) et [bilan 187](../BILANS/BILAN-187.md). P3 approuvée.
+
+## IX.J.3 — lot 189 certifié, P3 acquise
+
+Neuf nouveaux modules de Fondations regroupent les constructions génériques : Cauchy-Binet mixte pondéré, mineurs ordonnés, signes complémentaires, transport des énumérations, colonnes augmentées, signes des complémentaires et coordonnées matricielles.
+
+Le module `Graphes.DoubleRootedForests` introduit les forêts doublement enracinées, l’unicité des racines atteintes et leur correspondance canonique. Les transports historiques de réseaux sont réutilisés sans modification des acquis.
+
+Les résultats génériques demeurent indépendants des hypothèses électriques. Les cinq redondances identifiées par P2 sont écartées conformément aux arbitrages humains.
+
+Voir le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md).
