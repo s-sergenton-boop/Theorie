@@ -1,6 +1,6 @@
 # Reseaux — architecture 161
 
-109 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+118 modules directement présents (lot 190 certifié, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [GroupesCritiques/](GroupesCritiques/LISTING.md)
 - [Basic.lean](Basic.lean) — réseaux indexés par leurs arêtes, courant et divergence.
@@ -149,3 +149,17 @@ Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATIO
 - [WeightedAllMinorsMatrixTree.lean](WeightedAllMinorsMatrixTree.lean) — 8 déclarations explicites auditées.
 
 Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.
+
+## IX.J.4 — lot 190 certifié, P3 acquise
+
+- [TransferMatrices.lean](TransferMatrices.lean) — 16 déclarations explicites auditées.
+- [CurrentTransferProjection.lean](CurrentTransferProjection.lean) — 8 déclarations explicites auditées.
+- [SymmetricTransferProjection.lean](SymmetricTransferProjection.lean) — 11 déclarations explicites auditées.
+- [TransferPolynomial.lean](TransferPolynomial.lean) — 7 déclarations explicites auditées.
+- [TransferCurrentTheorem.lean](TransferCurrentTheorem.lean) — 7 déclarations explicites auditées.
+- [TransferMinorSpecializations.lean](TransferMinorSpecializations.lean) — 13 déclarations explicites auditées.
+- [IntegralTransferMinors.lean](IntegralTransferMinors.lean) — 7 déclarations explicites auditées.
+- [TransferMinorConsequences.lean](TransferMinorConsequences.lean) — 16 déclarations explicites auditées.
+- [MixedTransferMinors.lean](MixedTransferMinors.lean) — 12 déclarations explicites auditées.
+
+Voir le [registre scientifique 190](../Documentation/ETUDES/ETUDE-190-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : IX.J.3 intégrée et validée en P3 au lot 189 ; 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Voir [bilan 189](Documentation/BILANS/BILAN-189.md).
+État courant : IX.J.4 intégrée et certifiée au lot 190 ; 401 modules, 4038 déclarations auditées, 6209 constantes distinctes. P3 acquise le 19 décembre 2026. Voir [bilan 190](Documentation/BILANS/BILAN-190.md).
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -177,3 +177,26 @@ Le théorème général des mineurs quelconques est établi pour les réseaux no
 27 modules nouveaux, 323 déclarations explicites conservées (34 définitions et 289 théorèmes), cinq redondances éliminées par arbitrage humain. Certification globale : 382 modules, 3866 déclarations auditées, 5964 constantes distinctes ; aucun avertissement, aucune anomalie ni divergence. Aucun acquis historique supprimé. Aucun nouveau numéro T.
 
 Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md). P3 acquise ; IX.J.4 non engagée.
+
+## IX.J.4 — Théorème de transfert de courant de Burton–Pemantle — lot 190
+
+Intégration scientifique certifiée ; P3 acquise le 19 décembre 2026. Les 39 objectifs sont couverts par 19 nouveaux modules, comprenant 12 définitions et 160 théorèmes audités. Dix déclarations expérimentales sont remplacées par des résultats génériques intégrés, historiques ou de Mathlib.
+
+- **G (5 objectifs)** : matrices de transfert potentiel et courant, coefficients, réciprocité pondérée, indépendance du sommet de référence et réorientation signée.
+- **H (8 objectifs)** : projections, noyaux et images, espaces des cycles et des coupures pondérées, orthogonalité résistive et projection symétrisée.
+- **I (5 objectifs)** : développement déterminantal en mineurs principaux, extraction des coefficients multivariés, perturbation du laplacien réduit et identité polynomiale des sommes pondérées des arbres couvrants.
+- **J (7 objectifs)** : théorème de Burton–Pemantle, spécialisations potentielle, symétrique et entière, résistance effective, transport des mineurs et invariance par réorientation.
+- **K (8 objectifs)** : exclusion, prescriptions mixtes, dépendance et indépendance graphiques, boucles et ponts, bornes diagonales, corrélation négative pour deux arêtes distinctes et identité de trace de Foster.
+- **L (6 objectifs)** : certificats exacts sur les réseaux en série, le réseau mixte et le triangle à conductances unitaires ou symboliques, y compris les prescriptions mixtes.
+
+### Portée scientifique
+
+Les matrices Z (potentiel), Y (courant) et P (symétrisée) ne sont pas confondues. Les propriétés de projection et les interprétations probabilistes sont soumises aux hypothèses précises des énoncés Lean.
+
+La preuve principale procède par perturbation polynomiale multivariée et extraction de coefficients. La spécialisation entière formalise une identité uniforme avec le numérateur adjugé ; les formes simplifiées nécessitant la non-nullité du nombre total d’arbres en sont des conséquences.
+
+Le transport des mineurs repose sur une correspondance des coefficients et la réorientation signée ; il ne constitue pas une théorie générale des isomorphismes de réseaux. La corrélation négative établie concerne deux arêtes distinctes, sans extension revendiquée à une théorie générale d’association négative.
+
+Les inverses et divisions totalisés ne dispensent pas des hypothèses d’inversibilité, de non-nullité ou de positivité nécessaires aux interprétations correspondantes.
+
+Certification officielle : 4038 déclarations auditées, axiomes usuels uniquement, aucun avertissement à examiner, aucune anomalie ni divergence. Voir le [registre exhaustif 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](Documentation/BILANS/BILAN-190.md).

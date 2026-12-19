@@ -1,15 +1,19 @@
-# Reprise — lot 189 validé, IX.J.3 ; P3 acquise
+# Reprise — lot 190 certifié, IX.J.4 ; P3 acquise
 
 ## Situation actuelle
-Référence scientifique antérieure : 187, commit 100f262b32ea715d87c05996f9a03ae610bcb1e2. IX.J.2 : 45/45 objectifs, 355 modules, 3543 noms audités, 5555 constantes. [Bilan 187](Documentation/BILANS/BILAN-187.md), [registre 187](Documentation/ETUDES/ETUDE-187-INTEGRATION.md).
+Référence publiée antérieure au lot 190 : lot 189, IX.J.3, P1/P2/P3 acquis, 34/34 objectifs, 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Commit scientifique 9d0b7b8ff6221b57d03e3d510c6bb96516994808 ; consolidation documentaire E7 publiée au commit fddf3e39d3bca0abc8fc480643f7331a182e0d0b. Voir [bilan 189](Documentation/BILANS/BILAN-189.md) et [registre 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md).
 
-Référence scientifique validée 189 : IX.J.3, 34/34 objectifs couverts, six missions Mission017A–F, P1/P2/P3 acquis. 328 déclarations expérimentales, cinq redondances écartées par arbitrage humain, 323 conservées (34 définitions, 289 théorèmes), 27 nouveaux modules. Les 14 réserves P2 sont traitées ; onze omissions d’audit régularisées. Classification P2 agrégée conservée : A116/B47/C5/D160/E0 ; ne pas inventer les classifications nominatives manquantes.
+Mission018, lot 190 : IX.J.4, théorème de transfert de courant de Burton–Pemantle. P1 et P2 acquis ; 39/39 objectifs couverts, 182/182 déclarations expérimentales traitées, 172 intégrées (12 définitions, 160 théorèmes), dix remplacées par réutilisation. Réorganisation de 37 modules expérimentaux en 19 modules officiels. Classification nominative P2 rectifiée : A114/B13/C10/D45/E0.
 
-Certification définitive : 382 modules, 3244 jobs, 3866 déclarations auditées, 5964 constantes distinctes, zéro avertissement/anomalie/divergence. Rapport temp/controle134-8aqezi3n/rapport.json, SHA256 ffbff4e6e697ce33820815e6d00820a9a33f8237ae0c1b622a32e59d91090770. Comparaison avec 187 : 409 constantes supplémentaires, aucune suppression historique, deux changements d’attribution de constantes générées. Sources historiques et expérimentales inchangées.
+Certification officielle 134b réussie le 19 décembre 2026 en 59 secondes : 401 modules, 3786 jobs, 4038 déclarations auditées, 6209 constantes distinctes, zéro avertissement à examiner, anomalie ou divergence ; axiomes usuels uniquement. Rapport temp/controle134-jfqrhrzd/rapport.json, SHA256 0886b951daf564003a692910524b37f9d03bd5726de9613cec95cad4eaa22d56. Agrégat des sources : 2605ac4c3f290933d0968481cad21157b221674bd444b531ca7bf289c0273876.
 
-Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md) : correspondances, objectifs, réserves, architecture, certification. Trois imports redondants explicites approuvés. P3 acquise le 19 décembre 2026 ; phase 5 close. Phase 6 : publication soumise à autorisation distincte de push et à vérification Git locale et distante. Voir le [bilan 189](Documentation/BILANS/BILAN-189.md). Ne pas répéter les contrôles scientifiques acquis sans motif.
+Patrimoine préservé : aucun module scientifique historique modifié ; 245 additions de constantes selon le différentiel officiel ; 37 sources expérimentales vérifiées par manifeste. Six nouveaux imports redondants explicites proposés au maintien. Origine externe supplémentaire ZMod.castHom.congr_simp : cause précise non établie, aucune anomalie ni divergence correspondante. Limites probatoires et réserves scientifiques documentées.
 
-IX.J.4 : 39 objectifs approuvés dans l’étude 188, production non engagée dans ce lot ; lancement sur instruction distincte. [Étude 188](Documentation/ETUDES/ETUDE-188-IX-J-3-4.md), [programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md). IX.K–IX.L prévisionnelles. T15/T16 à long terme, T16 non algorithmique.
+Références : [étude 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md), [bilan 190](Documentation/BILANS/BILAN-190.md), [étude 188](Documentation/ETUDES/ETUDE-188-IX-J-3-4.md), [programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md).
+
+Reprise opérationnelle : I1 à I8 achevées ; P3 et autorisation distincte de publication acquises le 19 décembre 2026. I9 engagée ; préparation du commit officiel du lot 190 et publication ordinaire sur main. I10 : vérifier la concordance HEAD, origin/main et main distant, puis établir le rapport final. Ne pas répéter la certification scientifique 137 sans modification ou motif probatoire. IX.K et IX.L restent non engagées.
+
+IX.K–IX.L non engagées. T15/T16 à long terme, T16 non algorithmique.
 
 ## Mission et autorité
 Formaliser en Lean/Mathlib les théories pertinentes pour les rectangles pavables par des carrés deux à deux différents ; bibliothèque générale, pas seulement énumération. Lire la mission originale et les directives dans [METHODOLOGIE.md](METHODOLOGIE.md), qui priment sur toute synthèse. L’utilisateur garantit et supervise le projet ; choix scientifiques substantiels et conventions soumis à son accord ; autonomie technique ordinaire, devoir de critique et signalement des erreurs. Voir [DECISIONS](Documentation/DECISIONS.md).
@@ -37,5 +41,7 @@ VI : reconstruction électrique et géométrique indexée, sans bijection géné
 - IX.I : transferts Z, transpedances A=τZ, formes bilinéaires, indépendance du sol, Woodbury, rang un, contraction, mineurs d’ordre deux. PGCD intrinsèque m des |J|, dénominateur exact τ/m, index polaire m ; k=PGCD(τ,F)=m*d, k|m², d|m. B02 6.16–6.21 sous exclusions explicites ; triangle de complexité 3 impose de qualifier 6.21. [Bilan 183](Documentation/BILANS/BILAN-183.md).
 - IX.J.1 : 58/58 objectifs, transferts pondérés ; [bilan 185](Documentation/BILANS/BILAN-185.md). IX.J.2 : arbres et forêts pondérés, mineurs principaux, [bilan 187](Documentation/BILANS/BILAN-187.md).
 - IX.J.3 : Chaiken pondéré non dirigé sur anneau commutatif quelconque, sans positivité, connexité ou inversibilité requises pour le théorème général. Cofacteurs forestiers, inverse totalisé, critère d’inversibilité, transferts, séparation indépendante de l’ancrage. Les interprétations physiques conservent leurs hypothèses. Certificats directs distincts des spécialisations. Cas dirigé général différé.
+
+- IX.J.4 : Burton–Pemantle, matrices Z, Y = CZ et P = DZD, projections et espaces, preuve polynomiale multivariée, mineurs principaux, identité entière uniforme, prescriptions mixtes, conséquences structurelles et six certificats exacts. Portées H7, J5, J7 et K7 précisées dans l’étude 190 ; certification acquise, P3 acquise.
 
 Navigation : [THEOREMES](THEOREMES.md), [DEFINITIONS](DEFINITIONS.md), [BIBLIOGRAPHIE](BIBLIOGRAPHIE.md), [état de référence](Documentation/ETAT-REFERENCE.md), [reprise historique 159](Documentation/REPRISE-159.md).

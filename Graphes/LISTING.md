@@ -1,6 +1,6 @@
 # Graphes — architecture 161
 
-47 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+49 modules directement présents (lot 190 certifié, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [BoundaryExtrema.lean](BoundaryExtrema.lean) — extrema de la frontière extérieure dans un ordre linéaire et frontière à deux sommets.
 - [EdgeSeparations.lean](EdgeSeparations.lean) — frontières des partitions indexées, séparations non triviales, arêtes parallèles et complétion.
@@ -69,3 +69,10 @@ Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATIO
 - [DoubleRootedForests.lean](DoubleRootedForests.lean) — 14 déclarations explicites auditées.
 
 Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.
+
+## IX.J.4 — lot 190 certifié, P3 acquise
+
+- [ReducedIncidenceSpaces.lean](ReducedIncidenceSpaces.lean) — 3 déclarations explicites auditées.
+- [GraphicTreePrescriptions.lean](GraphicTreePrescriptions.lean) — 2 déclarations explicites auditées.
+
+Voir le [registre scientifique 190](../Documentation/ETUDES/ETUDE-190-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.J.3 intégrée et validée en P3 au lot 189 ; 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Voir [bilan 189](Documentation/BILANS/BILAN-189.md).
+État courant : IX.J.4 intégrée et certifiée au lot 190 ; 401 modules, 4038 déclarations auditées, 6209 constantes distinctes. P3 acquise le 19 décembre 2026. Voir [bilan 190](Documentation/BILANS/BILAN-190.md).
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -250,3 +250,36 @@ Les 34 nouvelles définitions suivantes appartiennent à l’espace de noms `The
 - `vertexUnitColumns`.
 
 Les constructions totalisées, notamment les inverses et quotients, ne dispensent pas des hypothèses des théorèmes d’inversibilité et d’interprétation physique. Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md).
+
+## IX.J.4 — lot 190 intégré et certifié, P3 acquise
+
+Les 12 nouvelles définitions sont réparties entre trois espaces de noms ; aucune définition historique n’est modifiée.
+
+Dans `Theorie` :
+
+- `transferPrincipalMinor`.
+
+Dans `Theorie.Reseaux` :
+
+- `Network.potentialTransferMatrix`.
+- `Network.currentTransferMatrix`.
+- `transferOrientationSign`.
+- `Network.symmetricTransferMatrix`.
+- `Network.weightedSpanningTreeContainingSum`.
+- `Network.integralTransferNumerator`.
+- `Network.weightedSpanningTreeMixedSum`.
+
+Dans `Theorie.Reseaux.Elementary` :
+
+- `transferTriangleNetwork`.
+- `transferTriangleLeft`.
+- `transferTriangleRight`.
+- `transferTrianglePolar`.
+
+La matrice de transfert potentiel Z, la matrice de transfert courant Y et la matrice symétrisée P sont distinctes. La symétrisation utilise les racines carrées des conductances réelles. Les propriétés de projection, les interprétations électriques et probabilistes et les identités normalisées conservent les hypothèses exactes de leurs théorèmes. Les inverses et quotients totalisés ne constituent pas une garantie d’inversibilité ou de positivité.
+
+Le numérateur entier utilise l’adjugée du laplacien réduit. Les familles contenant des arêtes prescrites et les familles soumises à des prescriptions mixtes sont définies indépendamment de leur interprétation probabiliste.
+
+La restriction des familles finies réutilise directement `Finset.subtype` de Mathlib ; aucune définition redondante propre au projet n’est introduite.
+
+Voir le [registre exhaustif 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md).

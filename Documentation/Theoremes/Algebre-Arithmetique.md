@@ -329,3 +329,43 @@ Dans [GroundedForestInverse](../../Reseaux/GroundedForestInverse.lean), `Network
 Dans [TwoComponentForestTransfer](../../Reseaux/TwoComponentForestTransfer.lean), `Network.weightedEffectiveResistance_eq_separatingForestRatio` établit le quotient forêt/arbre pour les conductances réelles strictement positives, les pôles distincts et tous les sommets reliés au pôle de référence. Ces hypothèses physiques ne sont pas imposées au théorème algébrique général de Chaiken.
 
 Les interfaces scientifiques fondées sur Mathlib sont présentées dans [Fondations](Fondations.md). Voir également le [registre scientifique](../../THEOREMES.md) et le [registre exhaustif 189](../ETUDES/ETUDE-189-INTEGRATION.md).
+
+## IX.J.4 — Théorème de transfert de courant de Burton–Pemantle — lot 190
+
+Intégration scientifique certifiée ; P3 acquise le 19 décembre 2026.
+
+### Résultats électriques et combinatoires
+
+| Module | Déclarations | Apports |
+|---|---:|---|
+| `Reseaux.TransferMatrices` | 16 | Matrices Z et Y, coefficients, réciprocité, indépendance du sommet de référence et réorientation. |
+| `Reseaux.CurrentTransferProjection` | 8 | Projection de courant, noyau cyclique, image des coupures pondérées et orthogonalité résistive. |
+| `Reseaux.SymmetricTransferProjection` | 11 | Matrice P, symétrie, idempotence, image symétrisée et spécialisation unitaire. |
+| `Reseaux.TransferPolynomial` | 7 | Perturbation multiplicative du laplacien réduit et identité polynomiale des sommes pondérées. |
+| `Reseaux.TransferCurrentTheorem` | 7 | Extraction des coefficients et théorème principal de Burton–Pemantle. |
+| `Reseaux.TransferMinorSpecializations` | 13 | Mineurs potentiels et symétrisés, conductances unitaires, résistance effective et invariance signée. |
+| `Reseaux.IntegralTransferMinors` | 7 | Numérateur adjugé entier et identité uniforme de dénombrement. |
+| `Reseaux.TransferMinorConsequences` | 16 | Positivité, bornes, dépendance graphique, boucles, ponts, corrélation négative par paire et trace de Foster. |
+| `Reseaux.MixedTransferMinors` | 12 | Prescriptions mixtes, inclusion-exclusion et déterminants d’exclusion. |
+
+### Certificats scientifiques exacts
+
+| Module | Déclarations | Apports |
+|---|---:|---|
+| `Exemples.TransferSeries` | 3 | Matrice de transfert courant identité pour le réseau en série. |
+| `Exemples.TransferMixed` | 10 | Matrices potentielle, courante non symétrique et symétrisée, avec vérification de mineurs. |
+| `Exemples.TransferTriangle` | 27 | Dénombrements exacts, conductances unitaires et symboliques, mineurs et prescriptions mixtes. |
+
+Ces douze modules totalisent 137 déclarations auditées, dont 11 définitions et 126 théorèmes. Les certificats dépendent des résultats généraux et ne constituent pas des hypothèses de leurs démonstrations.
+
+### Distinctions et portée des résultats
+
+Avec C la matrice diagonale des conductances et D celle de leurs racines carrées réelles, les relations Y = CZ et P = DZD distinguent les trois matrices. Sous les hypothèses appropriées, Y projette sur les coupures pondérées par C et P sur les coupures pondérées par D. La relation YD = DP ne requiert pas à elle seule l’inversibilité de D.
+
+La preuve principale utilise une perturbation polynomiale multivariée suivie d’une extraction de coefficients. Les spécialisations normalisées conservent leurs hypothèses d’inversibilité et, pour leur interprétation probabiliste, les conditions de signe et de normalisation nécessaires.
+
+La spécialisation entière formalise l’identité uniforme tau * det(N[S,S]) = tau^|S| * tau_S, avec N le numérateur adjugé, tau le nombre total d’arbres couvrants et tau_S le nombre d’arbres contenant S. Les formes simplifiées pour S non vide et tau non nul en découlent ; elles ne sont pas revendiquées comme des déclarations autonomes supplémentaires.
+
+La formule mixte utilise le déterminant signé de la restriction de Y à la réunion des arêtes prescrites et interdites, après soustraction de la diagonale indicatrice des arêtes interdites. La corrélation négative établie porte sur deux arêtes distinctes. L’identité algébrique du produit des coefficients réciproques est distinguée de sa non-négativité sous les hypothèses de signe.
+
+Les fondations génériques sont présentées dans [Fondations](Fondations.md). Voir également le [registre exhaustif 190](../ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](../BILANS/BILAN-190.md).

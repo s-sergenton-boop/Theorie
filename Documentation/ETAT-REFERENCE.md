@@ -307,3 +307,32 @@ La consolidation E7 actualise la présentation scientifique des acquisitions 185
 Points d’entrée : [registre des théorèmes](../THEOREMES.md), [registre des définitions](../DEFINITIONS.md), [relations algébriques](Theoremes/Algebre-Arithmetique.md), [interfaces scientifiques](Theoremes/Fondations.md), [bilan 189](BILANS/BILAN-189.md) et [registre exhaustif 189](ETUDES/ETUDE-189-INTEGRATION.md).
 
 E7 est une consolidation documentaire, sans nouveau lot scientifique, sans nouvelle compilation ni nouvelle certification. Les hypothèses des résultats électriques sont distinguées de la généralité algébrique du théorème de Chaiken. Les notices historiques et les conventions fondamentales sont conservées.
+
+## État scientifique local certifié 190 — IX.J.4, P3 acquise
+
+Certification officielle du 19 décembre 2026 : intégration de Mission018, théorème de transfert de courant de Burton–Pemantle. P1 et P2 acquis ; 39 objectifs couverts sur 39, 182 déclarations expérimentales traitées nominativement, 172 intégrées (12 définitions et 160 théorèmes), dix remplacées par réutilisation. Les 37 modules expérimentaux sont réorganisés en 19 modules officiels.
+
+| Indicateur | Lot 189 | Lot 190 |
+|---|---:|---:|
+| Modules | 382 | 401 |
+| Jobs de compilation | 3244 | 3786 |
+| Déclarations auditées | 3866 | 4038 |
+| Constantes distinctes | 5964 | 6209 |
+| Imports directs | — | 835 |
+| Imports redondants | 40 | 46 |
+| Origines multiples | 20 | 20 |
+| Origines externes | 0 | 1 |
+| Variantes de corps signalées | 1 | 1 |
+| Avertissements à examiner | 0 | 0 |
+| Anomalies | 0 | 0 |
+| Divergences | 0 | 0 |
+
+Contrôle officiel 134b réussi en 59 secondes, code terminal 0 ; axiomes usuels uniquement. Rapport local : `temp/controle134-jfqrhrzd/rapport.json`, SHA256 `0886b951daf564003a692910524b37f9d03bd5726de9613cec95cad4eaa22d56`. Agrégat des sources : `2605ac4c3f290933d0968481cad21157b221674bd444b531ca7bf289c0273876`. Les quatorze pièces référencées dans le rapport ont satisfait aux contrôles d’empreintes.
+
+Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, configuration technique et outils officiels inchangés. Aucun module scientifique historique modifié. Le différentiel officiel 189–190 signale exclusivement 245 additions de constantes. Les 37 sources expérimentales sont préservées.
+
+Les six nouvelles redondances d’import sont identifiées ; leur maintien explicite est motivé et approuvé en P3. La nouvelle origine externe signalée, `ZMod.castHom.congr_simp`, est documentée sans attribution causale non établie. Les limites probatoires du manifeste expérimental et les distinctions de portée H7, J5, J7 et K7 sont maintenues.
+
+Voir le [registre exhaustif 190](ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](BILANS/BILAN-190.md). Les empreintes documentaires du rapport correspondent à l’état lors de la certification, antérieur à la consolidation documentaire.
+
+Le lot 190 constitue la référence scientifique approuvée en P3 le 19 décembre 2026. Le lot 189 demeure la dernière référence publiée : commit scientifique `9d0b7b8ff6221b57d03e3d510c6bb96516994808`, complété par E7 au commit public `fddf3e39d3bca0abc8fc480643f7331a182e0d0b`. Publication du lot 190 explicitement autorisée le 19 décembre 2026 ; préparation du commit officiel et vérification de concordance distante selon le protocole autorisé. IX.K et IX.L ne sont pas engagées.

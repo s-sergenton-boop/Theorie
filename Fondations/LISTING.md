@@ -1,6 +1,6 @@
 # Fondations — architecture 161
 
-28 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+33 modules directement présents (lot 190 certifié, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [CauchyBinet.lean](CauchyBinet.lean) — énumération de référence des sous-ensembles de cardinal fixé ; regroupement des injections par image et permutations ; formule rectangulaire de Cauchy-Binet sur anneau commutatif.
 - [CauchyBinetExpansion.lean](CauchyBinetExpansion.lean) — développement du déterminant d'un produit rectangulaire par fonctions d'indexation ; annulation pour colonnes répétées, somme restreinte aux fonctions injectives ; anneau commutatif, types finis quelconques.
@@ -44,3 +44,13 @@ Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATIO
 - [WeightedMixedCauchyBinet.lean](WeightedMixedCauchyBinet.lean) — 1 déclarations explicites auditées.
 
 Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.
+
+## IX.J.4 — lot 190 certifié, P3 acquise
+
+- [PrincipalMinors.lean](PrincipalMinors.lean) — 11 déclarations explicites auditées.
+- [PrincipalMinorPolynomial.lean](PrincipalMinorPolynomial.lean) — 3 déclarations explicites auditées.
+- [DeterminantPerturbations.lean](DeterminantPerturbations.lean) — 2 déclarations explicites auditées.
+- [FinsetRestrictions.lean](FinsetRestrictions.lean) — 6 déclarations explicites auditées.
+- [MixedPrincipalMinors.lean](MixedPrincipalMinors.lean) — 8 déclarations explicites auditées.
+
+Voir le [registre scientifique 190](../Documentation/ETUDES/ETUDE-190-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.

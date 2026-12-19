@@ -188,3 +188,32 @@ Les constructions du projet s’articulent avec les structures et résultats de 
 Ces interfaces scientifiques sont distinctes des interfaces géométriques propres aux pavages. Elles ne constituent ni une identification générale entre réseaux indexés et graphes simples, ni une identification revendiquée avec une structure de matroïde de Mathlib.
 
 Voir les six autres familles de relations scientifiques dans [Algèbre matricielle et arithmétique](Algebre-Arithmetique.md), ainsi que le [registre scientifique](../../THEOREMES.md).
+
+## IX.J.4 — Fondations du transfert de courant — lot 190
+
+Intégration scientifique certifiée ; P3 acquise le 19 décembre 2026.
+
+### Fondations algébriques et combinatoires
+
+| Module | Déclarations | Apports |
+|---|---:|---|
+| `Fondations.PrincipalMinors` | 11 | Mineurs principaux, développement déterminantal, changement de coefficients, multiplication diagonale, homothétie, réindexation et conjugaison signée. |
+| `Fondations.PrincipalMinorPolynomial` | 3 | Monômes indexés par des ensembles finis, développement polynomial et extraction des coefficients. |
+| `Fondations.DeterminantPerturbations` | 2 | Perturbations déterminantales avec inverse à droite explicite, puis spécialisation polynomiale. |
+| `Fondations.FinsetRestrictions` | 6 | Restrictions aux sous-types finis, transport des mineurs et sommes sur les parties. |
+| `Fondations.MixedPrincipalMinors` | 8 | Mineurs complémentaires, signes, inclusion-exclusion et déterminants associés aux prescriptions mixtes. |
+
+### Fondations graphiques
+
+| Module | Déclarations | Apports |
+|---|---:|---|
+| `Graphes.ReducedIncidenceSpaces` | 3 | Relations entre incidences complète et réduite, transposition et espace des coupures. |
+| `Graphes.GraphicTreePrescriptions` | 2 | Caractérisation de l’indépendance par extension à un arbre couvrant et appartenance des ponts aux arbres couvrants. |
+
+Ces sept modules totalisent 35 déclarations auditées, dont une définition et 34 théorèmes. Les résultats génériques sont séparés des spécialisations électriques.
+
+Les développements réutilisent notamment les fondations historiques relatives aux déterminants diagonaux et aux monômes d’ensembles finis, ainsi que `Matrix.det_one_add_mul_comm`, `Finset.subtype`, `Finset.mem_subtype`, `Finset.subtype_mono` et `Finset.subtype_map_of_mem` de Mathlib. Les résultats génériques de changement de coefficients remplacent les spécialisations redondantes correspondantes.
+
+Le transport des mineurs par correspondance des coefficients et la conjugaison signée ne constituent pas une formalisation générale des isomorphismes de réseaux.
+
+Voir le [registre exhaustif 190](../ETUDES/ETUDE-190-INTEGRATION.md).

@@ -33,3 +33,5 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [Bilan 187 — Intégration et certification IX.J.2](BILAN-187.md) : état scientifique validé, P3 approuvée.
 
 - [Bilan 189 — Intégration et certification IX.J.3](BILAN-189.md) : 34 objectifs couverts, certification scientifique et patrimoniale acquise ; P3 acquise.
+
+- [Bilan 190 — Intégration et certification IX.J.4](BILAN-190.md) : 39 objectifs couverts, certification scientifique et patrimoniale acquise, bilan opérationnel et méthodologique ; P3 acquise.

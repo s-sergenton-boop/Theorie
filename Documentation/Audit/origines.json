@@ -328,5 +328,17 @@
    true,
    true
   ]
+ },
+ "ZMod.castHom.congr_simp": {
+  "bodies": [
+   true
+  ],
+  "modules": [
+   "Certification.PolarQuotientCyclic"
+  ],
+  "owner": "Mathlib.FieldTheory.Finite.Basic",
+  "types": [
+   true
+  ]
  }
 }

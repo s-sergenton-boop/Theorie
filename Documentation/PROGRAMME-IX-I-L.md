@@ -113,3 +113,15 @@ Publication du lot 187 confirmée (commit 100f262b32ea715d87c05996f9a03ae610bcb1
 IX.J.3 : 34/34 objectifs intégrés et certifiés scientifiquement, 27 nouveaux modules, 323 déclarations explicites conservées. Voir le [registre exhaustif 189](ETUDES/ETUDE-189-INTEGRATION.md). P1, P2 et P3 acquis ; état scientifique validé 189.
 
 IX.J.4 : 39 objectifs approuvés dans l’étude 188, mais aucune production ni intégration engagée au titre du lot 189. Son lancement requiert une instruction humaine distincte. IX.K–IX.L restent prévisionnelles et non engagées. Aucun changement du programme scientifique approuvé.
+
+## État intégré et certifié 190 — P3 acquise
+
+IX.J.4 : 39/39 objectifs approuvés dans l’étude 188 intégrés et certifiés scientifiquement au titre de Mission018. Les six familles G à L sont couvertes (5+8+5+7+8+6 objectifs). P1, P2 et P3 acquis ; P3 approuvée le 19 décembre 2026.
+
+Les 182 déclarations expérimentales sont traitées : 172 déclarations intégrées dans 19 nouveaux modules (12 définitions et 160 théorèmes), dix déclarations remplacées par réutilisation. Certification consolidée : 401 modules, 4038 déclarations auditées, 6209 constantes distinctes ; aucun avertissement à examiner, aucune anomalie ni divergence.
+
+Voir le [registre exhaustif 190](ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](BILANS/BILAN-190.md).
+
+Le lot 190 constitue la référence scientifique approuvée en P3 ; le lot 189 complété par E7 demeure la dernière référence publiée. La publication du lot 190 a été explicitement autorisée le 19 décembre 2026 par une décision humaine distincte ; sa concordance distante doit être vérifiée.
+
+IX.K–IX.L restent prévisionnelles et non engagées. Aucun changement du programme scientifique approuvé, aucune extension de périmètre et aucune approbation automatique des étapes suivantes.

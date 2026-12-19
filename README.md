@@ -42,7 +42,7 @@ Milestone 185 completes IX.J.1 on weighted electrical networks: weighted Laplaci
 
 Milestone 187 completes IX.J.2: weighted matrix-tree and matrix-forest results, multivariate tree and forest polynomials, graphic basis polynomials, variable root counts, weighted electrical ratios and exact certificates. All 45 approved objectives are covered, with 27 new modules, 12 definitions and 154 theorems.
 
-Milestone 189 completes IX.J.3: the weighted all-minors matrix-tree theorem of Chaiken for undirected networks over arbitrary commutative rings, doubly rooted spanning forests, signed incidence minors, forest cofactor and inverse identities, transfer forms, separation identities and exact certificates. All 34 approved objectives are covered, with 27 new modules, 34 definitions and 289 theorems. The general theorem requires neither positivity, connectivity nor invertibility. Totalized inverse identities are distinguished from invertibility criteria, and physical interpretations retain their necessary hypotheses. IX.J.4 and subsequent stages remain unstarted.
+Milestone 189 completes IX.J.3: the weighted all-minors matrix-tree theorem of Chaiken for undirected networks over arbitrary commutative rings, doubly rooted spanning forests, signed incidence minors, forest cofactor and inverse identities, transfer forms, separation identities and exact certificates. All 34 approved objectives are covered, with 27 new modules, 34 definitions and 289 theorems. The general theorem requires neither positivity, connectivity nor invertibility. Totalized inverse identities are distinguished from invertibility criteria, and physical interpretations retain their necessary hypotheses. At milestone 189, IX.J.4 and subsequent stages had not yet been started.
 
 ## Building the project
 
@@ -70,3 +70,15 @@ The scientific and methodological documentation is currently written primarily i
 ## License
 
 Apache License 2.0.
+
+## Milestone 190 — IX.J.4 integrated and certified
+
+The Burton–Pemantle transfer-current theorem is integrated into the official scientific corpus: transfer matrices, projections, multivariate polynomial proof, specializations, mixed prescriptions, structural consequences and six exact scientific certificates.
+
+Mission018 covers all 39 scientific objectives and accounts for all 182 experimental declarations: 172 declarations integrated into 19 new modules (12 definitions and 160 theorems), and ten declarations replaced through reuse of generic, historical or Mathlib results.
+
+Consolidated certification of December 19, 2026: 401 modules, 4038 audited declarations and 6209 distinct constants; standard axioms only, no warnings requiring examination, no anomalies or divergences.
+
+P1, P2 and P3 approved. P3 was approved on 19 December 2026. Milestone 190 is the current approved scientific reference; milestone 189 with E7 remains the latest published reference. Publication of milestone 190 was explicitly authorized on 19 December 2026; remote concordance is to be verified after publication. IX.K and IX.L remain unstarted.
+
+See the [milestone 190 report](Documentation/BILANS/BILAN-190.md), the [integration study](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) and the [scientific programme](Documentation/PROGRAMME-IX-I-L.md).

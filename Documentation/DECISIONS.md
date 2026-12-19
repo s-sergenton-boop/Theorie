@@ -152,3 +152,47 @@ P3 réservée à l’utilisateur. Phase 6 non engagée ; aucune autorisation de 
 Approbation explicite de l’utilisateur : « J’approuve », en réponse à la soumission officielle du rapport final de phase 5. Intégration et certification scientifique IX.J.3 validées, architecture définitive approuvée, maintien des quatre réserves résiduelles accepté, dont les trois imports redondants explicites.
 
 P1, P2 et P3 acquis ; phase 5 close. Phase 6 engagée pour préparer la publication des lots 188 et 189. Aucun changement scientifique ou méthodologique. Le push reste soumis à autorisation explicite distincte. IX.J.4 non engagée.
+
+## 190 — Intégration IX.J.4, décision P3 en attente
+
+Mandat humain direct Mission018 : intégrer et certifier les résultats expérimentaux relatifs aux 39 objectifs IX.J.4 approuvés dans l’étude 188, préserver les acquis historiques et les sources expérimentales, traiter les réserves P2 et rechercher les réutilisations pertinentes. P1 et P2 acquis avant intégration.
+
+Le mandat autorise les adaptations techniques ordinaires et la réorganisation scientifique proportionnée des modules dans l’architecture existante. Les modifications scientifiques substantielles du patrimoine historique restent soumises à arbitrage humain. Les méthodologies, la configuration scientifique verrouillée et les outils officiels sont préservés.
+
+Résultat de l’intégration : 182 déclarations expérimentales traitées nominativement, 172 intégrées dans 19 modules officiels et dix remplacées par réutilisation. La discordance administrative des effectifs agrégés P2 est rectifiée à partir du registre nominatif : A114/B13/C10/D45/E0. Cette rectification ne constitue pas une nouvelle classification scientifique.
+
+Certification officielle 134b réussie le 19 décembre 2026 : 401 modules, 4038 déclarations auditées, 6209 constantes distinctes, aucun avertissement à examiner, aucune anomalie ni divergence, axiomes usuels uniquement. Aucun module scientifique historique modifié.
+
+Les adaptations, les dix remplacements, les distinctions de portée scientifique et les choix architecturaux sont documentés dans le [registre 190](ETUDES/ETUDE-190-INTEGRATION.md). Le maintien des six nouveaux imports explicites structurellement redondants est une proposition architecturale soumise à P3, non une décision humaine déjà acquise. Voir également le [bilan 190](BILANS/BILAN-190.md).
+
+P3 demeure réservée à l’utilisateur. Aucune autorisation de commit ou de publication du lot 190 n’est acquise. La publication requiert une autorisation humaine explicite distincte après P3. Le lot 189, complété par E7, reste la dernière référence approuvée et publiée. IX.K et IX.L ne sont pas engagées.
+
+Les contraintes opérationnelles propres à Mission018, notamment le maintien en Instant et l’exécution locale exclusivement par l’utilisateur, sont respectées sans modification permanente de METHODOLOGIE.md.
+
+### Arbitrage stylistique complémentaire — Mission018
+
+Après le diagnostic stylistique 135, l’utilisateur a explicitement répondu « J’approuve » à la proposition de supprimer l’unique espace terminale superflue de Reseaux/TransferMinorConsequences.lean et d’actualiser la certification officielle. Autorisation limitée à cette correction, sans modification mathématique ni méthodologique.
+
+Correction 136 réussie ; certification définitive 137 réussie ; concordance probatoire 138 intégrale ; huit pièces officielles définitives vérifiées et installées. La certification 094 reste conservée localement comme état antérieur. Voir la section 8 du bilan 190.
+
+Cet arbitrage ne vaut ni approbation P3 ni autorisation de commit ou de publication. Les décisions humaines correspondantes restent distinctes et en attente.
+
+## Confirmation P3 du lot 190 — 19 décembre 2026
+
+Après présentation du rapport officiel de soumission P3 de Mission018, l’utilisateur a explicitement répondu « J’approuve ». Cette décision valide l’intégration scientifique, architecturale, documentaire et probatoire d’IX.J.4, théorème de transfert de courant de Burton–Pemantle, avec les réserves résiduelles exposées dans le rapport.
+
+Les 39 objectifs, le traitement des 182 déclarations expérimentales, les 172 déclarations intégrées, les dix remplacements, les 19 nouveaux modules et le maintien des six imports explicites structurellement redondants sont approuvés. Certification définitive 137 : 401 modules, 4038 déclarations auditées, 6209 constantes distinctes ; aucun avertissement à examiner, aucune anomalie ni divergence.
+
+P1, P2 et P3 acquis. Le lot 190 constitue la référence scientifique approuvée. Le lot 189 complété par E7 demeure la dernière référence publiée. La consignation documentaire de P3 ne modifie ni les sources scientifiques ni les pièces originales de certification. Toute publication du lot 190 requiert une autorisation humaine explicite distincte. IX.K et IX.L ne sont pas engagées.
+
+## Autorisation humaine de publication du lot 190 — 19 décembre 2026
+
+Après approbation P3, consignation documentaire et succès du contrôle terminal 151, l’utilisateur a explicitement répondu « J’autorise la publication » à la demande officielle distincte de publication du lot 190 — Mission018 — IX.J.4, théorème de transfert de courant de Burton–Pemantle.
+
+Cette autorisation couvre la préparation documentaire définitive, la mise en index du périmètre autorisé, la création du commit officiel et sa publication sur la branche main du dépôt GitHub s-sergenton-boop/Theorie, conformément aux règles méthodologiques existantes.
+
+Le périmètre contrôlé comprend 44 fichiers : 19 nouveaux modules scientifiques, 19 documents permanents nouveaux ou actualisés et six pièces officielles d’audit actualisées. Les huit pièces officielles correspondent à la certification définitive 137.
+
+Le patrimoine historique, les sources expérimentales, les méthodologies, les outils officiels et la configuration scientifique verrouillée doivent rester préservés. Aucun push forcé, aucune réécriture de l’historique, aucune extension scientifique du périmètre et aucune publication des fichiers temporaires ou expérimentaux ne sont autorisés.
+
+P3 et autorisation de publication sont acquises par deux décisions humaines distinctes. La publication effective reste à réaliser et à vérifier. Le lot 189 complété par E7 demeure la dernière référence publiée tant que la concordance distante du lot 190 n’est pas établie.
