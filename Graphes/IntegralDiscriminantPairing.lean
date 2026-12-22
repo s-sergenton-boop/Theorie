@@ -1,5 +1,5 @@
 import Graphes.IntegralLatticeDiscriminant
-import Mathlib.Topology.Instances.AddCircle.Defs
+import Fondations.RationalModInteger
 
 /-!
 # Intrinsic discriminant pairings
@@ -17,13 +17,6 @@ open scoped BigOperators Matrix
 variable {E : Type*} [Fintype E]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {L : Submodule ℤ (E → ℤ)}
-
-abbrev RationalModInteger := AddCircle (1 : ℚ)
-
-theorem rationalModInteger_intCast (n : ℤ) :
-    ((n : ℚ) : RationalModInteger) = 0 := by
-  rw [AddCircle.coe_eq_zero_iff]
-  exact ⟨n, by simp⟩
 
 def intrinsicDualRatCoordinates (p : Module.Basis ι ℤ L)
     (x : intrinsicDualLattice L) : ι → ℚ :=

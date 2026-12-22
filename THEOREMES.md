@@ -132,7 +132,15 @@ Sous les hypothèses graphiques appropriées, les projections orthogonales des v
 
 Les deux accouplements discriminants sont opposés sous cette identification commune. La dualité d’incidence échange les discriminants par des isométries compatibles avec les classes d’arêtes marquées. Le triangle fournit un certificat de cardinal trois et des classes correspondantes d’ordre trois, dont les auto-accouplements valent respectivement 1/3 et 2/3 modulo les entiers.
 
-Ces résultats ne constituent pas encore la théorie du Jacobien et de l’accouplement de monodromie de IX.K.4.
+### Jacobien intrinsèque et accouplement de monodromie
+
+Le quotient intrinsèque des diviseurs de degré nul par les diviseurs principaux est identifié au groupe critique ancré. Sous connexité, son cardinal est le nombre d’arbres couvrants ; les différences de sommets engendrent le Jacobien.
+
+Sous connexité, la monodromie à valeurs dans ℚ/ℤ est bien définie, symétrique, bilinéaire et parfaite. Elle admet des expressions par l’inverse réduit et par les inverses généralisés rationnels M satisfaisant LML = L. Elle correspond à l’accouplement discriminant des coupures et à l’opposé de celui des cycles.
+
+Entre classes polaires, la monodromie est le transfert rationnel modulo ℤ, également exprimé par la transpedance divisée par le nombre d’arbres couvrants. L’ordre polaire est le PPCM des dénominateurs des transferts avec les générateurs ; les ordres et indices historiques ainsi que les relations de réduction électrique sont retrouvés. La dualité d’incidence transporte les classes polaires.
+
+Le triangle M7 raccorde ces constructions générales : cardinal et ordre trois, monodromie 2/3 modulo ℤ, discriminants des cycles et des coupures respectivement 1/3 et 2/3. Les sources Lean précisent les hypothèses exactes.
 
 ## 10. Limites et objectifs scientifiques
 

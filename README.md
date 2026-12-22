@@ -30,6 +30,8 @@ The most recent developments establish intrinsic dual lattices and discriminant 
 
 See the [scientific synthesis](THEOREMES.md) for the scope of these results and the remaining questions.
 
+The intrinsic graph Jacobian is defined through degree-zero divisors modulo principal divisors. For connected finite graphs, its monodromy pairing is symmetric, bilinear and perfect, with reduced and generalized Laplacian inverse formulas. It agrees with the cut lattice discriminant pairing and the negative of the cycle lattice pairing. Polar classes connect monodromy with electrical transfer coefficients and current reduction. The triangle provides an exact formal example.
+
 ## Library structure
 
 | Directory | Scope |
@@ -45,7 +47,7 @@ See the [scientific synthesis](THEOREMES.md) for the scope of these results and 
 
 ## Formal verification
 
-The latest consolidated scientific verification, dated December 22, 2026, covers 420 Lean modules and 7,190 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
+The latest consolidated scientific verification, dated December 22, 2026, covers 427 Lean modules and 7,412 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
 The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 

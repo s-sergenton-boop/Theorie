@@ -395,3 +395,7 @@ Mission020 : consolidation de la preuve historique du lemme 3 et de la propositi
 ## B27 — Consolidation formelle des discriminants au lot 193
 
 Mission021 : réseaux duaux intrinsèques, groupes discriminants, accouplements finis et identifications critiques dans le périmètre de Bacher–de la Harpe–Nagnibeda étudié en 191. Voir le [registre 193](Documentation/ETUDES/ETUDE-193-INTEGRATION.md). Aucune nouvelle lecture bibliographique revendiquée.
+
+## B28 — Consolidation formelle au lot 194
+
+Mission022 : Jacobien intrinsèque, accouplement de monodromie de Shokrieh, expressions par inverses du laplacien, perfection, compatibilités discriminantes B27 et applications aux classes polaires. Intégration fondée sur les lectures consignées dans l’étude 191 et l’expertise P2. Aucune nouvelle lecture externe revendiquée. Riemann–Roch et applications cryptographiques hors périmètre.

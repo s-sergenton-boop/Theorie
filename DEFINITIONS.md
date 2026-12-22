@@ -80,6 +80,14 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - Au rang nul, le déterminant de Gram vide vaut un et le groupe discriminant est trivial.
 - Une classe marquée et la valeur de son auto-accouplement constituent des données distinctes. Ne pas assimiler ces valeurs à des valeurs propres spectrales.
 
+## Jacobien intrinsèque et monodromie
+
+- Le Jacobien, fini sous connexité, est le quotient des diviseurs entiers de degré nul par les diviseurs principaux, images du laplacien entier. Le sommet de référence intervient dans les représentations réduites, non dans la définition intrinsèque.
+- Sous connexité, la monodromie de deux classes représentées par D₁ et D₂ est la classe de D₁·f/m dans ℚ/ℤ, lorsque Lf = mD₂ et m > 0. Elle est indépendante des représentants et des choix auxiliaires.
+- La convention de signe est μ = b_N = −b_Λ : accouplement des coupures et opposé de celui des cycles.
+- Une classe polaire intrinsèque est la classe du diviseur δ_a − δ_b. Son ordre se détermine par les dénominateurs des accouplements avec une famille génératrice, non par son seul auto-accouplement.
+- Distinguer le Jacobien fini du tore jacobien métrique réel. Les arêtes parallèles restent indexées et les boucles ont une colonne d’incidence nulle.
+
 ## Constructions et ordres
 
 - Les partitions auxiliaires utilisent des cellules rectangulaires positives ; les assemblages conservent les indices des pièces et additionnent les ordres.

@@ -574,3 +574,17 @@ IX.K.2 : Mission020 intégrée et certifiée au lot 192 (20/20 objectifs, dont M
 IX.K.3 et IX.K.4 : non engagées. Identification matroïdale générale de F6 différée à IX.L.2.
 
 Voir [registre 192](ETUDE-192-INTEGRATION.md) et [bilan 192](../BILANS/BILAN-192.md).
+
+## Actualisation — Mission022, futur lot 194
+
+| Mission | Orientation | Objectifs intégrés |
+|---|---|---:|
+| Mission019 | IX.K.1 et M1–M3 | 21/21 |
+| Mission020 | IX.K.2 et M4–M5 | 20/20 |
+| Mission021 | IX.K.3 et M6 | 18/18 |
+| Mission022 | IX.K.4 et M7 | 18/18 |
+| **Total** | **IX.K** | **77/77** |
+
+IX.K.4 : Jacobien intrinsèque, monodromie parfaite, inverses du laplacien, compatibilités discriminantes, classes polaires, ordres, indices et dualité d’incidence. Certificat triangulaire M7 intégré. Les adaptations patrimoniales P2 sont appliquées ; 158/158 correspondances nominales justifiées. Compilation incrémentale sans avertissement.
+
+Les lots 191–193 constituent les acquis antérieurs publiés. La certification consolidée officielle de Mission022 est réussie ; P3 approuvée et publication du lot 194 explicitement autorisée le 22 décembre 2026. Les limites scientifiques approuvées sont maintenues ; IX.L non engagée.

@@ -2,29 +2,29 @@
 
 ## Situation scientifique et opérationnelle
 
-Mission021 — IX.K.3 et certificat M6 : intégration et certification achevées le 22 décembre 2026. Lot 193 approuvé en P3 le 22 décembre 2026. 18/18 objectifs G1–G6, H1–H6, I1–I5 et M6 ; 165/165 correspondances expérimentales ; 163/163 déclarations intégrées couvertes, dont 153 publiques et 10 privées, réparties dans six modules.
+Mission022 — IX.K.4 et certificat M7 : intégration achevée le 22 décembre 2026. 18/18 objectifs J1–J5, K1–K7, L1–L5 et M7 ; 158/158 correspondances expérimentales justifiées ; 156 nouvelles déclarations distinctes, dont 139 publiques et 17 privées. Sept nouveaux modules, quatre modules historiques adaptés. Compilation incrémentale sans avertissement. Certification consolidée officielle réussie.
 
-Référence scientifique approuvée : lot 193, Mission021, IX.K.3 et M6. Publication explicitement autorisée le 22 décembre 2026. La concordance du commit portant ce document avec origin/main établit sa publication effective. Référence scientifique précédente : lot 192, commit `08d47be17458d0eda6009b70abde209f44902540`.
+Référence scientifique approuvée : lot 194, Mission022. Référence publiée antérieure : lot 193, commit 76e58d1870ec34f70baf4e8d52237505bc9d140d. Publication du lot 194 explicitement autorisée le 22 décembre 2026.
 
-IX.K.3 : réseaux duaux intrinsèques, bidualité, discriminants et conoyaux de Gram, accouplements symétriques bilinéaires non dégénérés à valeurs dans ℚ/ℤ, projections surjectives, quotient commun, identifications critiques et compatibilités des classes marquées. Distinguer anti-isométrie interne cycles–coupures et isométries sous dualité d’incidence. Rang nul couvert structurellement. Triangle M6 : cardinal et ordre trois, auto-accouplements 1/3 et 2/3 modulo les entiers.
+IX.K.4 : Jacobien intrinsèque, monodromie parfaite sous connexité, inverses réduit et généralisés rationnels, compatibilité avec les discriminants des coupures et des cycles, transferts, ordres et indices polaires, dualité d’incidence. Triangle M7 : cardinal et ordre trois, monodromie 2/3 modulo ℤ. Convention μ = b_N = −b_Λ. Les acquis discriminants de IX.K.3 sont maintenus.
 
-IX.K.1 et IX.K.2 préservées intégralement. Arbitrages antérieurs à conserver : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale générale différée à IX.L.2 ; E3 concerne la parité des degrés indexés, non un parcours eulérien global ; B27 traite explicitement les ponts.
+IX.K.1–3 : patrimoine à conserver intégralement. Arbitrages antérieurs à conserver : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale générale différée à IX.L.2 ; E3 concerne la parité des degrés indexés, non un parcours eulérien global ; B27 traite explicitement les ponts.
 
-IX.K.4 et IX.L non engagées. Le [programme scientifique approuvé](Documentation/PROGRAMME-IX-I-L.md) et l’[étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md) définissent le cadre prévisionnel, sans autorisation automatique de nouvelles implantations. T15 et T16 demeurent des objectifs à long terme ; T16 ne se réduit pas à une énumération algorithmique.
+IX.K : 77/77 objectifs intégrés, clôture officielle attendue. IX.L non engagée. Le [programme scientifique approuvé](Documentation/PROGRAMME-IX-I-L.md) et l’[étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md) définissent le cadre prévisionnel, sans autorisation automatique de nouvelles implantations. T15 et T16 demeurent des objectifs à long terme ; T16 ne se réduit pas à une énumération algorithmique.
 
-Sources de suivi : [bilan 193](Documentation/BILANS/BILAN-193.md), [registre d’intégration 193](Documentation/ETUDES/ETUDE-193-INTEGRATION.md), [bilan historique 192](Documentation/BILANS/BILAN-192.md).
+Sources de suivi : [bilan 194](Documentation/BILANS/BILAN-194.md), [registre 194](Documentation/ETUDES/ETUDE-194-INTEGRATION.md), [bilan 193](Documentation/BILANS/BILAN-193.md), [registre historique 193](Documentation/ETUDES/ETUDE-193-INTEGRATION.md).
 
 ## Référence certificative
 
-Dernier contrôle officiel 134b : 22 décembre 2026, 17:51:05 UTC. 420 modules, 3896 jobs Lake, 4038 déclarations de la sélection historique, 7190 constantes distinctes inspectées. Aucun avertissement, axiome non usuel, anomalie ou divergence. 24 signalements d’origine et 59 redondances d’importation qualifiés.
+Dernier contrôle officiel 134b : 22 décembre 2026, 20:03:29 UTC. 427 modules, 4023 jobs Lake, 4040 déclarations de la sélection historique, 7412 constantes distinctes inspectées. Aucun avertissement, axiome non usuel, anomalie ou divergence. 26 signalements d’origine et 59 redondances d’importation.
 
-Rapport local : `temp/controle134-i79o4u5z/rapport.json`.
+Rapport local : `temp/controle134-aabrb2vr/rapport.json`.
 
-SHA-256 : `eaa60f2aa3efe31d695de0ddc78c1827f88aba180df0d165cc19631a438215af`.
+SHA-256 : `8dd43954dd1eb6cc6a68a896307fe561354e15e166a62389137748bd383361d0`.
 
-Agrégat des sources certifiées : `6c3c465bcc3bae91eaca46ee1f90aafce64b73959c654025f7da2f32ee6929b6`.
+Agrégat des sources certifiées : `eefec3b9a802f00a2fd54d99d330cd1efd2d15bf9d18712e942c49788072e8f7`.
 
-Conservation historique : 6938/6938 constantes antérieures préservées, aucune disparition ni modification de signature, type, corps normalisé, nature ou axiomes ; 252 constantes nouvelles distinctes ; un changement d’attribution d’origine qualifié. Couverture nominative des 163 déclarations nouvelles confirmée, distincte de la sélection historique.
+Conservation historique : 7190/7190 constantes présentes, 222 constantes supplémentaires, aucune disparition ni modification de signature, type, nature ou axiomes. Deux déplacements de module et quatre variations de corps de preuves qualifiés. Couverture nominative 156/156, dont 139 publiques et 17 privées. Réserve technique L5 levée. Voir le registre 194.
 
 Le pointeur `temp/dernier-controle.json` identifie le rapport officiel. Les empreintes de ses pièces ont été vérifiées. L’outil officiel `Outils/theorie.py` propose les fonctions controle, etat, chercher, imports et diff. La fonction etat contrôle les empreintes sans relancer Lean.
 
@@ -61,4 +61,4 @@ Distinguer les validations conceptuelle, mathématique et formelle. Consulter la
 
 Architecture documentaire approuvée le 22 décembre 2026 et mise en œuvre sans nouveau lot scientifique. Les documents actifs remplissent les fonctions définies dans METHODOLOGIE.md. Les documents retirés sont conservés dans les archives locales et dans l’historique Git. La provenance des décisions figure dans [DECISIONS.md](Documentation/DECISIONS.md). La publication des modifications documentaires locales nécessite une autorisation explicite de l’utilisateur.
 
-Mission021 : P1, P2 et P3 acquises ; publication autorisée. Après confirmation de la concordance distante, attendre les instructions de l’utilisateur. IX.K.4 et IX.L non engagées.
+Mission022 : P1, P2 et P3 acquises ; publication du lot 194 explicitement autorisée le 22 décembre 2026. Après confirmation de la concordance distante, IX.K officiellement close (77/77 objectifs). Attendre les instructions de l’utilisateur. IX.L non engagée.

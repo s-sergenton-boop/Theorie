@@ -30,6 +30,23 @@ theorem zeroExtend_interior {R : Type*} [Zero R] (B : Finset V)
     zeroExtend B z v.val = z v := by
   simp [zeroExtend, v.property]
 
+/-- Restrict a potential after subtracting its value at the ground. -/
+def normalizedPotential {R : Type*} [AddGroup R] (b : V) (f : V → R) :
+    {v : V // v ∉ ({b} : Finset V)} → R :=
+  fun v => f v.val - f b
+
+/-- Zero extension recovers the potential normalized at the ground. -/
+theorem zeroExtend_normalizedPotential {R : Type*} [AddGroup R]
+    (b : V) (f : V → R) :
+    zeroExtend {b} (normalizedPotential b f) = f - (fun _ => f b) := by
+  funext v
+  by_cases hv : v ∈ ({b} : Finset V)
+  · have hb : v = b := by simpa using hv
+    subst v
+    rw [zeroExtend_boundary _ _ hv]
+    simp
+  · exact zeroExtend_interior {b} (normalizedPotential b f) ⟨v, hv⟩
+
 /-- The principal submatrix of the Laplacian on interior vertices. -/
 noncomputable def Network.reducedLaplacian [Fintype E]
     (G : Network V E) (B : Finset V) (R : Type*) [Ring R] :

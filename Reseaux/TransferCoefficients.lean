@@ -408,6 +408,25 @@ theorem Network.groundedTranspedance_diagonal [DecidableEq E] (G : Network V E)
   exact_mod_cast hh
 
 
+theorem Network.groundedTranspedance_rat_eq_treeCount_mul [DecidableEq E] (G : Network V E)
+    (g a b c d : V) (hr : ∀ v, G.Reaches v g) :
+    (G.groundedTranspedance g a b c d : ℚ) =
+      ((G.spanningTrees g).card : ℚ) * G.groundedTransfer ℚ g a b c d := by
+  have h := G.groundedTranspedance_eq_treeCount_mul g a b c d hr
+  rw [← G.groundedTransfer_rat_cast g a b c d hr] at h
+  exact_mod_cast h
+
+theorem Network.groundedTransfer_eq_transpedance_div_treeCount [DecidableEq E] (G : Network V E)
+    (g a b c d : V) (hr : ∀ v, G.Reaches v g) :
+    G.groundedTransfer ℚ g a b c d =
+      (G.groundedTranspedance g a b c d : ℚ) / ((G.spanningTrees g).card : ℚ) := by
+  have hn : ((G.spanningTrees g).card : ℚ) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt (G.treeCount_pos_of_access g hr))
+  apply (eq_div_iff hn).mpr
+  rw [mul_comm]
+  exact (G.groundedTranspedance_rat_eq_treeCount_mul g a b c d hr).symm
+
+
 #print axioms pairSource
 #print axioms groundedPairSource
 #print axioms pairSource_self
@@ -444,6 +463,8 @@ theorem Network.groundedTranspedance_diagonal [DecidableEq E] (G : Network V E)
 #print axioms Network.groundedTransfer_edge
 #print axioms Network.groundedTranspedance_eq_treeCount_mul
 #print axioms Network.groundedTransfer_rat_cast
+#print axioms Network.groundedTranspedance_rat_eq_treeCount_mul
+#print axioms Network.groundedTransfer_eq_transpedance_div_treeCount
 #print axioms Network.groundedTransfer_rat_ground_independent
 #print axioms Network.groundedTranspedance_ground_independent
 #print axioms Network.groundedTranspedance_diagonal

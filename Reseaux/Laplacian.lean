@@ -19,6 +19,17 @@ theorem Network.laplacian_transpose [Fintype E] (G : Network V E)
     (R : Type*) [CommRing R] : (G.laplacian R)ᵀ = G.laplacian R := by
   simp [Network.laplacian]
 
+/-- Symmetry of the Laplacian pairing over a commutative ring. -/
+theorem Network.laplacian_dot_symm [Fintype V] [Fintype E]
+    (G : Network V E) {R : Type*} [CommRing R] (f h : V → R) :
+    dotProduct f (G.laplacian R *ᵥ h) = dotProduct h (G.laplacian R *ᵥ f) := by
+  calc
+    dotProduct f (G.laplacian R *ᵥ h) = dotProduct (f ᵥ* G.laplacian R) h :=
+      Matrix.dotProduct_mulVec _ _ _
+    _ = dotProduct (G.laplacian R *ᵥ f) h := by
+      rw [← Matrix.vecMul_transpose, G.laplacian_transpose]
+    _ = dotProduct h (G.laplacian R *ᵥ f) := dotProduct_comm _ _
+
 /-- The Laplacian maps constant potentials to zero. -/
 theorem Network.laplacian_mulVec_const [Fintype V] [Fintype E]
     (G : Network V E) {R : Type*} [Ring R] (c : R) :
