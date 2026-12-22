@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.J.4 intégrée et certifiée au lot 190 ; 401 modules, 4038 déclarations auditées, 6209 constantes distinctes. P3 acquise le 19 décembre 2026. Voir [bilan 190](Documentation/BILANS/BILAN-190.md).
+État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : dernière référence publiée.
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -283,3 +283,124 @@ Le numérateur entier utilise l’adjugée du laplacien réduit. Les familles co
 La restriction des familles finies réutilise directement `Finset.subtype` de Mathlib ; aucune définition redondante propre au projet n’est introduite.
 
 Voir le [registre exhaustif 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md).
+
+## Mission019 — intégration 191
+
+IX.K.1 : réseaux entiers graphiques et réalisations
+euclidiennes intrinsèques.
+
+État : intégré et compilé ; certification consolidée
+et P3 étaient en attente au stade préparatoire.
+
+Les constructions introduites concernent notamment :
+
+- les réalisations euclidiennes des réseaux entiers ;
+- les réseaux de cycles et de coupures ;
+- les indices d'arbres et de coarbres ;
+- les bases fondamentales entières ;
+- les formes bilinéaires et matrices de Gram ;
+- les bases intrinsèques et covolumes géométriques ;
+- les réalisations nécessaires aux certificats métriques.
+
+Inventaire explicite : 56 définitions, 3 abréviations
+et 3 instances.
+
+Registre nominatif exhaustif :
+[Étude 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
+
+- `integralEmbedding` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `euclideanLattice` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `euclideanSpan` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `euclideanCycleLattice` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCutLattice` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCycleSpan` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCutSpan` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanLatticeEquiv` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `euclideanLattice_discrete` — instance ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `intrinsicLattice` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `intrinsicLattice_discrete` — instance ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `intrinsicLattice_isZLattice` — instance ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `intrinsicLatticeEquiv` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `integralIntrinsicEquiv` — def ; Fondations.EuclideanIntegralLattices ; P2 : A.
+- `realEdgeCoordinates` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `historicalEuclideanCycleSpace` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `historicalEuclideanCutSpace` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `edgeRelabelEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `restrictIntegralEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reorientCycleEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reorientCutEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reindexEdgesCycleEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reindexEdgesCutEquiv` — def ; Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `GroundIndex` — abbrev ; Graphes.FundamentalIntegralBases ; P2 : B.
+- `treeIndexEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : B.
+- `treeIncidence` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidenceInverse` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `CotreeIndex` — abbrev ; Graphes.FundamentalIntegralBases ; P2 : B.
+- `cotreeIncidence` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalMatrix` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeCotreeEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : B.
+- `fundamentalCycleBlocks` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCutBlocks` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCycleVector` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutVector` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutPotential` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalSeparationVector` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `cycleCoordinateMap` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `cutCoordinateMap` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `cycleCoordinateEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `cutCoordinateEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleBasis` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutBasis` — def ; Graphes.FundamentalIntegralBases ; P2 : A.
+- `cotreeIndexEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `groundIndexEquiv` — def ; Graphes.FundamentalIntegralBases ; P2 : D.
+- `integralLatticeBilin` — def ; Graphes.IncidenceLatticeGram ; P2 : B.
+- `integralGram` — def ; Graphes.IncidenceLatticeGram ; P2 : B.
+- `intrinsicIntegralBasis` — def ; Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `intrinsicRealBasis` — def ; Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `geometricCovolume` — def ; Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `algebraicCovolume` — def ; Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `intrinsicOrthonormalBasis` — def ; Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `intrinsicCoordinateMatrix` — def ; Graphes.IncidenceLatticeCovolume ; P2 : D.
+- `TriangleEdge` — abbrev ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTree` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangle` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangleTree` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricCycleFour` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricCycleFourTree` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangleDual` — def ; Certification.IncidenceLatticeMetric ; P2 : D.
+- `zeroIntegralBasis` — def ; Fondations.EuclideanIntegralLattices ; P2 : B.
+
+## Approbation P3 — Mission019 — lot 191
+
+État courant au 22 décembre 2026 :
+
+IX.K.1 intégrée, certifiée et approuvée en P3.
+
+407 modules ; 4038 déclarations de la sélection
+historique auditée ; 6595 constantes distinctes
+inspectées.
+
+Mission019 : 267 déclarations intégrées,
+386 constantes inspectées, aucune anomalie
+ni divergence.
+
+Lot 191 : référence scientifique approuvée.
+
+Phase 6.1 autorisée ; publication non autorisée à la date de P3.
+
+Cette actualisation prévaut sur les mentions
+préparatoires antérieures relatives au lot 191.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+
+Lot 191 : référence scientifique approuvée et
+autorisée à la publication sur origin/main.
+
+Phase 6.1 approuvée ; phase 6.2 acquise ;
+phase 6.3 autorisée.
+
+La publication effective reste à confirmer.
+Les mentions préparatoires antérieures sont historiques.

@@ -413,3 +413,7 @@ Chaiken (B12), DOI 10.1137/0603033, résumé éditeur et passages numérisés (f
 ## Intégration 189 — IX.J.3
 
 Intégration fondée sur les lectures ciblées de l’étude 188 et les six missions Mission017A–F expertisées P2. Théorème pondéré des mineurs quelconques de Chaiken dans le cadre non dirigé, cofacteurs forestiers, inverses et formes de transfert. Voir le [registre scientifique 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md). Aucune nouvelle lecture externe revendiquée, aucune nouvelle numérotation B. IX.J.4 reste hors périmètre.
+
+## Lot documentaire 191 — IX.K, lectures ciblées
+
+[Étude 191](Documentation/ETUDES/ETUDE-191-IX-K.md). B27, Bacher–de la Harpe–Nagnibeda (1997), DOI 10.24033/bsmf.2303 : définitions p. 170, propositions 1–4 et 8, lemmes 1–4 (§§4–6), passages des §7–9 ; propositions 5–6 réservées à IX.L. Réserve critique sur la preuve du lemme 3 p. 184, également dans la version des auteurs p. 14 : l’absence de sommets pendants n’exclut pas les ponts. B28, Shokrieh (2010), DOI 10.1515/jmc.2010.002, §2, lemmes 2.1–2.2, exemple 3.2, (3.1)–(3.4), th. 3.4, rem. 3.6, prop. 3.7, passages de l’annexe A. Baker–Norine (2007), résumé et présentation générale seulement ; Riemann–Roch différé. Références, liens, limites de lecture, hypothèses et Mathlib verrouillée dans l’étude ; aucune revendication de lecture intégrale ni compilation. Acquis 190 distincts des 77 résultats attendus.

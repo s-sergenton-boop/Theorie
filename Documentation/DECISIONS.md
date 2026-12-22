@@ -196,3 +196,90 @@ Le périmètre contrôlé comprend 44 fichiers : 19 nouveaux modules scientifiqu
 Le patrimoine historique, les sources expérimentales, les méthodologies, les outils officiels et la configuration scientifique verrouillée doivent rester préservés. Aucun push forcé, aucune réécriture de l’historique, aucune extension scientifique du périmètre et aucune publication des fichiers temporaires ou expérimentaux ne sont autorisés.
 
 P3 et autorisation de publication sont acquises par deux décisions humaines distinctes. La publication effective reste à réaliser et à vérifier. Le lot 189 complété par E7 demeure la dernière référence publiée tant que la concordance distante du lot 190 n’est pas établie.
+
+## 191 — Approbation du programme scientifique IX.K
+
+L’utilisateur confirme la publication 190 (commit b179921267bf44b52c18d302d68c23869b6e4271), demande l’étude d’IX.K et approuve les 77 objectifs présentés. Périmètre : réseaux entiers métriques unitaires, caractérisations métriques, groupes et formes discriminants, Jacobien fini et monodromie ; certificats complémentaires. Réserves sur le lemme 3 de B27 (ponts), cas dégénérés, signes et hypothèses conservées. Voir [étude 191](ETUDES/ETUDE-191-IX-K.md). Conservation documentaire seule ; référence scientifique 190 inchangée. Aucun découpage en missions, aucun Lean, aucune compilation ni publication ; METHODOLOGIE inchangée. Attendre instructions.
+
+## Mission019 — intégration 191
+
+P2 acquise : 21 objectifs couverts, aucune réserve
+scientifique résiduelle.
+
+Classification patrimoniale conservée :
+184 A, 35 B, 5 C, 48 D et 0 E.
+
+Intégration des productions expertisées :
+267 déclarations explicites dans six modules compilés.
+
+Les adaptations organisationnelles réalisées et les
+conservations motivées sont documentées dans
+ETUDES/ETUDE-191-INTEGRATION.md.
+
+La présente consignation ne vaut pas attribution de P3.
+La certification consolidée reste à effectuer.
+Aucune autorisation de publication du lot 191
+n'est enregistrée à ce stade.
+
+
+## Approbation P3 — Mission019 — lot 191
+
+Date : 22 décembre 2026.
+
+Décision explicite de l'utilisateur :
+
+> J'approuve P3 pour Mission019, lot 191, IX.K.1,
+> y compris la conservation des huit imports
+> redondants. J'autorise l'engagement de la phase 6.1,
+> sans autoriser la publication.
+
+P3 acquise. Phase 5 définitivement validée.
+
+Le lot 191 devient la référence scientifique
+approuvée : 407 modules, 4038 déclarations de la
+sélection historique auditée, 6595 constantes
+distinctes inspectées.
+
+Les 267 déclarations intégrées de Mission019
+sont couvertes par l'inspection formelle.
+
+Aucune anomalie ni divergence.
+Aucune réserve scientifique issue de P2.
+
+Conservation des huit imports redondants approuvée.
+
+Phase 6.1 autorisée.
+Publication non autorisée à la date de P3.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Date : 22 décembre 2026.
+
+Décision explicite de l'utilisateur :
+
+> J'approuve le dossier final de la phase 6.1 et le
+> périmètre des 18 fichiers du lot 191. J'autorise
+> explicitement la publication officielle de Mission019,
+> IX.K.1, sur origin/main, y compris la consignation
+> documentaire de cette autorisation, le commit, le push
+> et la vérification de concordance distante.
+> J'autorise l'engagement de la phase 6.3.
+
+Phase 6.1 approuvée.
+Phase 6.2 acquise.
+Phase 6.3 autorisée.
+
+Périmètre : 18 fichiers, dont six modules Lean
+certifiés et douze documents officiels.
+
+Manifeste approuvé avant consignation :
+3a266d9a6ccdb22f241b82c80f9b554b9871e13eb74853f7c359c56d80ccb3db.
+
+Référence historique locale et distante :
+b179921267bf44b52c18d302d68c23869b6e4271.
+
+Publication autorisée sur origin/main, sans
+réécriture de l'historique distant.
+
+La publication effective et la concordance du
+nouveau commit restent à vérifier.

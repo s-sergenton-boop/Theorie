@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : IX.J.4 intégrée et certifiée au lot 190 ; 401 modules, 4038 déclarations auditées, 6209 constantes distinctes. P3 acquise le 19 décembre 2026. Voir [bilan 190](Documentation/BILANS/BILAN-190.md).
+État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : dernière référence publiée.
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -200,3 +200,278 @@ Le transport des mineurs repose sur une correspondance des coefficients et la r�
 Les inverses et divisions totalisés ne dispensent pas des hypothèses d’inversibilité, de non-nullité ou de positivité nécessaires aux interprétations correspondantes.
 
 Certification officielle : 4038 déclarations auditées, axiomes usuels uniquement, aucun avertissement à examiner, aucune anomalie ni divergence. Voir le [registre exhaustif 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](Documentation/BILANS/BILAN-190.md).
+
+## Mission019 — intégration 191
+
+IX.K.1 : réseaux entiers de cycles et de coupures,
+bases fondamentales, matrices de Gram et covolumes.
+
+Les 21 objectifs de Mission019 ont été expertisés
+favorablement en P2.
+
+L'intégration conserve 205 théorèmes explicites,
+dont les auxiliaires nécessaires aux démonstrations.
+
+Les résultats portent notamment sur :
+
+- la saturation et les réalisations euclidiennes ;
+- la discrétion des réseaux entiers ;
+- l'identification des espaces réels engendrés ;
+- l'orthogonalité et la complémentarité ;
+- les transports par réorientation et réindexation ;
+- les bases fondamentales de cycles et de coupures ;
+- les changements de bases entières ;
+- les matrices de Gram et leurs déterminants ;
+- les relations avec le nombre d'arbres couvrants ;
+- les covolumes géométriques intrinsèques ;
+- les cas dégénérés et certificats métriques exacts.
+
+Les neuf généralisations approuvées en P2 sont
+conservées. Aucune connexité globale injustifiée
+n'est réintroduite dans les résultats concernés.
+
+État : intégration compilée ; certification consolidée
+et P3 étaient en attente au stade préparatoire.
+
+Registre exhaustif :
+[Étude 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
+
+- `integralEmbedding_apply` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `integralEmbedding_injective` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `mem_euclideanLattice_iff` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `integralEmbedding_inner` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `integralEmbedding_inner_self_pos` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `intCycleLattice_iff_realCycle` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `componentCutSaturation` — Graphes.EuclideanIncidenceLattices ; P2 : B.
+- `intCutLattice_iff_realCut` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `integralEmbedding_mem_cycleLattice_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `integralEmbedding_mem_cutLattice_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanLattices_orthogonal` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanLattice_inner_integral` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `euclideanLattice_inner_self_pos` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `integral_rank_eq_euclidean_finrank` — Fondations.EuclideanIntegralLattices ; P2 : A.
+- `realEdgeCoordinates_integralEmbedding` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCycleSpan_le_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCutSpan_le_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `incidenceRow_mem_intCutLattice` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `historicalEuclideanCutSpace_le_span` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCutSpan_eq_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `correctionLocalLifts` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `correctionRealCancellation` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `correctionCycleSpan` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `historicalEuclideanCycleSpace_le_span` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanCycleSpan_eq_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanSpans_orthogonal` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `euclideanSpans_isCompl` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv_involutive` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv_mem_cycle_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `signedEdgeEquiv_mem_cut_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `edgeRelabelEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `edgeRelabelEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `edgeRelabelEquiv_mem_cycle_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `edgeRelabelEquiv_mem_cut_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `vertexRelabel_cycle_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `vertexRelabel_cut_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `vertexRelabel_euclideanCycle_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `vertexRelabel_euclideanCut_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `restrictIntegralEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `restrictIntegralEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : D.
+- `reorientCycleEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reorientCutEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reindexEdgesCycleEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `reindexEdgesCutEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
+- `groundIndex_card` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `spanningTree_card_groundIndex` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `treeIncidence_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_det_sign` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_det_isUnit` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_mul_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_inverse_mul` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_mul_fundamentalMatrix` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `treeIncidence_apply` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `cotreeIncidence_apply` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `treeCotreeEquiv_inl` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `treeCotreeEquiv_inr` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCycleVector_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutVector_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutVector_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_mem` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutVector_eq_gradient` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCutVector_mem` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `spanningTree_reaches_original` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `spanningTree_isEdgeForest` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `spanningTree_erase_not_reaches` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `intCutLattice_eq_zero_of_tree` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `intCutLattice_eq_of_tree` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalSeparationVector_mem` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalSeparationVector_self` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalSeparationVector_retained` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCutVector_eq_separation` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalSeparationVector_values` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalSeparationVector_ne_zero_iff` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCutVector_values` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `spanningTree_erase_component_card` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `fundamentalCycleCut_coefficient` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_values` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_tree_ne_zero_iff` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intCycleLattice_eq_zero_of_cotree` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `intCycleLattice_eq_of_cotree` — Graphes.FundamentalIntegralBases ; P2 : D.
+- `fundamentalCycleVector_generates_supported` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_unique_normalized` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleVector_support_minimal` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `cycleCoordinateMap_injective` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `cutCoordinateMap_injective` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `cycleCoordinateMap_surjective` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `cutCoordinateMap_surjective` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleBasis_repr` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutBasis_repr` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleBasis_apply` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutBasis_apply` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intCycleLattice_finrank_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intCutLattice_finrank_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intCutLattice_finrank` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intCycleLattice_finrank` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `intLattice_finrank_add` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCycleBasis_change_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutBasis_change_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `integralBasis_toMatrix_det_isUnit` — Fondations.EuclideanIntegralLattices ; P2 : B.
+- `integralBasis_toMatrix_det_sign` — Fondations.EuclideanIntegralLattices ; P2 : B.
+- `integralBasis_toMatrix_det_sq` — Fondations.EuclideanIntegralLattices ; P2 : B.
+- `fundamentalCycleBasis_change_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `fundamentalCutBasis_change_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
+- `integralLatticeBilin_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_real_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_change_basis` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_transpose` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_reindex` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_det_reindex` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralGram_det_eq_general` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCycleGram_det_independent` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCutGram_det_independent` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCycleGram_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCutGram_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralCycleCutGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `reducedLaplacian_tree_cotree_gram` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `reducedLaplacian_eq_tree_cutGram` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `reducedLaplacian_det_eq_cutGram_det` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCutGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `fundamentalCycleGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralCycleGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `integralCutGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `geometricCovolume_pos` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `intrinsicRealBasis_coe` — Graphes.IncidenceLatticeCovolume ; P2 : D.
+- `intrinsicRealGram_eq` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `orthonormalFundamentalDomain_volume` — Graphes.IncidenceLatticeCovolume ; P2 : D.
+- `orthonormalFundamentalDomain_measureReal` — Graphes.IncidenceLatticeCovolume ; P2 : D.
+- `geometricCovolume_eq_abs_det` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `intrinsicRealGram_eq_coordinateProduct` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCovolume_sq_eq_gram_det` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `integralGram_det_pos` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `algebraicCovolume_eq_geometricCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `algebraicCovolume_basis_independent` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCycleCovolume_sq_eq_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCutCovolume_sq_eq_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCycleCovolume_eq_sqrt_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCutCovolume_eq_sqrt_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `geometricCycleCutCovolume_eq` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `integralGram_det_empty` — Graphes.IncidenceLatticeGram ; P2 : A.
+- `geometricCovolume_eq_one_of_empty_basis` — Graphes.IncidenceLatticeCovolume ; P2 : A.
+- `metricTriangle_tree_count` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleTree_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangleTree_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangle_cotree_eq_tree_mul_one` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangle_fundamentalMatrix_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cycleGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cutGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cycleGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cutGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFourTree_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricCycleFourTree_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricCycleFour_cotree_eq_tree_mul_negOne` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricCycleFour_fundamentalMatrix_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cycleGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cutGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cycleGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cutGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_tree_count` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricCycleFour_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangleDual_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTriangleDual_card` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_orthogonal` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_isConnected` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_isConnected` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangle_isIncidenceDual` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_intCut_eq_intCycle` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_intCycle_eq_intCut` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_euclideanCut_eq_cycle` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_euclideanCycle_eq_cut` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_cutSpan_eq_cycleSpan` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_cycleSpan_eq_cutSpan` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_cutCovolume_eq_cycle` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTriangleDual_cycleCovolume_eq_cut` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `zeroIntegralLattice_finrank` — Fondations.EuclideanIntegralLattices ; P2 : B.
+- `zeroIntegralLattice_gram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `zeroIntegralLattice_geometricCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `treeIntegralCycleLattice_eq_bot` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `treeIntegralCutGram_eq_one` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `treeIntegralCutGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `treeGeometricCycleCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `treeGeometricCutCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `metricTree_univ_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
+- `metricTree_cycleLattice_eq_bot` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTree_cutGram_eq_one` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTree_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `metricTree_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
+- `singleVertex_incidence_eq_zero` — Graphes.EuclideanIncidenceLattices ; P2 : B.
+- `singleVertex_intCutLattice_eq_bot` — Graphes.EuclideanIncidenceLattices ; P2 : B.
+- `singleVertex_intCycleLattice_eq_top` — Graphes.EuclideanIncidenceLattices ; P2 : B.
+- `singleVertex_empty_mem_spanningTrees` — Graphes.FundamentalIntegralBases ; P2 : B.
+- `singleVertex_cycleGram_eq_one` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `singleVertex_cycleGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `singleVertex_cutGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
+- `singleVertex_cycleCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
+- `singleVertex_cutCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
+
+## Approbation P3 — Mission019 — lot 191
+
+État courant au 22 décembre 2026 :
+
+IX.K.1 intégrée, certifiée et approuvée en P3.
+
+407 modules ; 4038 déclarations de la sélection
+historique auditée ; 6595 constantes distinctes
+inspectées.
+
+Mission019 : 267 déclarations intégrées,
+386 constantes inspectées, aucune anomalie
+ni divergence.
+
+Lot 191 : référence scientifique approuvée.
+
+Phase 6.1 autorisée ; publication non autorisée à la date de P3.
+
+Cette actualisation prévaut sur les mentions
+préparatoires antérieures relatives au lot 191.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+
+Lot 191 : référence scientifique approuvée et
+autorisée à la publication sur origin/main.
+
+Phase 6.1 approuvée ; phase 6.2 acquise ;
+phase 6.3 autorisée.
+
+La publication effective reste à confirmer.
+Les mentions préparatoires antérieures sont historiques.

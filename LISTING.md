@@ -42,4 +42,60 @@ Théorème de transfert de courant de Burton–Pemantle : 39 objectifs couverts,
 
 Certification globale : 401 modules, 4038 déclarations auditées, 6209 constantes distinctes ; axiomes usuels uniquement, aucun avertissement à examiner, aucune anomalie ni divergence.
 
-P1, P2 et P3 acquis ; P3 approuvée le 19 décembre 2026. Le lot 190 constitue la référence scientifique approuvée ; le lot 189 complété par E7 demeure la dernière référence publiée. Publication du lot 190 explicitement autorisée le 19 décembre 2026 ; concordance distante à vérifier après publication. IX.K–IX.L restent prévisionnelles et non engagées.
+P1, P2 et P3 acquis ; P3 approuvée le 19 décembre 2026. À cette date, le lot 190 constituait la référence scientifique approuvée ; le lot 189 complété par E7 demeurait la dernière référence publiée. Publication du lot 190 explicitement autorisée le 19 décembre 2026 ; concordance distante à vérifier après publication. IX.K–IX.L restent prévisionnelles et non engagées.
+
+## Mission019 — intégration 191
+
+IX.K.1 — intégration compilée, certifiée et approuvée en P3.
+
+- [Fondements euclidiens entiers](Fondations/EuclideanIntegralLattices.lean)
+- [Réseaux euclidiens d'incidence](Graphes/EuclideanIncidenceLattices.lean)
+- [Bases fondamentales entières](Graphes/FundamentalIntegralBases.lean)
+- [Matrices de Gram](Graphes/IncidenceLatticeGram.lean)
+- [Covolumes intrinsèques](Graphes/IncidenceLatticeCovolume.lean)
+- [Certification métrique](Certification/IncidenceLatticeMetric.lean)
+- [Étude scientifique IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md)
+- [Registre d'intégration 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md)
+
+267 déclarations explicites dans six nouveaux modules.
+Au stade préparatoire, le lot 190 demeurait la référence scientifique approuvée.
+
+
+## Approbation P3 — Mission019 — lot 191
+
+État courant au 22 décembre 2026 :
+
+IX.K.1 intégrée, certifiée et approuvée en P3.
+
+407 modules ; 4038 déclarations de la sélection
+historique auditée ; 6595 constantes distinctes
+inspectées.
+
+Mission019 : 267 déclarations intégrées,
+386 constantes inspectées, aucune anomalie
+ni divergence.
+
+Lot 191 : référence scientifique approuvée.
+
+Phase 6.1 autorisée ; publication non autorisée à la date de P3.
+
+Cette actualisation prévaut sur les mentions
+préparatoires antérieures relatives au lot 191.
+
+
+Dernière référence publiée : lot 190.
+Concordance distante confirmée le 22 décembre 2026.
+Lot 191 approuvé localement, publication non autorisée à la date de P3.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+
+Lot 191 : référence scientifique approuvée et
+autorisée à la publication sur origin/main.
+
+Phase 6.1 approuvée ; phase 6.2 acquise ;
+phase 6.3 autorisée.
+
+La publication effective reste à confirmer.
+Les mentions préparatoires antérieures sont historiques.

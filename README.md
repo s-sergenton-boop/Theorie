@@ -79,6 +79,78 @@ Mission018 covers all 39 scientific objectives and accounts for all 182 experime
 
 Consolidated certification of December 19, 2026: 401 modules, 4038 audited declarations and 6209 distinct constants; standard axioms only, no warnings requiring examination, no anomalies or divergences.
 
-P1, P2 and P3 approved. P3 was approved on 19 December 2026. Milestone 190 is the current approved scientific reference; milestone 189 with E7 remains the latest published reference. Publication of milestone 190 was explicitly authorized on 19 December 2026; remote concordance is to be verified after publication. IX.K and IX.L remain unstarted.
+P1, P2 and P3 approved. P3 was approved on 19 December 2026. At the time of this approval, milestone 190 became the approved scientific reference; milestone 189 with E7 was still the latest published reference. Publication of milestone 190 was explicitly authorized on 19 December 2026; remote concordance was subsequently confirmed. At the milestone 190 reference state, IX.K and IX.L had not yet started.
 
 See the [milestone 190 report](Documentation/BILANS/BILAN-190.md), the [integration study](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) and the [scientific programme](Documentation/PROGRAMME-IX-I-L.md).
+
+## Mission019 — intégration 191
+
+IX.K.1 has been integrated into six new Lean modules
+covering integral graphic lattices, Euclidean
+realizations, fundamental bases, Gram matrices,
+intrinsic covolumes and metric certificates.
+
+All 21 Mission019 objectives received favorable P2
+assessment. The integration retains 267 of the 272
+experimental declarations, with five authorized
+exclusions.
+
+The six modules have been compiled successfully.
+At the preliminary integration stage, consolidated certification and P3 approval remained
+pending. At that stage, milestone 190 remained the approved scientific
+reference.
+
+No new development of IX.K.2–IX.K.4 is included.
+
+See the [integration register](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
+
+
+## Approbation P3 — Mission019 — lot 191
+
+P3 approved on December 22, 2026.
+
+IX.K.1 is integrated, certified and approved.
+
+Milestone 191 is the approved scientific reference:
+407 Lean modules, 4038 historically selected audited
+declarations, and 6595 distinct inspected constants.
+
+All 267 integrated Mission019 declarations are
+covered by formal inspection.
+
+No anomalies or divergences were reported.
+
+The eight additional redundant imports have been
+explicitly approved for retention.
+
+Publication preparation is authorized.
+At the P3 approval stage, publication itself was not authorized.
+
+This update supersedes earlier provisional status
+statements concerning milestone 191.
+
+See [milestone 191 report](Documentation/BILANS/BILAN-191.md).
+
+
+The latest published milestone remains 190, commit
+b179921267bf44b52c18d302d68c23869b6e4271.
+Remote concordance was confirmed on December 22, 2026.
+Milestone 191 is approved locally but not yet published.
+IX.K.2–IX.K.4 and IX.L have not been started.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Publication of milestone 191 was explicitly authorized
+on December 22, 2026.
+
+The approved publication scope comprises 18 files:
+six certified Lean modules and twelve documents.
+
+Publication is authorized on origin/main without
+rewriting remote history.
+
+The publication procedure includes verification
+of the resulting local and remote commit.
+
+Earlier statements withholding publication
+authorization refer to the preliminary stages.

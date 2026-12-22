@@ -125,3 +125,72 @@ Voir le [registre exhaustif 190](ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 1
 Le lot 190 constitue la référence scientifique approuvée en P3 ; le lot 189 complété par E7 demeure la dernière référence publiée. La publication du lot 190 a été explicitement autorisée le 19 décembre 2026 par une décision humaine distincte ; sa concordance distante doit être vérifiée.
 
 IX.K–IX.L restent prévisionnelles et non engagées. Aucun changement du programme scientifique approuvé, aucune extension de périmètre et aucune approbation automatique des étapes suivantes.
+
+## État après l’étude 191
+
+IX.J.1–4 certifiées, lot 190 publié (commit b179921267bf44b52c18d302d68c23869b6e4271). IX.K : [étude 191](ETUDES/ETUDE-191-IX-K.md), 77 objectifs A–M approuvés : 18 IX.K.1, 18 IX.K.2, 17 IX.K.3, 17 IX.K.4 et 7 certificats. Acquis 190 distincts des résultats attendus ; aucune formalisation ni mission engagée. Les extensions pondérées générales, Riemann–Roch, groupes de Witt et applications cryptographiques restent différés ; IX.L prévisionnelle et non engagée. Aucun accès distant en écriture ; attendre instructions.
+
+## Mission019 — intégration 191
+
+Actualisation limitée à IX.K.1.
+
+Mission019A, Mission019BC et Mission019M :
+21 objectifs expertisés favorablement en P2,
+sans réserve scientifique résiduelle.
+
+Les 272 déclarations expérimentales sont réparties
+en 184 A, 35 B, 5 C et 48 D, sans catégorie E.
+
+L'intégration conserve 267 déclarations dans six
+modules officiels compilés.
+
+Au stade préparatoire, la certification consolidée et P3 restaient à obtenir.
+À ce stade préparatoire, IX.K.1 ne pouvait pas encore être présentée comme
+nouvelle référence scientifique approuvée.
+
+Aucun nouvel engagement de IX.K.2, IX.K.3, IX.K.4
+ou IX.L ne résulte de cette intégration.
+
+Voir [le registre 191](ETUDES/ETUDE-191-INTEGRATION.md).
+
+
+## Approbation P3 — Mission019 — lot 191
+
+État courant au 22 décembre 2026 :
+
+IX.K.1 intégrée, certifiée et approuvée en P3.
+
+407 modules ; 4038 déclarations de la sélection
+historique auditée ; 6595 constantes distinctes
+inspectées.
+
+Mission019 : 267 déclarations intégrées,
+386 constantes inspectées, aucune anomalie
+ni divergence.
+
+Lot 191 : référence scientifique approuvée.
+
+Phase 6.1 autorisée ; publication non autorisée à la date de P3.
+
+Cette actualisation prévaut sur les mentions
+préparatoires antérieures relatives au lot 191.
+
+
+IX.K.1 : 21 objectifs couverts par Mission019,
+dont les certificats métriques associés.
+IX.K.2, IX.K.3, IX.K.4 et IX.L non engagées.
+Le programme scientifique approuvé reste inchangé.
+Dernière référence publiée : lot 190.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+
+Lot 191 : référence scientifique approuvée et
+autorisée à la publication sur origin/main.
+
+Phase 6.1 approuvée ; phase 6.2 acquise ;
+phase 6.3 autorisée.
+
+La publication effective reste à confirmer.
+Les mentions préparatoires antérieures sont historiques.

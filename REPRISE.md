@@ -1,19 +1,44 @@
-# Reprise — lot 190 certifié, IX.J.4 ; P3 acquise
+# Reprise — IX.K.1 approuvée ; publication 191 autorisée
 
 ## Situation actuelle
-Référence publiée antérieure au lot 190 : lot 189, IX.J.3, P1/P2/P3 acquis, 34/34 objectifs, 382 modules, 3866 déclarations auditées, 5964 constantes distinctes. Commit scientifique 9d0b7b8ff6221b57d03e3d510c6bb96516994808 ; consolidation documentaire E7 publiée au commit fddf3e39d3bca0abc8fc480643f7331a182e0d0b. Voir [bilan 189](Documentation/BILANS/BILAN-189.md) et [registre 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md).
 
-Mission018, lot 190 : IX.J.4, théorème de transfert de courant de Burton–Pemantle. P1 et P2 acquis ; 39/39 objectifs couverts, 182/182 déclarations expérimentales traitées, 172 intégrées (12 définitions, 160 théorèmes), dix remplacées par réutilisation. Réorganisation de 37 modules expérimentaux en 19 modules officiels. Classification nominative P2 rectifiée : A114/B13/C10/D45/E0.
+Référence scientifique approuvée : lot 191, Mission019,
+IX.K.1, P1/P2/P3 acquises le 22 décembre 2026 au plus tard.
+21/21 objectifs validés ; 272 déclarations expérimentales
+préservées, 267 intégrées, 5 exclusions motivées.
+Six nouveaux modules ; huit imports redondants conservés
+avec approbation P3. Phase 5 achevée.
+Phases 6.1 et 6.2 acquises ; publication autorisée.
 
-Certification officielle 134b réussie le 19 décembre 2026 en 59 secondes : 401 modules, 3786 jobs, 4038 déclarations auditées, 6209 constantes distinctes, zéro avertissement à examiner, anomalie ou divergence ; axiomes usuels uniquement. Rapport temp/controle134-jfqrhrzd/rapport.json, SHA256 0886b951daf564003a692910524b37f9d03bd5726de9613cec95cad4eaa22d56. Agrégat des sources : 2605ac4c3f290933d0968481cad21157b221674bd444b531ca7bf289c0273876.
+Certification officielle 134b : 407 modules, 3875 jobs,
+4038 déclarations de la sélection historique auditées,
+6595 constantes distinctes inspectées, dont 386 nouvelles.
+267/267 correspondances Mission019 résolues.
+Aucun axiome non usuel détecté dans Mission019,
+aucune anomalie ni divergence.
+Rapport : temp/controle134-62kobsvj/rapport.json.
+SHA256 d4224cf07245edde523235d12aa711a031333fdc31de333242cc41c50d671ec0.
+[Bilan 191](Documentation/BILANS/BILAN-191.md),
+[registre 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
 
-Patrimoine préservé : aucun module scientifique historique modifié ; 245 additions de constantes selon le différentiel officiel ; 37 sources expérimentales vérifiées par manifeste. Six nouveaux imports redondants explicites proposés au maintien. Origine externe supplémentaire ZMod.castHom.congr_simp : cause précise non établie, aucune anomalie ni divergence correspondante. Limites probatoires et réserves scientifiques documentées.
+Dernière référence publiée : lot 190, commit
+b179921267bf44b52c18d302d68c23869b6e4271.
+Concordance origin/main confirmée le 22 décembre 2026.
+[Bilan 190](Documentation/BILANS/BILAN-190.md),
+[registre 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md).
+Certification historique : temp/controle134-jfqrhrzd/rapport.json.
+Origine ZMod.castHom.congr_simp historiquement signalée,
+sans cause établie. Ne pas répéter la certification sans
+motif probatoire.
 
-Références : [étude 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md), [bilan 190](Documentation/BILANS/BILAN-190.md), [étude 188](Documentation/ETUDES/ETUDE-188-IX-J-3-4.md), [programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md).
-
-Reprise opérationnelle : I1 à I8 achevées ; P3 et autorisation distincte de publication acquises le 19 décembre 2026. I9 engagée ; préparation du commit officiel du lot 190 et publication ordinaire sur main. I10 : vérifier la concordance HEAD, origin/main et main distant, puis établir le rapport final. Ne pas répéter la certification scientifique 137 sans modification ou motif probatoire. IX.K et IX.L restent non engagées.
-
-IX.K–IX.L non engagées. T15/T16 à long terme, T16 non algorithmique.
+[Programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md),
+[étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md).
+77 objectifs A–M approuvés (18+18+17+17+7).
+IX.K.1 achevée avec certificats associés.
+IX.K.2–IX.K.4 et IX.L non engagées.
+Réserve B27 lemme 3 : traiter explicitement les ponts,
+même sans sommet de degré 1.
+T15/T16 à long terme ; T16 non algorithmique.
 
 ## Mission et autorité
 Formaliser en Lean/Mathlib les théories pertinentes pour les rectangles pavables par des carrés deux à deux différents ; bibliothèque générale, pas seulement énumération. Lire la mission originale et les directives dans [METHODOLOGIE.md](METHODOLOGIE.md), qui priment sur toute synthèse. L’utilisateur garantit et supervise le projet ; choix scientifiques substantiels et conventions soumis à son accord ; autonomie technique ordinaire, devoir de critique et signalement des erreurs. Voir [DECISIONS](Documentation/DECISIONS.md).
@@ -45,3 +70,20 @@ VI : reconstruction électrique et géométrique indexée, sans bijection géné
 - IX.J.4 : Burton–Pemantle, matrices Z, Y = CZ et P = DZD, projections et espaces, preuve polynomiale multivariée, mineurs principaux, identité entière uniforme, prescriptions mixtes, conséquences structurelles et six certificats exacts. Portées H7, J5, J7 et K7 précisées dans l’étude 190 ; certification acquise, P3 acquise.
 
 Navigation : [THEOREMES](THEOREMES.md), [DEFINITIONS](DEFINITIONS.md), [BIBLIOGRAPHIE](BIBLIOGRAPHIE.md), [état de référence](Documentation/ETAT-REFERENCE.md), [reprise historique 159](Documentation/REPRISE-159.md).
+
+
+## Approbation P3 — Mission019 — lot 191
+
+Décision consignée le 22 décembre 2026.
+Préparer le périmètre Git et le dossier de publication.
+À ce stade, il fallait attendre l'autorisation humaine avant commit
+et push. Aucun développement scientifique supplémentaire.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+Périmètre approuvé : 18 fichiers.
+Phase 6.1 achevée ; phase 6.2 acquise.
+Phase 6.3 autorisée sur origin/main.
+Commit et push à effectuer, puis vérifier la concordance.
+Aucune anticipation de IX.K.2–IX.K.4.

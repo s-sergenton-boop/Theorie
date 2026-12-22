@@ -107,3 +107,44 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [Étude 189 — Registre scientifique d’intégration IX.J.3](ETUDE-189-INTEGRATION.md) : 328 correspondances expérimentales, 323 déclarations conservées, 34 objectifs couverts, 14 réserves traitées ; certification acquise, P3 acquise.
 
 - [Étude 190 — Registre scientifique d’intégration IX.J.4](ETUDE-190-INTEGRATION.md) : 182 correspondances expérimentales, 172 déclarations intégrées, dix remplacements, 39 objectifs couverts ; certification acquise, P3 acquise.
+
+- [ETUDE-191-IX-K.md](ETUDE-191-IX-K.md) — étude scientifique préparatoire IX.K, 77 objectifs A–M approuvés (18+18+17+17+7), acquis 190 distincts des résultats attendus ; missions et formalisation non engagées au stade préparatoire.
+
+## Mission019 — intégration 191
+
+- [ETUDE-191-INTEGRATION.md](ETUDE-191-INTEGRATION.md) — registre exhaustif : 272 correspondances, 267 déclarations conservées, 5 exclusions autorisées, 21 objectifs expertisés P2 ; intégration compilée, certification consolidée acquise et P3 approuvée.
+
+
+## Approbation P3 — Mission019 — lot 191
+
+État courant au 22 décembre 2026 :
+
+IX.K.1 intégrée, certifiée et approuvée en P3.
+
+407 modules ; 4038 déclarations de la sélection
+historique auditée ; 6595 constantes distinctes
+inspectées.
+
+Mission019 : 267 déclarations intégrées,
+386 constantes inspectées, aucune anomalie
+ni divergence.
+
+Lot 191 : référence scientifique approuvée.
+
+Phase 6.1 autorisée ; publication non autorisée à la date de P3.
+
+Cette actualisation prévaut sur les mentions
+préparatoires antérieures relatives au lot 191.
+
+## Autorisation de publication — Mission019 — lot 191
+
+Autorisation acquise le 22 décembre 2026.
+
+Lot 191 : référence scientifique approuvée et
+autorisée à la publication sur origin/main.
+
+Phase 6.1 approuvée ; phase 6.2 acquise ;
+phase 6.3 autorisée.
+
+La publication effective reste à confirmer.
+Les mentions préparatoires antérieures sont historiques.
