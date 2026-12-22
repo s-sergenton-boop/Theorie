@@ -132,10 +132,10 @@ statements concerning milestone 191.
 See [milestone 191 report](Documentation/BILANS/BILAN-191.md).
 
 
-The latest published milestone remains 190, commit
+Before publication of milestone 191, the latest published milestone was 190, commit
 b179921267bf44b52c18d302d68c23869b6e4271.
 Remote concordance was confirmed on December 22, 2026.
-Milestone 191 is approved locally but not yet published.
+At that preliminary stage, milestone 191 was approved locally but not yet published.
 IX.K.2–IX.K.4 and IX.L have not been started.
 
 ## Autorisation de publication — Mission019 — lot 191
@@ -154,3 +154,19 @@ of the resulting local and remote commit.
 
 Earlier statements withholding publication
 authorization refer to the preliminary stages.
+
+## Publication effective — Mission019 — lot 191
+
+Milestone 191 was published on December 22, 2026,
+at 01:14:41 UTC on origin/main.
+
+Official scientific commit:
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+
+Local and remote concordance was verified.
+
+Milestone 191 is the current published scientific
+reference. Milestone 190 remains a historical reference.
+
+The certified Lean sources are unchanged.
+IX.K.2–IX.K.4 and IX.L have not been started.

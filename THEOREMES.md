@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : dernière référence publiée.
+État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : référence publiée antérieure.
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -473,5 +473,28 @@ autorisée à la publication sur origin/main.
 Phase 6.1 approuvée ; phase 6.2 acquise ;
 phase 6.3 autorisée.
 
-La publication effective reste à confirmer.
+À la date de cette autorisation, la publication effective restait à confirmer.
 Les mentions préparatoires antérieures sont historiques.
+
+## Publication effective — Mission019 — lot 191
+
+Publication scientifique confirmée le 22 décembre 2026
+à 01:14:41 UTC sur origin/main.
+
+Commit scientifique officiel :
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+
+Concordance locale et distante vérifiée.
+Le lot 191 devient la référence scientifique publiée.
+Le lot 190 est conservé comme référence historique.
+
+P1, P2 et P3 acquises.
+21 objectifs validés, 267 déclarations intégrées,
+407 modules et 6595 constantes distinctes inspectées.
+Les 272 déclarations expérimentales sont préservées.
+
+Aucune modification des sources certifiées.
+Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+
+Les mentions antérieures de publication en attente
+décrivent les étapes précédant le push officiel.

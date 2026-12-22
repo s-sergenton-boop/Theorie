@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : dernière référence publiée.
+État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : référence publiée antérieure.
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -402,5 +402,28 @@ autorisée à la publication sur origin/main.
 Phase 6.1 approuvée ; phase 6.2 acquise ;
 phase 6.3 autorisée.
 
-La publication effective reste à confirmer.
+À la date de cette autorisation, la publication effective restait à confirmer.
 Les mentions préparatoires antérieures sont historiques.
+
+## Publication effective — Mission019 — lot 191
+
+Publication scientifique confirmée le 22 décembre 2026
+à 01:14:41 UTC sur origin/main.
+
+Commit scientifique officiel :
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+
+Concordance locale et distante vérifiée.
+Le lot 191 devient la référence scientifique publiée.
+Le lot 190 est conservé comme référence historique.
+
+P1, P2 et P3 acquises.
+21 objectifs validés, 267 déclarations intégrées,
+407 modules et 6595 constantes distinctes inspectées.
+Les 272 déclarations expérimentales sont préservées.
+
+Aucune modification des sources certifiées.
+Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+
+Les mentions antérieures de publication en attente
+décrivent les étapes précédant le push officiel.

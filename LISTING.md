@@ -83,9 +83,9 @@ Cette actualisation prévaut sur les mentions
 préparatoires antérieures relatives au lot 191.
 
 
-Dernière référence publiée : lot 190.
+Dernière référence publiée avant Mission019 : lot 190.
 Concordance distante confirmée le 22 décembre 2026.
-Lot 191 approuvé localement, publication non autorisée à la date de P3.
+Lot 191 approuvé localement à la date de P3, avant autorisation de publication.
 
 ## Autorisation de publication — Mission019 — lot 191
 
@@ -97,5 +97,28 @@ autorisée à la publication sur origin/main.
 Phase 6.1 approuvée ; phase 6.2 acquise ;
 phase 6.3 autorisée.
 
-La publication effective reste à confirmer.
+À la date de cette autorisation, la publication effective restait à confirmer.
 Les mentions préparatoires antérieures sont historiques.
+
+## Publication effective — Mission019 — lot 191
+
+Publication scientifique confirmée le 22 décembre 2026
+à 01:14:41 UTC sur origin/main.
+
+Commit scientifique officiel :
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+
+Concordance locale et distante vérifiée.
+Le lot 191 devient la référence scientifique publiée.
+Le lot 190 est conservé comme référence historique.
+
+P1, P2 et P3 acquises.
+21 objectifs validés, 267 déclarations intégrées,
+407 modules et 6595 constantes distinctes inspectées.
+Les 272 déclarations expérimentales sont préservées.
+
+Aucune modification des sources certifiées.
+Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+
+Les mentions antérieures de publication en attente
+décrivent les étapes précédant le push officiel.

@@ -1,4 +1,4 @@
-# Reprise — IX.K.1 approuvée ; publication 191 autorisée
+# Reprise — IX.K.1 publiée ; clôture documentaire 191
 
 ## Situation actuelle
 
@@ -21,7 +21,7 @@ SHA256 d4224cf07245edde523235d12aa711a031333fdc31de333242cc41c50d671ec0.
 [Bilan 191](Documentation/BILANS/BILAN-191.md),
 [registre 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
 
-Dernière référence publiée : lot 190, commit
+Référence publiée antérieure : lot 190, commit
 b179921267bf44b52c18d302d68c23869b6e4271.
 Concordance origin/main confirmée le 22 décembre 2026.
 [Bilan 190](Documentation/BILANS/BILAN-190.md),
@@ -85,5 +85,16 @@ Autorisation acquise le 22 décembre 2026.
 Périmètre approuvé : 18 fichiers.
 Phase 6.1 achevée ; phase 6.2 acquise.
 Phase 6.3 autorisée sur origin/main.
-Commit et push à effectuer, puis vérifier la concordance.
+Commit, push et concordance scientifique acquis.
 Aucune anticipation de IX.K.2–IX.K.4.
+
+## Publication effective — Mission019 — lot 191
+
+Lot 191 publié le 22 décembre 2026 à 01:14:41 UTC.
+Commit scientifique :
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+Concordance origin/main vérifiée.
+407 sources certifiées intactes.
+Justificatif : temp/mission019-159-t8BHJcJR/publication-191.txt.
+Clôture documentaire distincte du commit scientifique.
+IX.K.2–IX.K.4 et IX.L non engagées.

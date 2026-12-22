@@ -225,3 +225,26 @@ commit, le push et la vérification distante.
 
 Les mentions antérieures de non-autorisation
 correspondent aux étapes préparatoires.
+
+## Publication effective — Mission019 — lot 191
+
+Publication scientifique confirmée le 22 décembre 2026
+à 01:14:41 UTC sur origin/main.
+
+Commit scientifique officiel :
+a862093be81d9f6ce37945c8e2ae92c601bada0c.
+
+Concordance locale et distante vérifiée.
+Le lot 191 devient la référence scientifique publiée.
+Le lot 190 est conservé comme référence historique.
+
+P1, P2 et P3 acquises.
+21 objectifs validés, 267 déclarations intégrées,
+407 modules et 6595 constantes distinctes inspectées.
+Les 272 déclarations expérimentales sont préservées.
+
+Aucune modification des sources certifiées.
+Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+
+Les mentions antérieures de publication en attente
+décrivent les étapes précédant le push officiel.
