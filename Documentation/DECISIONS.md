@@ -1,6 +1,6 @@
 # Décisions humaines — statut et provenance
 
-État documentaire 127b (confirmation de 127a et correction résiduelle candidate). Dans le tableau historique 121, sauf les deux entrées de transition, les accords sont **rapportés** par les documents antérieurs, non vérifiés dans les conversations originales. Les entrées 122 et 125 sont directes. Une orientation achevée n’est pas un mandat d’extension. Les décisions techniques ordinaires restent déléguées dans le périmètre approuvé.
+Ce registre conserve la provenance, la portée et le statut des décisions humaines. Les entrées historiques décrivent leur état à la date indiquée ; elles ne constituent pas des prescriptions actuelles par elles-mêmes. Dans le tableau historique 121, sauf les deux entrées de transition, les accords sont rapportés par les documents antérieurs, non vérifiés dans les conversations originales. Les entrées 122 et 125 sont directes. Les décisions ultérieures remplacent les dispositions antérieures incompatibles. Les règles permanentes applicables figurent dans METHODOLOGIE.md ; le programme approuvé figure dans PROGRAMME-IX-I-L.md ; la situation opérationnelle courante figure dans REPRISE.md. Une orientation achevée ne constitue pas un mandat d’extension.
 
 | Repère | Décision / statut | Provenance |
 |---|---|---|
@@ -330,3 +330,15 @@ Le 22 décembre 2026, l’utilisateur autorise explicitement la publication du l
 ## Décision documentaire du 22 décembre 2026
 
 Accord explicite de l’utilisateur : suppression des vingt fichiers LISTING du projet principal et abrogation des prescriptions de création, d’entretien et de conservation correspondantes. Cette décision remplace exclusivement la disposition relative aux LISTING de la mission initiale. Les archives, mentions historiques et informations probatoires sont préservées. Option A explicitement autorisée : retrait de l’exception Git et actualisation de la seule constante du verrou technique, sans modification des mécanismes de certification. Référence scientifique 192 inchangée. Aucun nouveau lot scientifique. Publication soumise à autorisation distincte.
+
+## Réorganisation documentaire — 22 décembre 2026
+
+Accord direct de l’utilisateur, après audit ciblé de l’utilité et de l’adéquation documentaire : approbation de l’architecture documentaire proposée, fondée sur la fonction propre de chaque document, la primauté des sources Lean et la suppression des répétitions injustifiées.
+
+Actualisation de METHODOLOGIE.md explicitement approuvée et réalisée séparément. Le programme scientifique est exclu de la réorganisation. Le README doit présenter les objectifs, résultats, limites et développements mathématiques plutôt que la nomenclature interne du projet.
+
+Mandat direct de mise en œuvre : simplification des documents actifs, fusion scientifique sélective des six registres thématiques, conservation des informations originales et archivage après contrôle. Aucun document autonome supplémentaire, nouveau lot scientifique, changement des sources Lean, des outils, des dépendances ou des pièces certificatives. Les difficultés substantielles doivent être soumises à arbitrage.
+
+Les dix documents retirés de la documentation active sont conservés à l’identique dans Archives/Reorganisation-documentaire-192 et dans l’historique Git au commit 2de588bb34f9da8ca9467669d89493c851f85d69. Les références historiques ne sont pas réécrites.
+
+La publication groupée avec la modification méthodologique approuvée demeure soumise à une autorisation explicite distincte. La référence scientifique reste le lot 192.

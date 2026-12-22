@@ -1,35 +1,6 @@
-# Bibliographie scientifique — index et lectures consignées
+# Bibliographie scientifique commentée
 
-État documentaire 121. Aucun article relu lors de cette transition. Les degrés de lecture et les pistes restent ceux consignés dans les notices ci-dessous ; une mention ne vaut pas lecture intégrale. Identifiants B01–B24 inchangés. Les notices originales sont reproduites sans réécriture après l’index ; les indications d’état scientifique dans ces notices sont datées, consulter [THEOREMES.md](THEOREMES.md) pour l’état actuel.
-
-## Index par référence
-- **B01** — Max Dehn (1903) (ligne 7 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B02** — R. L. Brooks, C. A. B. Smith, A. H. Stone, W. T. Tutte (1940) (ligne 11 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B03** — C. J. Bouwkamp, A. J. W. Duijvestijn (1992) (ligne 21 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B04** — A. J. W. Duijvestijn (1978) (ligne 26 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B05** — W. T. Tutte (1950) (ligne 33 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B06** — C. Freiling, D. Rinne (1994) (ligne 37 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B07** — R. Kenyon (1996) (ligne 41 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B08** — Norman Biggs (1969) (ligne 60 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B08** — complément à Biggs (1969) (ligne 76 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B09** — M. Lasoń, P. Micek, A. Pawlik, B. Walczak (2014) (ligne 78 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B10** — Romyar Sharifi, Point-Set Topology, chapitre 3 (ligne 80 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B11** — S. Caracciolo, J. L. Jacobsen, H. Saleur, A. D. Sokal et A. Sportiello (2004) (ligne 95 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B12** — S. Chaiken (1982) (ligne 97 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B13** — P. G. Doyle et J. L. Snell (1984) (ligne 119 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B14** — A. Nachmias (2019) (ligne 121 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B15** — F. Dörfler et F. Bullo (2013) (ligne 123 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B16** — A. Schrijver, A Course in Combinatorial Optimization (ligne 131 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B17** — Carles Marín Muñoz, Counting Trees Without Listing Them (2026) (ligne 138 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B18** — Formalisation Lean du traité de Darij Grinberg (ligne 140 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B19** — Dmitri Fomin (2021) (ligne 146 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B20** — Paul Perrier (2026) (ligne 148 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B21** — Olivier Bartheye et Guy Alain Narboni (2024) (ligne 152 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B22** — Cesar O. Aguilar (2019) (ligne 184 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B23** — R. Sprague (1939) (ligne 190 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-- **B24** — László Lovász (2019) (ligne 192 du registre original (archive locale : `Archives/Avant-transition-01/BIBLIOGRAPHIE.md`))
-
-- **B25–B30** — références supplémentaires pour T15/T16, consignées au lot 154 en fin de ce registre.
+Les identifiants B01–B30 sont stables. Les notices distinguent les passages effectivement consultés, les références simplement repérées et les appréciations critiques. Une mention ne vaut pas lecture intégrale. Les indications scientifiques historiques sont datées ; consulter [THEOREMES.md](THEOREMES.md) pour la synthèse actuelle.
 
 ## Index par domaine
 - Fondations et dissections : B01–B04, B07, B09–B10.
@@ -38,11 +9,10 @@
 - Dualité, cartes, reconstruction : B02, B08, B24 ; études 093, 100, 108, 118, 119 ; [BILAN-119](Documentation/BILANS/BILAN-119.md) pour les dernières relectures B02 §4 et B08 §6.
 - Références supplémentaires, API Mathlib et lectures complémentaires : conserver les notices chronologiques ci-dessous.
 
-## Notices consignées avant la transition (texte original)
+## Références et lectures consignées
 
-# Bibliographie scientifique commentée
 
-État initial, 12 décembre 2026. Les identifiants Bxx sont stables. « Consulté » indique les passages effectivement examinés pour cette commande ; « repéré » ne signifie pas que les preuves ont été étudiées. Les notices et résumés ne remplacent pas les textes complets. Chaque future étude doit préciser les pages/sections et la portée des résultats utilisés.
+
 
 ## Sources fondatrices
 

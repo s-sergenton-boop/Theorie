@@ -4,14 +4,31 @@ A Lean 4 formalization of the mathematics of squared rectangles, electrical netw
 
 ## Scientific objectives
 
-Théorie aims to develop a rigorous and interconnected mathematical framework for the study of squared rectangles and squares, combining geometry, electrical network theory, graph theory, algebra, arithmetic and matroid theory.
+Théorie develops a reusable mathematical framework for the study of rectangles and squares tiled by squares, particularly tilings with pairwise distinct side lengths. It connects geometry, electrical network theory, graph theory, algebra, arithmetic and matroid theory, building on Mathlib.
 
-The project pursues two long-term scientific objectives:
+The long-term objectives are a general structural correspondence between square tilings and marked electrical maps, and a formally certified classification of perfect simple primitive square tilings. Neither objective has yet been achieved in its full generality.
 
-- A general structural correspondence between square tilings and marked electrical maps;
-- An effective and formally certified classification of perfect simple primitive square tilings.
+## Mathematical results
 
-These objectives guide the development of the library and are not claimed to have been achieved in their full generality.
+- **Square tilings:** area identities, rational commensurability, primitive normalization, finiteness at fixed order modulo equivalence, and criteria for simplicity.
+- **Existence and orders:** minimum nontrivial perfect order nine; certified simple perfect primitive tilings of a 32 × 33 rectangle and a 112 × 112 square. Existence results for prescribed positive rational aspect ratios, including finite avoidance of square sizes.
+- **Electrical networks:** incidence matrices, Laplacians, Kirchhoff laws, Dirichlet and Thomson principles, effective resistance, reciprocity, transfer coefficients and Rayleigh monotonicity under the appropriate hypotheses.
+- **Graph theory and duality:** cycle and cut spaces, spanning trees and forests, graphic matroids, critical groups, algebraic duality, rotation systems and partial geometric reconstruction.
+- **Weighted matrix-tree theory:** principal and arbitrary minors, doubly rooted spanning forests and signed incidence determinants. The general weighted all-minors theorem for undirected networks holds over arbitrary commutative rings, without positivity, connectivity or invertibility assumptions.
+- **Transfer-current theory:** Burton–Pemantle determinant identities, multivariate polynomial proofs, mixed inclusion and exclusion prescriptions, and structural consequences for spanning trees.
+- **Integral graphic lattices:** fundamental bases, Gram matrices, intrinsic covolumes, signed circuits and cocircuits, conformal decompositions and indecomposability results.
+
+## Scope and limitations
+
+The exact statements, hypotheses and proofs are given in the Lean sources. Totalized algebraic constructions are distinguished from their physical interpretations. Algebraic duality does not by itself establish geometric realizability.
+
+The general drawing-to-map correspondence, unrestricted reconstruction, classification of simple perfect tilings, and minimality or uniqueness of the certified 112 × 112 square are not established. Existence at a prescribed aspect ratio does not imply a classification of orders or simplicity.
+
+## Latest scientific developments
+
+The most recent developments concern signed circuits and cocircuits of indexed networks, conformal decomposition of integral cycle and cut lattices, and the characterization of nonzero indecomposable elements. They extend the earlier metric and arithmetic study of graphic lattices.
+
+See the [scientific synthesis](THEOREMES.md) for the scope of these results and the remaining questions.
 
 ## Library structure
 
@@ -26,23 +43,11 @@ These objectives guide the development of the library and are not claimed to hav
 | `Exemples` | Formally certified examples |
 | `Certification` | Certification mechanisms |
 
-## Formal reference state
+## Formal verification
 
-Reference: milestone 189 (validated IX.J.3 scientific state), December 2026.
+The latest consolidated scientific verification, dated December 22, 2026, covers 414 Lean modules and 6,938 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
-- 382 Lean modules;
-- 5,964 distinct inspected constants (5,994 occurrences);
-- 3,866 declarations in the historical audit selection.
-
-The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/) and [scientific milestone 189](Documentation/BILANS/BILAN-189.md).
-
-Milestone 183 completes orientation IX.I: transfer coefficients, bilinear forms and Maxwell reciprocity, rank-one electrical transformations, integral current reduction and marked critical-group invariants, and arithmetic criteria for perfection with the necessary structural hypotheses. The treatment of the 1940 results of Brooks–Smith–Stone–Tutte records the qualification of Corollary 6.21 and a certified elementary counterexample to its unrestricted reading.
-
-Milestone 185 completes IX.J.1 on weighted electrical networks: weighted Laplacians, Dirichlet and Thomson principles, effective resistance, Rayleigh monotonicity, transfer forms and coefficients, rational-to-real compatibility and exact regression certificates. All 58 approved objectives of IX.J.1 are validated, with 17 new modules, 17 definitions and 199 theorems. The long-term classification objective is a mathematical goal and is not being reinterpreted as a numerical enumeration target.
-
-Milestone 187 completes IX.J.2: weighted matrix-tree and matrix-forest results, multivariate tree and forest polynomials, graphic basis polynomials, variable root counts, weighted electrical ratios and exact certificates. All 45 approved objectives are covered, with 27 new modules, 12 definitions and 154 theorems.
-
-Milestone 189 completes IX.J.3: the weighted all-minors matrix-tree theorem of Chaiken for undirected networks over arbitrary commutative rings, doubly rooted spanning forests, signed incidence minors, forest cofactor and inverse identities, transfer forms, separation identities and exact certificates. All 34 approved objectives are covered, with 27 new modules, 34 definitions and 289 theorems. The general theorem requires neither positivity, connectivity nor invertibility. Totalized inverse identities are distinguished from invertibility criteria, and physical interpretations retain their necessary hypotheses. At milestone 189, IX.J.4 and subsequent stages had not yet been started.
+The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 
 ## Building the project
 
@@ -55,117 +60,15 @@ lake build
 
 ## Documentation
 
-The scientific and methodological documentation is currently written primarily in French.
+Scientific and methodological documentation is primarily written in French.
 
-- [Scientific overview](THEOREMES.md)
-- [Definitions](DEFINITIONS.md)
+- [Scientific synthesis](THEOREMES.md)
+- [Conceptual conventions](DEFINITIONS.md)
 - [Bibliography](BIBLIOGRAPHIE.md)
 - [Methodology](METHODOLOGIE.md)
-- [Current scientific state](REPRISE.md)
+- [Current reference](REPRISE.md)
 - [Detailed documentation](Documentation/)
-- [Scientific programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md)
-- [Consolidated audit artifacts](Documentation/Audit/)
 
 ## License
 
 Apache License 2.0.
-
-## Milestone 190 — IX.J.4 integrated and certified
-
-The Burton–Pemantle transfer-current theorem is integrated into the official scientific corpus: transfer matrices, projections, multivariate polynomial proof, specializations, mixed prescriptions, structural consequences and six exact scientific certificates.
-
-Mission018 covers all 39 scientific objectives and accounts for all 182 experimental declarations: 172 declarations integrated into 19 new modules (12 definitions and 160 theorems), and ten declarations replaced through reuse of generic, historical or Mathlib results.
-
-Consolidated certification of December 19, 2026: 401 modules, 4038 audited declarations and 6209 distinct constants; standard axioms only, no warnings requiring examination, no anomalies or divergences.
-
-P1, P2 and P3 approved. P3 was approved on 19 December 2026. At the time of this approval, milestone 190 became the approved scientific reference; milestone 189 with E7 was still the latest published reference. Publication of milestone 190 was explicitly authorized on 19 December 2026; remote concordance was subsequently confirmed. At the milestone 190 reference state, IX.K and IX.L had not yet started.
-
-See the [milestone 190 report](Documentation/BILANS/BILAN-190.md), the [integration study](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) and the [scientific programme](Documentation/PROGRAMME-IX-I-L.md).
-
-## Mission019 — intégration 191
-
-IX.K.1 has been integrated into six new Lean modules
-covering integral graphic lattices, Euclidean
-realizations, fundamental bases, Gram matrices,
-intrinsic covolumes and metric certificates.
-
-All 21 Mission019 objectives received favorable P2
-assessment. The integration retains 267 of the 272
-experimental declarations, with five authorized
-exclusions.
-
-The six modules have been compiled successfully.
-At the preliminary integration stage, consolidated certification and P3 approval remained
-pending. At that stage, milestone 190 remained the approved scientific
-reference.
-
-No new development of IX.K.2–IX.K.4 is included.
-
-See the [integration register](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
-
-
-## Approbation P3 — Mission019 — lot 191
-
-P3 approved on December 22, 2026.
-
-IX.K.1 is integrated, certified and approved.
-
-Milestone 191 is the approved scientific reference:
-407 Lean modules, 4038 historically selected audited
-declarations, and 6595 distinct inspected constants.
-
-All 267 integrated Mission019 declarations are
-covered by formal inspection.
-
-No anomalies or divergences were reported.
-
-The eight additional redundant imports have been
-explicitly approved for retention.
-
-Publication preparation is authorized.
-At the P3 approval stage, publication itself was not authorized.
-
-This update supersedes earlier provisional status
-statements concerning milestone 191.
-
-See [milestone 191 report](Documentation/BILANS/BILAN-191.md).
-
-
-Before publication of milestone 191, the latest published milestone was 190, commit
-b179921267bf44b52c18d302d68c23869b6e4271.
-Remote concordance was confirmed on December 22, 2026.
-At that preliminary stage, milestone 191 was approved locally but not yet published.
-IX.K.2–IX.K.4 and IX.L have not been started.
-
-## Autorisation de publication — Mission019 — lot 191
-
-Publication of milestone 191 was explicitly authorized
-on December 22, 2026.
-
-The approved publication scope comprises 18 files:
-six certified Lean modules and twelve documents.
-
-Publication is authorized on origin/main without
-rewriting remote history.
-
-The publication procedure includes verification
-of the resulting local and remote commit.
-
-Earlier statements withholding publication
-authorization refer to the preliminary stages.
-
-## Publication effective — Mission019 — lot 191
-
-Milestone 191 was published on December 22, 2026,
-at 01:14:41 UTC on origin/main.
-
-Official scientific commit:
-a862093be81d9f6ce37945c8e2ae92c601bada0c.
-
-Local and remote concordance was verified.
-
-Milestone 191 is the current published scientific
-reference. Milestone 190 remains a historical reference.
-
-The certified Lean sources are unchanged.
-IX.K.2–IX.K.4 and IX.L have not been started.

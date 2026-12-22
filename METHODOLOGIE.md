@@ -43,7 +43,8 @@ Les résultats antérieurs à cette directive conservent leur état formel ; leu
 - Les fichiers jetables et journaux sont dans temp/ ; nettoyage régulier des fichiers connus, conserver le journal utile. Ne pas effacer de données inconnues ni toucher au cache Lake pour nettoyer temp.
 
 ## Documentation et reprise
-REPRISE.md doit permettre de reprendre la conversation et rester strictement sous 10 000 caractères. Il indique la mission, les contraintes essentielles, le dernier état validé, les questions ouvertes et les fichiers à consulter à la demande. Les détails sont conservés dans les registres spécialisés, Documentation/ et les sources. Les anciens états sont conservés dans Archives/. Voir DECISIONS.md dans Documentation/ pour les décisions humaines et leur statut. BIBLIOGRAPHIE.md : sources et degré de lecture ; DEFINITIONS.md : comparaison conceptuelle ; THEOREMES.md : énoncés et correspondances, état formel distinct de l'état scientifique. Ce fichier consigne la méthode et les conventions.
+REPRISE.md doit permettre de reprendre la conversation et rester strictement sous 10 000 caractères, avec une cible indicative de 6 000 à 8 000 caractères. Il indique la mission, les contraintes essentielles, le dernier état validé, les questions ouvertes et les fichiers à consulter à la demande. Les détails scientifiques et techniques sont conservés dans les sources, les études, les bilans et les résultats des outils de certification et d'inspection. Les anciens états sont conservés dans Archives/ ou dans l'historique Git, selon leur nature et les exigences de préservation. La consultation documentaire est ciblée et proportionnée au besoin scientifique ou opérationnel. Les fonctions respectives des documents actifs sont définies dans la section « Répartition documentaire ».
+
 
 ## Protocole de reprise critique (convenu après 029)
 
@@ -74,12 +75,38 @@ Identifier question et pertinence ; lire littérature (pages/sections réellemen
 Consigner séparément validation conceptuelle, mathématique et formelle pour les résultats importants ; préciser périmètre, hypothèses et sources. États possibles : non examiné, proposé, examiné, validé dans un périmètre, à réexaminer. Avant annonce majeure, vérifier objets, hypothèses ajoutées, conclusions affaiblies, quantification, cas dégénérés, vacuité, fidélité aux résultats publiés, correspondance avec signatures Lean. Un build ciblé ne vaut pas audit global ; un audit ne vaut pas validation conceptuelle. Ne pas attribuer une validation rétrospective non réalisée.
 
 ### Reprise, clôture, prévention des dérives
-Lire REPRISE, mission et règles, décisions courantes et dernier état ; consulter sources ciblées et journaux. Réexaminer la pertinence des pistes ; signaler contradictions et erreurs anciennes, corriger avec trace. Clôturer un domaine par acquis, limites, candidats et prochaine action proposée ; évaluer avec l’utilisateur contexte, cohérence, corrections, productivité et qualité documentaire avant changement de conversation ou transition méthodologique. Ne pas prétendre mesurer exactement le contexte restant. Prévenir éloignement de la mission, généralisation injustifiée, spécialisation excessive, changements silencieux d’objectif, quantité au détriment de science, confiance dans synthèses, accumulation de règles IA, complexité et modifications techniques injustifiées. Préférer fidélité mathématique à facilité de formalisation. Proportionner la documentation à l’importance des résultats.
+Lire REPRISE.md pour situer le travail, se référer à la mission et aux règles applicables, identifier les décisions courantes et le dernier état validé ; consulter les documents, sources et journaux de manière ciblée et proportionnée au besoin. Réexaminer la pertinence des pistes ; signaler contradictions et erreurs anciennes, corriger avec trace. Clôturer un domaine par acquis, limites, candidats et prochaine action proposée ; évaluer avec l’utilisateur contexte, cohérence, corrections, productivité et qualité documentaire avant changement de conversation ou transition méthodologique. Ne pas prétendre mesurer exactement le contexte restant. Prévenir éloignement de la mission, généralisation injustifiée, spécialisation excessive, changements silencieux d’objectif, quantité au détriment de science, confiance dans synthèses, accumulation de règles IA, complexité et modifications techniques injustifiées. Préférer fidélité mathématique à facilité de formalisation. Proportionner la documentation à l’importance des résultats.
 
 ### Qualité Lean et clôture des orientations (accord 125)
-Accord direct : « J'approuve ce principe » (après approbation explicite de l’objectif sans avertissement à la clôture de chaque grande orientation et de ne pas désactiver les linters pour masquer les avertissements). Traiter immédiatement les avertissements susceptibles d’affecter la validité formelle ; examiner les problèmes de généralité, de structure et de réutilisabilité au cours du développement si pertinent ; suivre et grouper les corrections stylistiques à la clôture de l’orientation. Relecture scientifique, correction groupée, compilation et audit global avant clôture. Viser zéro avertissement propre au projet, sans désactivation des linters ni dégradation des énoncés ou de la lisibilité. Complète 116 ; aucune étape d’EVOLUTIONS engagée. Voir [DECISIONS](Documentation/DECISIONS.md).
+Accord direct : « J'approuve ce principe » (après approbation explicite de l’objectif sans avertissement à la clôture de chaque grande orientation et de ne pas désactiver les linters pour masquer les avertissements). Traiter immédiatement les avertissements susceptibles d’affecter la validité formelle ; examiner les problèmes de généralité, de structure et de réutilisabilité au cours du développement si pertinent ; suivre et grouper les corrections stylistiques à la clôture de l’orientation. Relecture scientifique, correction groupée, compilation et audit global avant clôture. Viser zéro avertissement propre au projet, sans désactivation des linters ni dégradation des énoncés ou de la lisibilité. Complète 116. Voir [DECISIONS](Documentation/DECISIONS.md).
 
 ### Répartition documentaire
-REPRISE < 10 000 caractères (cible 6 000–8 000). THEOREMES index actuel, registres détaillés par domaine ; DEFINITIONS choix conceptuels ; BIBLIOGRAPHIE références et lectures ; Documentation/DECISIONS décisions et statuts ; Documentation/ETAT-REFERENCE état de référence ; EVOLUTIONS étapes futures non autorisées par anticipation. Études et bilans datés dans Documentation/ ; archives figées. Toute modification substantielle de la méthode requiert accord.
+Les documents actifs remplissent les fonctions distinctes suivantes :
+
+- **README.md** : présentation mathématique publique du projet, de ses résultats, de leurs limites et des développements récents, indépendamment de la nomenclature interne de travail.
+- **REPRISE.md** : transmission du contexte opérationnel nécessaire à la poursuite des travaux.
+- **METHODOLOGIE.md** : mission, principes et règles de conduite du projet.
+- **BIBLIOGRAPHIE.md** : références scientifiques, lectures effectives et appréciations critiques.
+- **DEFINITIONS.md** : conventions et distinctions conceptuelles utiles, non suffisamment explicites dans les sources.
+- **THEOREMES.md** : synthèse structurée des acquis scientifiques, de leur portée et de leurs limites.
+- **Documentation/DECISIONS.md** : traçabilité des décisions humaines, de leur provenance et de leur statut.
+- **Documentation/PROGRAMME-IX-I-L.md** : programme scientifique prévisionnel approuvé.
+
+Un document doit être actualisé lorsque sa fonction propre le nécessite, et non simplement parce qu'un nouveau lot scientifique a été intégré.
+
+Les sources Lean constituent la référence des définitions formelles, des énoncés exacts et des preuves. Les outils de certification et d'inspection doivent être privilégiés pour les inventaires et les constats techniques qu'ils permettent d'établir directement.
+
+Les études et bilans datés dans Documentation/ conservent leurs fonctions de traçabilité détaillée des investigations, intégrations et certifications, sans reproduction systématique de leur contenu dans les documents actifs.
+
+La consultation documentaire doit être ciblée et proportionnée au besoin scientifique ou opérationnel.
+
+Aucun document supplémentaire ne doit faire l'objet d'une obligation permanente de création, de consultation, d'actualisation ou de conservation active sans justification fonctionnelle et approbation de l'utilisateur.
+
+Les informations scientifiques, méthodologiques, décisionnelles et probatoires originales doivent être préservées avant toute suppression, fusion ou mise en archive. Les archives sont figées et consultées lorsque le besoin le justifie.
+
+**Tout ce qui est nécessaire doit être établi ; tout ce qui est établi ne doit pas nécessairement être longuement raconté, et rien ne doit être répété sans raison.**
+
+Toute modification substantielle de la méthode requiert l'accord de l'utilisateur.
+
 
 Historique intégral : METHODOLOGIE originale avant transition (archive locale : `Archives/Avant-transition-01/METHODOLOGIE.md`).

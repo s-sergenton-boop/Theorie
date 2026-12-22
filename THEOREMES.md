@@ -1,95 +1,130 @@
-# Théorèmes — registre scientifique actuel
+# Théorèmes — synthèse scientifique
 
-État courant : IX.K.2 intégrée et certifiée au lot 192 ; 414 modules, 4038 déclarations de la sélection historique auditées, 6938 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 192](Documentation/BILANS/BILAN-192.md). Lot 191 : référence publiée.
+Ce registre présente les acquis mathématiques, leurs hypothèses déterminantes, leurs relations et leurs limites. Les énoncés exacts et les preuves figurent dans les sources Lean. Les études et bilans établissent la provenance des résultats et les validations successives. Les identifiants T01–T14 sont historiques ; T15 et T16 désignent des objectifs non achevés.
 
-État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
+## 1. Fondements géométriques et électriques
 
-**Synthèse transversale E7 :** [relations scientifiques des lots 185, 187 et 189](Documentation/Theoremes/Algebre-Arithmetique.md) et [interfaces scientifiques fondées sur Mathlib](Documentation/Theoremes/Fondations.md). Les identifiants historiques T01–T14 sont conservés ; aucune nouvelle certification ni aucun nouvel identifiant T.
+**T01 — Aire.** L’aire du rectangle pavé est la somme des aires des carrés. Les démonstrations par mesure et par énergie sont distinctes.
 
-## Domaines
-- [Fondations et réseaux géométriques](Documentation/Theoremes/Fondations.md) — T01, T02, T03, T04, T05, T06, T08, T09, T11, T12
-- [Algèbre matricielle et arithmétique](Documentation/Theoremes/Algebre-Arithmetique.md) — T07, T08, T09
-- [Ordres des pavages parfaits](Documentation/Theoremes/Ordres.md) — T11, T12, T13, T14
-- [Séparateurs et simplicité](Documentation/Theoremes/Simplicite.md) — T03, T11, T13
-- [Dualité algébrique et géométrique](Documentation/Theoremes/Dualite.md) — T03, T07, T10 (partiel)
-- [Planéité et plongements](Documentation/Theoremes/Planeite.md) — T03 et T10 (partiels)
+**T02 — Homothétie.** Une homothétie positive conserve l’ordre et la perfection. Les transformations géométriques et réindexations compatibles préservent les propriétés établies sous leurs hypothèses propres.
 
-## Objectifs historiques et état actuel
+**T03 — Réseaux associés.** Les composantes des segments horizontaux fermés fournissent un réseau géométrique indexé. Leur projection sur les niveaux conserve les relations électriques appropriées, sans identifier nécessairement composantes et niveaux. Les scissions et résolutions distinguent les croisements des autres contacts. La normalité générale au sens de B02 reste non établie.
 
-| ID | Objet | Portée actuelle | Détails |
-|---|---|---|---|
-| T01 | Aire | Aire rectangle = somme des aires, par mesure et par énergie. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T02 | Homothétie | Échelle positive préserve ordre et perfection. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T03 | Réseau polaire | Composantes, projection, scissions et dessins acquis ; normalité complète et identification dessin-carte non établies. | [Dualite](Documentation/Theoremes/Dualite.md) |
-| T04 | Kirchhoff | Conservation locale par composante, flux ±W, courant = côté. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T05 | Laplacien | L=AAᵀ, identité énergétique, inversibilité du réduit sous accès à la frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T06 | Dirichlet | Unicité et existence rationnelle sous hypothèses de frontière. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T07 | Matrice-arbre | Mineurs principaux unitaires : arbres/forêts enracinés ; versions pondérées des mineurs principaux intégrées en 187 ; théorème général des mineurs quelconques pondérés pour les réseaux non orientés acquis et certifié en 189 (Chaiken). | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
-| T08 | Commensurabilité | Dimensions, côtés et coordonnées normalisés par H rationnels. | [Fondations](Documentation/Theoremes/Fondations.md) |
-| T09 | Primitivité | Échelle positive primitive unique pour pavage indexé fixé ; bornes et finitude modulo équivalence, sans canonisation. | [Algebre-Arithmetique](Documentation/Theoremes/Algebre-Arithmetique.md) |
-| T10 | Reconstruction | Dualité et complétions acquises ; Reconstruction fermée et critère de perfection acquis en 122b ; caractérisation existentielle à dimensions et ordre fixés validée en 124a ; normalisation générale non établie. | [Dualite](Documentation/Theoremes/Dualite.md) |
-| T11 | Rectangle 32×33 | Ordre 9, parfait, primitif et simple ; minimum non trivial 9. | [Ordres](Documentation/Theoremes/Ordres.md) |
-| T12 | Carré 112×112 | Ordre 21, parfait, primitif et simple (142b) ; minimalité et unicité non acquises. | [Ordres](Documentation/Theoremes/Ordres.md) |
-| T13 | Ordres et classification | Spectres à dimensions libres (≥9 non trivial, ≥10 composé) acquis ; classification et ordres simples supérieurs ouverts. | [Ordres](Documentation/Theoremes/Ordres.md) |
-| T14 | Rapport imposé | Validé en 131b, B02 (9.45) : rapport rationnel équivalent à existence parfaite non triviale, évitement fini et suite disjointe, sous dimensions positives. Ne pas assimiler aux spectres à dimensions libres. | [Ordres](Documentation/Theoremes/Ordres.md) |
+**T04 — Kirchhoff.** Le potentiel est donné par la hauteur ; le courant orienté d’une pièce est son côté. Les flux aux pôles valent ±W. Sur chaque composante intérieure, les flux entrants et sortants égalent la longueur du segment correspondant. La conservation locale est établie indépendamment de la démonstration énergétique globale.
 
-## Autres résultats structurants
-- III/III.6 : [caractérisation de la simplicité](Documentation/Theoremes/Simplicite.md), sous perfection et hypothèses explicites ; ne pas oublier toutes les résolutions admissibles ni l’absence de carré de pleine hauteur.
-- IV/V : [dualité](Documentation/Theoremes/Dualite.md), espaces cycles/coupures, complémentation arbres/forêts et scission géométrique.
-- P : [planéité et cartes](Documentation/Theoremes/Planeite.md), clôture du périmètre utile ; pas d’équivalence dessin-carte.
+**T05 — Laplacien.** L=AAᵀ, identité énergétique et caractérisation du noyau par les constantes sur les composantes. Le laplacien réduit est inversible sous accès à la frontière. Les réseaux indexés conservent boucles et parallèles.
 
-## Lot 126 — validé en 126a
-- Réorientation des arêtes, invariance des potentiels, de la dualité et des pièces indexées ; connexité des réseaux avant complétion sous dualité et distinction des pôles ; reconstruction à partir de cartes marquées sur Option E, connexes, Euler 2 et arêtes polaires non bouclées. Voir [ETUDE-126](Documentation/ETUDES/ETUDE-126.md).
+**T06 — Dirichlet.** Existence et unicité de la solution rationnelle ou réelle sous les hypothèses d’accès à la frontière. Les principes variationnels de Dirichlet et Thomson, la réciprocité et l’élimination par blocs complètent cette théorie. Les interprétations physiques des constructions totalisées requièrent leurs hypothèses propres.
 
-## Lot 129 — validé en 129c
-Composition et certificat rectangulaire, grille, évitement fini et suite disjointe, réduction conditionnelle de T14 au carré unité, arithmétique des rectangles larges. Le théorème ordinaire de pavabilité et de rapport rationnel est inconditionnel sous W,H>0 ; le théorème parfait reste conditionnel. Voir [ETUDE-129](Documentation/ETUDES/ETUDE-129.md).
+Les interfaces avec Mathlib permettent de réutiliser les résultats généraux d’algèbre linéaire et de théorie des graphes. Les transports de coefficients et conjugaisons matricielles ne constituent pas automatiquement des isomorphismes de réseaux.
 
-## Historique
-Registre original intégral (archive locale : `Archives/Avant-transition-01/THEOREMES.md`), incluant anciennes reprises, propositions, preuves papier, confirmations et corrections. Les registres détaillés donnent les renvois par domaine. L’inventaire automatique des constantes est opérationnel depuis 134b ; il ne constitue pas un décompte des résultats mathématiques significatifs.
+## 2. Déterminants, commensurabilité et primitivité
 
-## Lot 130 — VII.2 et certificat rotor-stator, validé en 130a
-Certificat général par coins ; côtés, coordonnées, recouvrement, ordre et perfection des rectangles larges ; partition du carré paramétré en 15 carrés et 6 rectangles. Pas encore de subdivision du motif ni d’évitement unitaire inconditionnel. Voir [ETUDE-130](Documentation/ETUDES/ETUDE-130.md).
+**T07 — Matrice-arbre.** Les mineurs principaux du laplacien unitaire dénombrent les forêts couvrantes enracinées, avec une racine prescrite par composante. Les déterminants d’incidence pertinents valent 0 ou ±1. Les développements de Cauchy-Binet et les identités de Gram relient les déterminants aux sélections d’arêtes. Les extensions pondérées et aux mineurs quelconques sont précisées plus loin.
 
-## Lot 131 — VII.3–VII.4 validé en 131b
-Séparation arithmétique des tailles, assemblage rotor-stator parfait, évitement fini par racines polynomiales et borne des pièces insérées. T14 : équivalences inconditionnelles validées entre rapport rationnel, existence parfaite non triviale, évitement et suite disjointe, sous dimensions positives. Voir [ETUDE-131](Documentation/ETUDES/ETUDE-131.md).
+Pour deux pôles distincts d’un réseau connexe unitaire, avec τ le nombre d’arbres couvrants et F celui des forêts couvrantes séparant les pôles, la conductance effective vaut τ/F et la résistance effective F/τ. Les identités de réponse frontière et de complément de Schur sont établies sous les hypothèses correspondantes.
 
-## Lot 140 — VIII.1, validé en 140c
-Réseaux unitaires à deux sommets (boucles/parallèles), deux faisceaux en série et instances explicites. Potentiels, conductances, arbres et forêts, réorientation, cas dégénérés : [ETUDE-140](Documentation/ETUDES/ETUDE-140.md). Validation formelle confirmée en 140c, sans avertissement ni divergence.
+**T08 — Commensurabilité.** Les dimensions, côtés et coordonnées d’un pavage normalisés par sa hauteur sont rationnels. Les relations électriques et déterminantales fournissent des multiplicateurs entiers. La transposition donne les résultats correspondants pour la largeur.
 
-## Lot 141 — VIII.2, validé en 141d
-32×33 : présentations finies des deux réseaux de niveaux, calculs entiers certifiés, potentiels et conductances, matrices, déterminants, arbres/forêts, dualité polaire et reconstruction indexée. [ETUDE-141](Documentation/ETUDES/ETUDE-141.md). Validation globale confirmée en 141d ; les quatre déterminants réduits sont 64, 66, 66 et 64, les conductances inverses et la reconstruction indexée acquises. La normalisation générale reste ouverte.
+**T09 — Primitivité.** Un pavage indexé fixé possède une unique normalisation primitive par homothétie positive. Le PGCD porte sur les côtés. La hauteur primitive divise les déterminants pertinents à deux pôles des réseaux de niveaux et de composantes ; la largeur possède les propriétés transposées. Les bornes en 2^n sur les dimensions et coordonnées primitives conduisent à la finitude à ordre fixé modulo équivalence, avec la borne explicite (2^n+1)^(3n+2) sur les représentants primitifs indexés et les classes. Aucune canonisation générale n’en résulte.
 
-## Lot 142 — VIII.3, validé en 142b
-Critère exact de simplicité par couples de pièces de coin, transfert entier et décidabilité ; tests sur bandes unitaires, 32×33 et 112×112. Branche réseaux du 112×112, niveaux, grandeurs électriques, déterminants, dénombrements et reconstruction, simplicité des reconstructions. Voir [ETUDE-142](Documentation/ETUDES/ETUDE-142.md). Tous les nouveaux énoncés validés en 142b ; ni minimalité ni unicité du carré d’ordre 21.
+## 3. Dualité, planéité et reconstruction
 
-## Lot 143 — VIII.4, validé en 143a
-Certificats exacts de cycles, unicité de rotation sous injectivité du couple sommet-face, cartes marquées des deux pavages et reconstructions sur quotients canoniques ; deux rotations d’un réseau à trois parallèles, Euler 2 et 0. [ETUDE-143](Documentation/ETUDES/ETUDE-143.md). Pas de réalisation topologique ou de normalisation générale.
+### Dualité algébrique
 
-## Lot 144 — VIII.5, validé en 144a
-Famille large originale : perfection ssi n≥2, PGCD des côtés 1 ou 3 pour n>0, primitivité ssi n non congru à 1 modulo 3 ; présentation horizontale paramétrée n≥2. Exemples 130×79 et 2913×1101 reliés par réindexation à la famille, simplicité, réseaux du premier, dualité et reconstruction. Voir [ETUDE-144](Documentation/ETUDES/ETUDE-144.md). Validation globale 144a confirmée.
+Le rang de l’incidence est |V|−k, où k est le nombre de composantes. Les espaces de cycles et de coupures sont orthogonaux. La dualité d’incidence ajoute à ABᵀ=0 la connexité non vide et la relation |V|+|U|=|E|+2. Elle ne suppose aucun plongement.
 
-## IX.E.1 — validé en 147b
-Arithmétique des comptages arbre/forêt, facteur PGCD, divisibilité par le PGCD des dimensions primitives, multiplicateur des véritables dimensions, exemples. Voir [étude 146](Documentation/ETUDES/ETUDE-146.md). Validation globale 147b.
+Sous ces hypothèses, les espaces de cycles et de coupures s’échangent et les complémentaires des arbres couvrants correspondent aux arbres couvrants du dual. Pour les complétions polaires duales, les relations de complémentation donnent les égalités croisées appropriées entre nombres d’arbres et de forêts à deux racines.
 
-## IX.E.2 — validé en 147b
-Multiplicateurs des potentiels et des courants ancrés, normalisations tension et courant, système entier à un pôle ; pour un pavage primitif, D fois la source polaire est dans l’image du laplacien entier réduit ssi la largeur primitive divise D. Pas encore de groupe quotient. Voir ETUDE-147.
+### Géométrie et planéité
 
-## IX.E.3 — validé en 148b
-Conoyau entier, caractérisation des multiples nuls par l'image entière, cardinal du conoyau d'une matrice non singulière = valeur absolue de son déterminant. Pour réseau connexe, cardinal du groupe critique ancré = nombre d'arbres. Ordre de la classe polaire = largeur primitive pour réseau compatible ; dans le réseau de niveaux, index de son sous-groupe cyclique = m et k = m PGCD(w,h). Voir ETUDE-148. Smith et indépendance de l'ancrage restent différés ; exemples explicites préparés en 149.
+Les dénombrements géométriques des composantes et croisements établissent notamment h₀+v₀+c=N+3, sans perfection ni plongement préalable. Les scissions permettent les résolutions admissibles et leurs complétions polaires. Des dessins par arcs simples indexés sont établis pour ces réseaux sans hypothèse de perfection.
 
-## IX.E.4 — validé en 149
-Index polaire = multiplicateur des dimensions primitives pour toute présentation compatible connexe, notamment composantes. Index un ssi le sous-groupe engendré par la classe polaire est le groupe entier. Exemples 32×33, 112×112, 130×79 : indices 2, 336, 1 dans les deux orientations, ordres des classes = largeurs primitives. Voir ETUDE-149. Non-génération par la classe polaire ne signifie pas non-cyclicité du groupe.
+Les cartes combinatoires utilisent les demi-arêtes E×Bool, le renversement α, la rotation σ et les faces σ∘α. La dualité combinatoire est involutive dans le cadre formalisé. Sous étiquetage exact des deux réalisations, la dualité d’incidence équivaut à la connexité de la carte et à une caractéristique d’Euler égale à 2. Ce critère ne démontre ni réalisation sur une surface ni correspondance générale entre dessins et cartes.
 
-## IX.E.5 — validé en 150a
-Certifications de diagonales de Smith par matrices inversibles explicites ; équivalence linéaire du conoyau entier avec le produit de ZMod des facteurs, réétiquetage par équivalence d'indices et transfert au groupe critique ancré. Facteurs non triviaux : 32×33 horizontal (2,32), vertical (66) ; 112×112 horizontal (37632), vertical (2,18816) ; 130×79 horizontal (130), vertical (79). Voir ETUDE-150. La description est le produit complet (facteurs 1 triviaux), sans théorème général d'existence ou unicité de Smith ni normalisation générale de la classe polaire.
+Les représentations finies des rotations, leurs étiquetages et distances permettent des comparaisons complètes dans leur périmètre. L’unicité des rotations reste conditionnelle. Un même réseau de trois arêtes parallèles admet des cartes de caractéristiques d’Euler différentes, 2 et 0. Les théorèmes généraux de Whitney et Mac Lane restent différés.
 
-## IX.E.6 — validé en 151a
-Le groupe quotient de K par la classe polaire est invariant, à équivalence Z-linéaire près, par ajout de l'arête polaire ; son cardinal est l'index m dans les présentations primitives. Ordre de la classe polaire du réseau complété = w+h, sous hypothèses de compatibilité et connexité. Formule de coordonnées Smith : résidu du produit de la matrice gauche par le vecteur source réétiqueté. Calcul des coordonnées non triviales pour les six certificats. Voir ETUDE-151.
+### T10 — Reconstruction
 
-## IX.E.7 — validé en 152d
-Incidence ancrée entière surjective si tous les sommets atteignent le sol. Le conoyau de son Gram est le quotient des vecteurs entiers d'arêtes par la somme du réseau de cycles et du réseau de coupures. Indépendance de l'ancrage dans le cas connexe, isomorphisme des groupes critiques de deux réseaux incidence-duaux. Trois applications aux complétions certifiées ; pas d'isomorphisme affirmé entre réseaux non complétés.
+La reconstruction fermée à partir des données électriques et des complétions duales est acquise sous les hypothèses explicites de compatibilité, avec élimination des arêtes de courant nul. La perfection est caractérisée par les modules des courants actifs. Une caractérisation existentielle à dimensions et ordre fixés est établie.
 
-## T15 — Correspondance structurelle générale des pavages (objectif à long terme)
+La reconstruction ne démontre pas la récupération générale des réseaux initiaux, leur normalité au sens de B02 ni une bijection générale entre pavages et cartes électriques marquées.
+
+## 4. Ordres, constructions et simplicité
+
+**T11 — Rectangle 32×33.** Un pavage parfait, primitif et simple d’ordre 9 est certifié. Pour un réseau fini unitaire harmonique hors de deux pôles, à courants non nuls de modules injectifs, plus d’une arête implique au moins neuf arêtes, sans hypothèse de connexité globale, de planéité ou de positivité des courants orientés. La rigidité électrique sous les automorphismes préservant la paire des pôles intervient dans l’exclusion des petits ordres.
+
+**T12 — Carré 112×112.** Le pavage parfait, primitif et simple d’ordre 21 est certifié. Sa minimalité et son unicité ne sont pas établies.
+
+**T13 — Spectres et classification.** À dimensions libres, un pavage parfait existe exactement aux ordres 1 ou n≥9 ; un pavage parfait non trivial exactement pour n≥9 ; un pavage parfait composé exactement pour n≥10. La classification des pavages d’ordre 9 et le spectre général des ordres simples supérieurs restent ouverts.
+
+**T14 — Rapport imposé.** Pour des dimensions strictement positives, la rationalité du rapport est équivalente à l’existence d’un pavage parfait non trivial. Les résultats incluent l’évitement de toute famille finie de tailles interdites et la construction de suites à ensembles de côtés disjoints. Ce résultat, relié à B02 (9.45), ne détermine ni le spectre des ordres à rapport fixé ni la simplicité.
+
+Les constructions paramétriques et assemblages conservent les propriétés sous leurs conditions propres. La famille large possède l’ordre 3n+4 et la perfection exactement pour n≥2 dans son domaine formalisé. La simplicité est certifiée pour les indices 2 et 4, sans généralisation à toute la famille.
+
+### Séparateurs et simplicité
+
+Pour un pavage parfait, la composition est équivalente à l’existence d’une résolution admissible possédant une séparation indexée d’arêtes. La simplicité exige donc l’absence de telles séparations dans toutes les résolutions. Pour un pavage parfait non trivial, elle est également caractérisée par l’absence de carré de pleine hauteur et la 3-connexité de tous les supports simples partiellement résolus et complétés. En l’absence de croisements, la résolution vide reste à considérer.
+
+La propreté de la sous-famille rectangulaire doit être démontrée. Une séparation du réseau indexé ne se confond pas avec une séparation arbitraire du support simple. La réciproque naïve est mise en défaut par la construction associant le rectangle 32×33 et un carré de côté 33 ; la certification du contre-exemple dans son périmètre exact reste à distinguer de l’argument documentaire.
+
+Le critère géométrique des couples de coins caractérise exactement la simplicité pour tout pavage, sans perfection. Il examine au plus n² couples de coins. Son transfert aux certificats naturels suppose la représentation effective du pavage. Il permet notamment la certification de la simplicité du carré 112×112.
+
+## 5. Groupes critiques et invariants polaires
+
+Les présentations entières par laplacien réduit, les certificats de Smith et les quotients associés fournissent les structures arithmétiques des réseaux. Sous les hypothèses de connexité appropriées, l’ordre du groupe critique est donné par le déterminant réduit et le nombre d’arbres couvrants.
+
+La classe polaire, son ordre, le sous-groupe engendré et le quotient polaire sont distingués. Les relations avec les numérateurs entiers de courant et leurs PGCD nécessitent les hypothèses explicites de normalisation. La conservation du groupe critique ne suffit pas à établir celle de la classe polaire.
+
+La présentation par les réseaux entiers de cycles et de coupures relie le quotient critique sur les arêtes au groupe critique ancré. La dualité échange les réseaux entiers de cycles et de coupures et induit les correspondances établies entre groupes critiques, sans correspondance générale des classes polaires.
+
+Les réindexations signées, échanges de pôles et bijections de sommets préservent les invariants selon les conditions établies. La conservation exacte d’une classe, sa conservation à un signe près et celle du seul sous-groupe marqué restent distinctes.
+
+## 6. Matroïdes graphiques et polynôme de Tutte
+
+Les rangs d’incidence restreinte définissent les indépendances graphiques. Les forêts indexées, bases et arbres couvrants sont reliés par les caractérisations appropriées. Les résultats tiennent compte des boucles, ponts, arêtes parallèles et sommets isolés.
+
+Les opérations de suppression et contraction, les relations de rang et de nullité, les polynômes générateurs et les identités de suppression-contraction du polynôme de Tutte sont établis dans le cadre graphique formalisé. Les spécialisations dénombrantes requièrent leurs hypothèses propres. La théorie générale des matroïdes ne doit pas être déduite des seuls résultats graphiques.
+
+## 7. Réseaux pondérés et mineurs quelconques
+
+Le laplacien pondéré L_c=A diag(c) Aᵀ étend les identités énergétiques, les résultats de Dirichlet, Thomson, réciprocité et réponse frontière. Les interprétations physiques et les comparaisons de résistance requièrent notamment les conditions de positivité et de connexité pertinentes.
+
+Les mineurs principaux pondérés sont exprimés par les sommes de poids des forêts enracinées. Le théorème général des mineurs quelconques pondérés pour les réseaux non orientés, correspondant au cadre de Chaiken, est acquis sur tout anneau commutatif, sans positivité, connexité ni inversibilité.
+
+Les forêts doublement enracinées relient les deux ensembles de racines par une correspondance dont le signe intervient dans le développement déterminantal. Les poids sont indexés et peuvent être nuls. Les identités algébriques générales restent distinctes de leurs spécialisations électriques.
+
+## 8. Transferts et prescriptions sur les arbres couvrants
+
+Les coefficients de transfert distinguent les sources injectées et mesurées. Les relations de réciprocité, indépendance du sol, contraction et monotonie de Rayleigh sont établies sous leurs hypothèses respectives.
+
+Avec C la diagonale des conductances et D la diagonale de leurs racines carrées, les matrices de transfert satisfont Y=CZ et P=DZD dans le cadre correspondant. L’identité YD=DP ne nécessite pas à elle seule l’inversibilité de D. Les interprétations par projection orthogonale et les normalisations demandent leurs hypothèses propres.
+
+Les identités de Burton–Pemantle relient les mineurs de transfert aux sommes pondérées d’arbres contenant des arêtes prescrites. Les développements polynomiaux multivariés et l’extraction des coefficients fournissent les identités algébriques correspondantes. Pour les numérateurs entiers N, la relation τ det(N[S,S])=τ^|S| τ_S est établie dans son cadre unitaire.
+
+Les prescriptions mixtes d’inclusion et d’exclusion utilisent les déterminants signés avec soustraction diagonale sur les indices interdits. Les interprétations probabilistes supposent les conditions de normalisation et de positivité appropriées. La corrélation négative établie pour deux arêtes distinctes ne doit pas être transformée en un résultat général d’association négative.
+
+### Qualifications arithmétiques de B02 (1940)
+
+Dans le cadre unitaire connexe à pôles distincts, avec m le PGCD des courants complets, H le nombre d’arbres, V celui des forêts séparant les pôles et k=PGCD(H,V), les résultats (6.12–6.15) établissent notamment k|m² et m=1 si et seulement si k=1. Le résultat (6.11) exige une arête non boucle de courant complet nul dont la suppression conserve la connexité ; alors m>1.
+
+Les résultats (6.16–6.19) établissent que deux indices actifs distincts de mêmes magnitudes impliquent m>1 dans un réseau connexe sans boucle, lorsque ces arêtes ne sont parallèles dans aucune orientation et ne constituent pas une coupure de deux arêtes laissant les pôles du même côté. Sous ces exclusions, l’irréductibilité implique l’injectivité des magnitudes actives. Le résultat (6.21) qualifié remplace l’irréductibilité par la complexité première, sans supprimer les exclusions structurelles. Le passage à la perfection géométrique requiert les hypothèses des interfaces de reconstruction ou de présentation compatible.
+
+Le triangle de complexité 3 fournit un contre-exemple à une lecture inconditionnelle de (6.21). Le rectangle parfait 32×33, réductible avec m=2, montre que l’irréductibilité n’est pas nécessaire à la perfection. Aucune réciproque générale à (6.16) ni classification n’en découle. Voir le [bilan scientifique 183](Documentation/BILANS/BILAN-183.md).
+
+## 9. Réseaux entiers, circuits et cocircuits
+
+Les réseaux entiers de cycles et de coupures possèdent les bases fondamentales établies à partir des arbres couvrants. Leurs matrices de Gram, déterminants et covolumes intrinsèques sont reliés par les résultats métriques et arithmétiques correspondants. Les espaces réels engendrés et les coordonnées ambiantes ne doivent pas être confondus avec les réseaux intrinsèques.
+
+Les circuits et cocircuits signés sont caractérisés dans le cadre des réseaux indexés. Les décompositions conformes des éléments entiers en circuits ou cocircuits signés sont établies. Les vecteurs de circuits et cocircuits signés sont orthogonalement indécomposables dans leurs réseaux respectifs. Les résultats distinguent les boucles, ponts et arêtes parallèles.
+
+Le minimum des coupures non vides et la connectivité par arêtes sont distincts en général et coïncident sous les hypothèses appropriées de connexité. La parité des degrés indexés ne constitue pas un théorème de parcours eulérien global. La bipartition doit respecter toutes les arêtes, y compris les boucles.
+
+Le réseau nul est orthogonalement indécomposable selon la définition retenue, mais ne constitue pas un facteur non nul. Pour un réseau connexe sans boucle, la non-séparabilité équivaut à l’indécomposabilité du réseau entier des coupures (F4). Avec absence supplémentaire de sommets pendants, elle équivaut aussi à celle du réseau entier des cycles (F5) et à l’absence de partition séparatrice de circuits (F6). L’identification matroïdale générale reste différée. L’absence de sommets pendants ne suffit pas à exclure les ponts.
+
+## 10. Limites et objectifs scientifiques
+
+### T15 — Correspondance structurelle générale des pavages (objectif à long terme)
 
 Établir une correspondance générale entre pavages parfaits simples primitifs, réseaux électriques duaux et cartes combinatoires marquées intrinsèquement admissibles, modulo équivalences explicites.
 
@@ -97,7 +132,7 @@ Cadres et outils de référence : correspondance électrique Brooks–Smith–St
 
 Ambition : une théorie structurelle, combinatoire et arithmétique unifiée des pavages en carrés. IX.G puis IX.H constituent des développements approuvés dans cette direction ; aucune correspondance générale ni admissibilité intrinsèque complète n'est affirmée.
 
-## T16 — Classification effective générale des pavages (objectif à long terme)
+### T16 — Classification effective générale des pavages (objectif à long terme)
 
 Établir une procédure finie, constructive et certifiée de classification exhaustive des pavages parfaits simples primitifs à ordre fixé, modulo équivalences explicites.
 
@@ -105,483 +140,12 @@ Cadres et outils de référence : théorème de 2-isomorphisme de Whitney ; poly
 
 Ambition : une théorie classificatoire constructive permettant d'aborder l'exhaustivité, la minimalité, l'unicité et l'existence sous contraintes. T16 est un objectif directeur, non un mandat immédiat de classifier un ordre donné ; aucune canonisation ni exhaustivité générale n'est encore établie.
 
-## IX.G.1 — validé en 154
-Naturalité de l'équivalence du quotient entier des arêtes au groupe critique ; classe du vecteur d'arête envoyée sur la différence des sources de ses extrémités, en particulier sur la classe polaire à un signe près.
 
-## IX.G.2–4 — validé en 155b
-Équivalence marquée exacte, à signe près ou préservant le sous-module engendré ; passage au quotient. La dualité d'incidence à arêtes communes transporte chaque classe d'arête ; lorsque celle-ci joint les pôles, les classes polaires correspondent à un signe près selon les orientations. La complétion par arête inverse conserve le quotient également. Pour deux réseaux originaux à indices communs, incidence-duaux après complétion orientée a→b et d→c, les quotients polaires originaux sont Z-linéairement équivalents ; les classes dans les complétions correspondent par négation. Pas d'indépendance générale de présentation.
 
-## IX.G.5 — validé en 156
-Réduction d'une coordonnée Smith modulo un diviseur, surjective. Si elle annule la classe polaire et si le quotient a le même cardinal que le groupe cible positif, l'application induite est une équivalence. Les deux quotients polaires originaux des trois exemples ont respectivement les structures ZMod 2, ZMod 336, ZMod 1. Signe négatif des classes des complétions dans la convention de VIII.
+Les prolongements approuvés mais non engagés figurent dans le [programme scientifique](Documentation/PROGRAMME-IX-I-L.md). Aucun objectif ouvert ne doit être présenté comme un théorème acquis.
 
-## IX.G.6 — validé en 157
-Égalité des laplaciens entiers donne équivalence marquée exacte. Réorientation et réindexation des arêtes conservent le laplacien et le quotient polaire. Dualité des complétions sous permutation signée arbitraire préservant l'arête polaire : équivalence des quotients originaux (types d'arêtes éventuellement distincts). Le changement du sol b vers r envoie p(a,b) sur p(a,r)−p(b,r), donc l'échange des pôles donne −p(b,a) et préserve le quotient. Pas d'indépendance vis-à-vis de présentations non reliées par ces opérations.
+## Références et provenance
 
-## IX.G.7 — validé en 158a
-Réindexation bijective des sommets avec transport des deux pôles : équivalence des groupes critiques préservant exactement la classe polaire et équivalence des quotients. Présentation du quotient polaire par le conoyau rectangulaire du laplacien, lignes hors des deux pôles, colonnes hors du sol seulement. La suppression des deux lignes et des deux colonnes n'est pas cette présentation. Ces résultats ne requièrent pas la connexité ; la finitude, en revanche, est acquise sous les hypothèses antérieures.
+Les [conventions conceptuelles](DEFINITIONS.md) et la [bibliographie commentée](BIBLIOGRAPHIE.md) complètent cette synthèse. Les études et bilans détaillés restent accessibles dans Documentation/ETUDES et Documentation/BILANS.
 
-## Repère architectural 161
-Les identifiants scientifiques sont inchangés. Pour les anciens chemins, consulter Outils/Architecture161.json et [le plan](Documentation/ARCHITECTURE-161.md). Aucun théorème ajouté.
-
-État 161 validé : invariance de la bibliothèque scientifique et de la sélection historique, mêmes 268 modules (chemins remappés), 2792 noms, 4487 constantes. Voir [bilan architectural 162](Documentation/BILANS/BILAN-162.md).
-
-## IX.H.1 — validé en 164a (163)
-Rang graphique d'une famille d'arêtes indexées : rang des colonnes de son incidence rationnelle, égal à |V| moins le nombre de composantes du réseau restreint, sur tout corps. Borne par le cardinal, monotonie, sous-modularité. Nullité = dimension de l'espace des circulations ; indépendance = rang plein en colonnes, équivalente à l'absence de circulation non nulle sur tout corps. Hérédité et augmentation des familles indépendantes. Les axiomes du matroïde fini sont exprimés directement sur Finset E, sans construction du type Matroid de Mathlib ; l'identification aux forêts par ponts et les mineurs seront poursuivis.
-
-## IX.H.1 — validé en 164a (164)
-Extension de toute famille indépendante en une base d’un sur-ensemble fini ; les bases sont les indépendants maximaux, de cardinal égal au rang. Égalité de rang sous inclusion équivalente à conservation des classes de connexité ; une insertion est neutre exactement lorsque ses extrémités sont déjà reliées, sinon augmente le rang d’une unité. Indépendance équivalente à la condition de pont pour chaque arête de la restriction ; bases exactement forêts couvrantes des composantes. Boucles et deux arêtes parallèles incompatibles avec l’indépendance. Proofs via espaces des potentiels et axiomes de rang. Étude 164.
-
-## IX.H.2 — validé en 165d
-Suppressions : rang inchangé ou baisse de un, suivant l’accessibilité des extrémités. Contraction : représentants de l’identification des extrémités, conservation des chemins modulo l’arête, équivalence linéaire des potentiels constants sur composantes. Rang du contracté sur S plus rang de {e} égale rang de S∪{e} dans le réseau original ; boucles traitées sans perte de sommet. Transport vers les indices du véritable mineur, dont la suppression de e est explicite. Indépendance sous contraction d’une non-boucle. Bases du réseau connexe = arbres couvrants du projet, exactement comme familles finies. Voir étude 165.
-
-## IX.H.3–4 — validé en 166a
-Somme de rang sur les parties indexées, Tutte entier bivarié, valeur (1,1) égale au nombre de bases et, sous connexité, d’arbres couvrants ; valeur (2,2) égale à 2^|E|. Formule de suppression-contraction uniforme avec les deux exposants de rang ; loi boucle, pont et arête ordinaire ; transport aux vrais mineurs. Voir étude 166.
-
-## IX.H.5–6 — validé en 168a
-Pour deux réseaux incidence-duaux, r_D(S)+r_G(E)=|S|+r_G(E\S) ; complémentation des bases et échange des corangs et nullités. T_D(X,Y)=T_G(Y,X). Pour un réseau connexe à pôles distincts, T du mineur de suppression polaire en (1,1) compte les arbres originaux, T du mineur contracté en (1,1) compte les forêts à deux racines. Positivité des deux valeurs, rapports de conductance/résistance, échange croisé pour deux complétions duales. Étude 167.
-
-## IX.H.7 — validé en 168a
-Pour 32×33, 112×112, 130×79, valeurs exactes de Tutte en (1,1) sur les complétions et leurs deux mineurs polaires (horizontal et vertical), valeurs (2,2) des réseaux originaux et complétés, échange des variables des polynômes complétés, rapport des valeurs polaires égal à la conductance certifiée. Étude 168.
-
-## IX.I.1 — validation ciblée 171a
-Voir [Algèbre matricielle](Documentation/Theoremes/Algebre-Arithmetique.md) et [étude 171](Documentation/ETUDES/ETUDE-171.md). 39 déclarations concernant les coefficients de transfert ; pas de nouveau numéro T, pas d'audit global nouveau. IX.I.1–2 : 47 déclarations validées ciblées en 172b. IX.I.2 : 173a validé ciblé (9 déclarations contraction/Rayleigh). IX.I.2–3 : 174a/174b validés ciblés (17 déclarations). IX.I.3 : 175 validé ciblé (8 déclarations, dénominateurs/index polaires). IX.I.4 : 176 validé ciblé (10 déclarations, B02 6.12–6.15) ; 177 validé ciblé (8 déclarations, 6.11 qualifié, 6.17) ; 178a/179 validés ciblés (16 déclarations, coupures et 6.19) ; 180a/b : 12 validées ciblées ; 181a/b : 5 validées ; 182–182c : 9 validées (normalisation, présentation compatible, tests élémentaires).
-
-## IX.I — clôturée en 183
-182c : 311 modules, 3161 noms audités, axiomes usuels, aucun avertissement ; +23 modules et +180 noms depuis 169. Contrôle consolidé temp/controle134-966pgnbx/rapport.json. B02 6.12–6.16, 6.20 et 6.21 qualifié, interfaces à la perfection sous exclusions structurelles. Voir [Bilan 183](Documentation/BILANS/BILAN-183.md) pour les hypothèses et limites. Pas de nouveau numéro T ; IX.J non engagée.
-
-## IX.J.1 — validée en B-003, clôture 185
-
-58/58 objectifs A–H ; laplaciens et réseaux pondérés, Dirichlet et Thomson
-pondérés, conductance/résistance, Rayleigh, formes de transfert, réciprocité
-et compatibilité unitaire et rationnelle, invariances et certificats exacts.
-328 modules, 3377 noms audités, 5338 constantes ; zéro avertissement,
-anomalie ou divergence, 5031 constantes historiques préservées.
-Voir [bilan 185](Documentation/BILANS/BILAN-185.md) et
-[registre exhaustif](Documentation/ETUDES/ETUDE-185-INTEGRATION.md).
-Aucun nouveau numéro T ; IX.J.2 non engagée.
-
-## IX.J.2 — intégration 187
-
-Les 45 objectifs A–H de l’étude 186 sont couverts : sommes pondérées, Cauchy–Binet pondéré, Kirchhoff et matrice-arbre, polynômes multivariés des arbres et forêts, polynôme des bases graphiques, théorème des forêts matricielles, rapports électriques et certificats exacts.
-
-27 modules nouveaux, 166 déclarations explicites nouvelles (12 définitions et 154 théorèmes), quatre redondances traitées et deux certificats anonymes G4 conservés. Compilation globale et audit consolidé réussis ; aucune constante historique supprimée ni modification détectée de type ou de corps. Aucun nouveau numéro T.
-
-Voir le [registre exhaustif](Documentation/ETUDES/ETUDE-187-INTEGRATION.md) et le [bilan 187](Documentation/BILANS/BILAN-187.md). P3 approuvée ; IX.J.3 validée au lot 189.
-
-## IX.J.3 — lot 189 certifié, P3 acquise
-
-Les 34 objectifs A–F de l’étude 188 sont couverts : mineurs ordonnés et signes complémentaires, forêts doublement enracinées, mineurs signés d’incidence, théorème pondéré de Chaiken, cofacteurs et inverses réduits, formes de transfert, sommes forestières de séparation et certificats exacts.
-
-Le théorème général des mineurs quelconques est établi pour les réseaux non orientés pondérés sur un anneau commutatif quelconque, sans hypothèse de positivité, de connexité ou d’inversibilité. Les interprétations électriques conservent leurs hypothèses propres.
-
-27 modules nouveaux, 323 déclarations explicites conservées (34 définitions et 289 théorèmes), cinq redondances éliminées par arbitrage humain. Certification globale : 382 modules, 3866 déclarations auditées, 5964 constantes distinctes ; aucun avertissement, aucune anomalie ni divergence. Aucun acquis historique supprimé. Aucun nouveau numéro T.
-
-Voir le [registre exhaustif 189](Documentation/ETUDES/ETUDE-189-INTEGRATION.md). P3 acquise ; IX.J.4 non engagée.
-
-## IX.J.4 — Théorème de transfert de courant de Burton–Pemantle — lot 190
-
-Intégration scientifique certifiée ; P3 acquise le 19 décembre 2026. Les 39 objectifs sont couverts par 19 nouveaux modules, comprenant 12 définitions et 160 théorèmes audités. Dix déclarations expérimentales sont remplacées par des résultats génériques intégrés, historiques ou de Mathlib.
-
-- **G (5 objectifs)** : matrices de transfert potentiel et courant, coefficients, réciprocité pondérée, indépendance du sommet de référence et réorientation signée.
-- **H (8 objectifs)** : projections, noyaux et images, espaces des cycles et des coupures pondérées, orthogonalité résistive et projection symétrisée.
-- **I (5 objectifs)** : développement déterminantal en mineurs principaux, extraction des coefficients multivariés, perturbation du laplacien réduit et identité polynomiale des sommes pondérées des arbres couvrants.
-- **J (7 objectifs)** : théorème de Burton–Pemantle, spécialisations potentielle, symétrique et entière, résistance effective, transport des mineurs et invariance par réorientation.
-- **K (8 objectifs)** : exclusion, prescriptions mixtes, dépendance et indépendance graphiques, boucles et ponts, bornes diagonales, corrélation négative pour deux arêtes distinctes et identité de trace de Foster.
-- **L (6 objectifs)** : certificats exacts sur les réseaux en série, le réseau mixte et le triangle à conductances unitaires ou symboliques, y compris les prescriptions mixtes.
-
-### Portée scientifique
-
-Les matrices Z (potentiel), Y (courant) et P (symétrisée) ne sont pas confondues. Les propriétés de projection et les interprétations probabilistes sont soumises aux hypothèses précises des énoncés Lean.
-
-La preuve principale procède par perturbation polynomiale multivariée et extraction de coefficients. La spécialisation entière formalise une identité uniforme avec le numérateur adjugé ; les formes simplifiées nécessitant la non-nullité du nombre total d’arbres en sont des conséquences.
-
-Le transport des mineurs repose sur une correspondance des coefficients et la réorientation signée ; il ne constitue pas une théorie générale des isomorphismes de réseaux. La corrélation négative établie concerne deux arêtes distinctes, sans extension revendiquée à une théorie générale d’association négative.
-
-Les inverses et divisions totalisés ne dispensent pas des hypothèses d’inversibilité, de non-nullité ou de positivité nécessaires aux interprétations correspondantes.
-
-Certification officielle : 4038 déclarations auditées, axiomes usuels uniquement, aucun avertissement à examiner, aucune anomalie ni divergence. Voir le [registre exhaustif 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](Documentation/BILANS/BILAN-190.md).
-
-## Mission019 — intégration 191
-
-IX.K.1 : réseaux entiers de cycles et de coupures,
-bases fondamentales, matrices de Gram et covolumes.
-
-Les 21 objectifs de Mission019 ont été expertisés
-favorablement en P2.
-
-L'intégration conserve 205 théorèmes explicites,
-dont les auxiliaires nécessaires aux démonstrations.
-
-Les résultats portent notamment sur :
-
-- la saturation et les réalisations euclidiennes ;
-- la discrétion des réseaux entiers ;
-- l'identification des espaces réels engendrés ;
-- l'orthogonalité et la complémentarité ;
-- les transports par réorientation et réindexation ;
-- les bases fondamentales de cycles et de coupures ;
-- les changements de bases entières ;
-- les matrices de Gram et leurs déterminants ;
-- les relations avec le nombre d'arbres couvrants ;
-- les covolumes géométriques intrinsèques ;
-- les cas dégénérés et certificats métriques exacts.
-
-Les neuf généralisations approuvées en P2 sont
-conservées. Aucune connexité globale injustifiée
-n'est réintroduite dans les résultats concernés.
-
-État : intégration compilée ; certification consolidée
-et P3 étaient en attente au stade préparatoire.
-
-Registre exhaustif :
-[Étude 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
-
-- `integralEmbedding_apply` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `integralEmbedding_injective` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `mem_euclideanLattice_iff` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `integralEmbedding_inner` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `integralEmbedding_inner_self_pos` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `intCycleLattice_iff_realCycle` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `componentCutSaturation` — Graphes.EuclideanIncidenceLattices ; P2 : B.
-- `intCutLattice_iff_realCut` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `integralEmbedding_mem_cycleLattice_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `integralEmbedding_mem_cutLattice_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanLattices_orthogonal` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanLattice_inner_integral` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `euclideanLattice_inner_self_pos` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `integral_rank_eq_euclidean_finrank` — Fondations.EuclideanIntegralLattices ; P2 : A.
-- `realEdgeCoordinates_integralEmbedding` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanCycleSpan_le_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanCutSpan_le_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `incidenceRow_mem_intCutLattice` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `historicalEuclideanCutSpace_le_span` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanCutSpan_eq_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `correctionLocalLifts` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `correctionRealCancellation` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `correctionCycleSpan` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `historicalEuclideanCycleSpace_le_span` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanCycleSpan_eq_historical` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanSpans_orthogonal` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `euclideanSpans_isCompl` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `signedEdgeEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `signedEdgeEquiv_involutive` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `signedEdgeEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `signedEdgeEquiv_mem_cycle_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `signedEdgeEquiv_mem_cut_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `edgeRelabelEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `edgeRelabelEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `edgeRelabelEquiv_mem_cycle_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `edgeRelabelEquiv_mem_cut_iff` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `vertexRelabel_cycle_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `vertexRelabel_cut_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `vertexRelabel_euclideanCycle_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `vertexRelabel_euclideanCut_eq` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `restrictIntegralEquiv_apply` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `restrictIntegralEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : D.
-- `reorientCycleEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `reorientCutEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `reindexEdgesCycleEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `reindexEdgesCutEquiv_inner` — Graphes.EuclideanIncidenceLattices ; P2 : A.
-- `groundIndex_card` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `spanningTree_card_groundIndex` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `treeIncidence_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_det_sign` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_det_isUnit` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_mul_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_inverse_mul` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_mul_fundamentalMatrix` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `treeIncidence_apply` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `cotreeIncidence_apply` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `treeCotreeEquiv_inl` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `treeCotreeEquiv_inr` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalCycleVector_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutVector_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutVector_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_mem` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutVector_eq_gradient` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalCutVector_mem` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `spanningTree_reaches_original` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `spanningTree_isEdgeForest` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `spanningTree_erase_not_reaches` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `intCutLattice_eq_zero_of_tree` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `intCutLattice_eq_of_tree` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalSeparationVector_mem` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalSeparationVector_self` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalSeparationVector_retained` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalCutVector_eq_separation` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalSeparationVector_values` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalSeparationVector_ne_zero_iff` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalCutVector_values` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `spanningTree_erase_component_card` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `fundamentalCycleCut_coefficient` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_values` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_tree_ne_zero_iff` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intCycleLattice_eq_zero_of_cotree` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `intCycleLattice_eq_of_cotree` — Graphes.FundamentalIntegralBases ; P2 : D.
-- `fundamentalCycleVector_generates_supported` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_unique_normalized` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleVector_support_minimal` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `cycleCoordinateMap_injective` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `cutCoordinateMap_injective` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `cycleCoordinateMap_surjective` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `cutCoordinateMap_surjective` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleBasis_repr` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutBasis_repr` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleBasis_apply` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutBasis_apply` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intCycleLattice_finrank_cotree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intCutLattice_finrank_tree` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intCutLattice_finrank` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intCycleLattice_finrank` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `intLattice_finrank_add` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCycleBasis_change_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutBasis_change_inverse` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `integralBasis_toMatrix_det_isUnit` — Fondations.EuclideanIntegralLattices ; P2 : B.
-- `integralBasis_toMatrix_det_sign` — Fondations.EuclideanIntegralLattices ; P2 : B.
-- `integralBasis_toMatrix_det_sq` — Fondations.EuclideanIntegralLattices ; P2 : B.
-- `fundamentalCycleBasis_change_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `fundamentalCutBasis_change_det_sq` — Graphes.FundamentalIntegralBases ; P2 : A.
-- `integralLatticeBilin_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_real_apply` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_change_basis` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_transpose` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_reindex` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_det_reindex` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralGram_det_eq_general` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCycleGram_det_independent` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCutGram_det_independent` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCycleGram_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCutGram_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralCycleCutGram_det_eq` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `reducedLaplacian_tree_cotree_gram` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `reducedLaplacian_eq_tree_cutGram` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `reducedLaplacian_det_eq_cutGram_det` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCutGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `fundamentalCycleGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralCycleGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `integralCutGram_det_eq_spanningTrees` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `geometricCovolume_pos` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `intrinsicRealBasis_coe` — Graphes.IncidenceLatticeCovolume ; P2 : D.
-- `intrinsicRealGram_eq` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `orthonormalFundamentalDomain_volume` — Graphes.IncidenceLatticeCovolume ; P2 : D.
-- `orthonormalFundamentalDomain_measureReal` — Graphes.IncidenceLatticeCovolume ; P2 : D.
-- `geometricCovolume_eq_abs_det` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `intrinsicRealGram_eq_coordinateProduct` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCovolume_sq_eq_gram_det` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `integralGram_det_pos` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `algebraicCovolume_eq_geometricCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `algebraicCovolume_basis_independent` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCycleCovolume_sq_eq_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCutCovolume_sq_eq_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCycleCovolume_eq_sqrt_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCutCovolume_eq_sqrt_spanningTrees` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `geometricCycleCutCovolume_eq` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `integralGram_det_empty` — Graphes.IncidenceLatticeGram ; P2 : A.
-- `geometricCovolume_eq_one_of_empty_basis` — Graphes.IncidenceLatticeCovolume ; P2 : A.
-- `metricTriangle_tree_count` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleTree_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTriangleTree_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTriangle_cotree_eq_tree_mul_one` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTriangle_fundamentalMatrix_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cycleGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cutGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cycleGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cutGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFourTree_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricCycleFourTree_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricCycleFour_cotree_eq_tree_mul_negOne` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricCycleFour_fundamentalMatrix_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cycleGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cutGram_eq` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cycleGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cutGram_det` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_tree_count` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricCycleFour_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTriangleDual_reaches` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTriangleDual_card` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_orthogonal` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_isConnected` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_isConnected` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangle_isIncidenceDual` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_intCut_eq_intCycle` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_intCycle_eq_intCut` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_euclideanCut_eq_cycle` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_euclideanCycle_eq_cut` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_cutSpan_eq_cycleSpan` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_cycleSpan_eq_cutSpan` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_cutCovolume_eq_cycle` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTriangleDual_cycleCovolume_eq_cut` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `zeroIntegralLattice_finrank` — Fondations.EuclideanIntegralLattices ; P2 : B.
-- `zeroIntegralLattice_gram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `zeroIntegralLattice_geometricCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
-- `treeIntegralCycleLattice_eq_bot` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `treeIntegralCutGram_eq_one` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `treeIntegralCutGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `treeGeometricCycleCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
-- `treeGeometricCutCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
-- `metricTree_univ_mem` — Certification.IncidenceLatticeMetric ; P2 : D.
-- `metricTree_cycleLattice_eq_bot` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTree_cutGram_eq_one` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTree_cycleCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `metricTree_cutCovolume` — Certification.IncidenceLatticeMetric ; P2 : A.
-- `singleVertex_incidence_eq_zero` — Graphes.EuclideanIncidenceLattices ; P2 : B.
-- `singleVertex_intCutLattice_eq_bot` — Graphes.EuclideanIncidenceLattices ; P2 : B.
-- `singleVertex_intCycleLattice_eq_top` — Graphes.EuclideanIncidenceLattices ; P2 : B.
-- `singleVertex_empty_mem_spanningTrees` — Graphes.FundamentalIntegralBases ; P2 : B.
-- `singleVertex_cycleGram_eq_one` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `singleVertex_cycleGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `singleVertex_cutGram_det` — Graphes.IncidenceLatticeGram ; P2 : B.
-- `singleVertex_cycleCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
-- `singleVertex_cutCovolume` — Graphes.IncidenceLatticeCovolume ; P2 : B.
-
-## Approbation P3 — Mission019 — lot 191
-
-État historique du lot 191 au 22 décembre 2026 :
-
-IX.K.1 intégrée, certifiée et approuvée en P3.
-
-407 modules ; 4038 déclarations de la sélection
-historique auditée ; 6595 constantes distinctes
-inspectées.
-
-Mission019 : 267 déclarations intégrées,
-386 constantes inspectées, aucune anomalie
-ni divergence.
-
-Lot 191 : référence scientifique approuvée.
-
-Phase 6.1 autorisée ; publication non autorisée à la date de P3.
-
-Cette actualisation prévaut sur les mentions
-préparatoires antérieures relatives au lot 191.
-
-## Autorisation de publication — Mission019 — lot 191
-
-Autorisation acquise le 22 décembre 2026.
-
-Lot 191 : référence scientifique approuvée et
-autorisée à la publication sur origin/main.
-
-Phase 6.1 approuvée ; phase 6.2 acquise ;
-phase 6.3 autorisée.
-
-À la date de cette autorisation, la publication effective restait à confirmer.
-Les mentions préparatoires antérieures sont historiques.
-
-## Publication effective — Mission019 — lot 191
-
-Publication scientifique confirmée le 22 décembre 2026
-à 01:14:41 UTC sur origin/main.
-
-Commit scientifique officiel :
-a862093be81d9f6ce37945c8e2ae92c601bada0c.
-
-Concordance locale et distante vérifiée.
-Le lot 191 devient la référence scientifique publiée.
-Le lot 190 est conservé comme référence historique.
-
-P1, P2 et P3 acquises.
-21 objectifs validés, 267 déclarations intégrées,
-407 modules et 6595 constantes distinctes inspectées.
-Les 272 déclarations expérimentales sont préservées.
-
-Aucune modification des sources certifiées.
-À cette étape historique du lot 191, IX.K.2–IX.K.4 et IX.L restaient non engagées.
-
-Les mentions antérieures de publication en attente
-décrivent les étapes précédant le push officiel.
-
-## Lot 192 — IX.K.2 — Mission020
-
-20 objectifs sur 20 couverts et certifiés. P3 acquise le 22 décembre 2026.
-
-- D1–D6 : circuits, cocircuits signés, minimalité des supports et décompositions conformes entières.
-- E1–E6 : parité, bipartition, degrés indexés, minimum quadratique positif, girth et coupures minimales.
-- F1–F6 : orthogonalité, facteurs non nuls, séparations par sommet et partitions séparatrices de circuits.
-- M4–M5 : certificats relatifs aux ponts, sommets séparateurs et boucles.
-
-Déclarations publiques associées aux objectifs :
-
-- `Theorie.E1_evenLattice_iff` — `Fondations.IntegralLatticeMetric`.
-- `Theorie.E4_exists_positive_quadraticMinimum` — `Fondations.IntegralLatticeMetric`.
-- `Theorie.E4_no_quadraticMinimum_bot` — `Fondations.IntegralLatticeMetric`.
-- `Theorie.E4_quadraticMinimum_unique` — `Fondations.IntegralLatticeMetric`.
-- `Theorie.F1_orthogonalDecomposition_iff` — `Fondations.IntegralLatticeOrthogonality`.
-- `Theorie.Reseaux.D1_circuit_edge_reaches` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D1_circuit_erase_independent` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D1_circuit_nonempty` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D1_loop_circuit` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D1_parallel_circuit` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D2_circuit_iff_minimal_dependent` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D3_circuit_generates_supported` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D3_circuit_support_minimal` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D3_exists_normalized_circulation` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D3_exists_signed_circuit` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D3_normalized_circuit_unitCoefficients` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D4_bond_iff_minimal_integral_support` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D4_bond_integral_vector` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D4_bond_signed_vector` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D4_bond_support_minimal` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D5_conformal_circuit_decomposition` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D5_nonzero_conformal_circuit_decomposition` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D6_conformal_bond_decomposition` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.D6_nonzero_conformal_bond_decomposition` — `Graphes.SignedCircuitsCocircuits`.
-- `Theorie.Reseaux.E2_bipartite_of_evenCycle` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E2_evenCycle_iff_bipartite` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E2_evenCycle_iff_evenCircuits` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E2_evenCycle_of_bipartite` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E3_evenCut_iff_evenIndexedDegrees` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E3_evenCut_of_evenIndexedDegrees` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E3_evenIndexedDegrees_of_evenCut` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E5_exists_girth_quadraticMinimum` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E5_quadraticMinimum_eq_girth` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E6_exists_minimumNonemptyCutCard_quadraticMinimum` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.E6_quadraticMinimum_eq_minimumNonemptyCutCard` — `Graphes.GraphicLatticeMetric`.
-- `Theorie.Reseaux.F2_cut_decomposable_of_cutVertex` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F2_cut_supportedFactors_sup` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F2_cycle_decomposable_of_cutVertex` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F2_cycle_supportedFactors_sup` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F3_signedBond_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F3_signedCircuit_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F4_cut_indecomposable_of_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F4_historical_nonseparable_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F4_nonseparable_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F5_cycle_indecomposable_of_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F5_historical_nonseparable_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F5_nonseparable_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
-- `Theorie.Reseaux.M4_bridgeTriangles` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridgeTriangles_boundary` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridgeTriangles_cut_decomposable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridgeTriangles_cycle_decomposable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridgeTriangles_hasCircuitSeparatingPartition` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridgeTriangles_separable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridge_coordinate_zero` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridge_deletion_disconnects` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridge_outside_circuits` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_bridge_signedCut` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles_boundary` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles_cut_decomposable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles_cycle_decomposable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles_hasCircuitSeparatingPartition` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M4_sharedVertexTriangles_separable` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_cut_coordinate_zero` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_orthogonal_factor` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_projection_eq` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_projection_mem_cycle` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_standard_factor` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_unit_mem_cycle` — `Certification.GraphicLatticeExamples`.
-- `Theorie.Reseaux.M5_loop_unit_norm` — `Certification.GraphicLatticeExamples`.
-
-Voir le [registre exhaustif 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md) et le [bilan 192](Documentation/BILANS/BILAN-192.md).
+Repères scientifiques : [bilan 145](Documentation/BILANS/BILAN-145.md), [bilan 153](Documentation/BILANS/BILAN-153.md), [bilan 159](Documentation/BILANS/BILAN-159.md), [bilan 189](Documentation/BILANS/BILAN-189.md), [bilan 192](Documentation/BILANS/BILAN-192.md). La référence certificative courante figure dans [REPRISE.md](REPRISE.md).
