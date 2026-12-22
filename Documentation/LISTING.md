@@ -13,3 +13,8 @@
 - [Audit consolidé](Audit/LISTING.md) — inventaire et rapport de référence.
 
 - [Programme prévisionnel IX.I–IX.L](PROGRAMME-IX-I-L.md) — ordre approuvé, périmètres à préciser ; formalisation soumise à réexamen.
+
+## Lot 192
+
+- [Registre patrimonial](ETUDES/ETUDE-192-INTEGRATION.md).
+- [Bilan de certification](BILANS/BILAN-192.md).

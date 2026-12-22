@@ -35,3 +35,7 @@ Documents datés : les chemins nus historiques désignent les fichiers de même 
 - [Bilan 189 — Intégration et certification IX.J.3](BILAN-189.md) : 34 objectifs couverts, certification scientifique et patrimoniale acquise ; P3 acquise.
 
 - [Bilan 190 — Intégration et certification IX.J.4](BILAN-190.md) : 39 objectifs couverts, certification scientifique et patrimoniale acquise, bilan opérationnel et méthodologique ; P3 acquise.
+
+- [Bilan 192 — IX.K.2](BILAN-192.md) — 20 objectifs couverts, certification réussie, P3 acquise le 22 décembre 2026.
+
+- [Bilan 191 — IX.K.1](BILAN-191.md) — Mission019, 21 objectifs, P3 acquise et publication effective.

@@ -171,3 +171,5 @@ Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+- [Étude 192 — Intégration de Mission020](ETUDE-192-INTEGRATION.md) — Registre exhaustif des 238 correspondances patrimoniales.

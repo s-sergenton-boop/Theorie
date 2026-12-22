@@ -1,6 +1,6 @@
 # Définitions — registre conceptuel actuel
 
-État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : référence publiée antérieure.
+État courant : IX.K.2 intégrée et certifiée au lot 192 ; 414 modules, 4038 déclarations de la sélection historique auditées, 6938 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 192](Documentation/BILANS/BILAN-192.md). Lot 191 : référence publiée.
 
 État historique 158a ; IX.E et IX.G validées, voir bilans 153 et 159 ; choix de VII approuvés, implantation validée. VIII approuvée à la reprise 139 ; aucune modification des conventions fondamentales. Synthèse documentaire des choix existants, pas de nouvelle validation conceptuelle. Les formulations Lean font foi pour les représentations ; les publications font foi pour les notions publiées. Les notices anciennes et leurs variantes sont conservées intégralement dans le registre original (archive locale : `Archives/Avant-transition-01/DEFINITIONS.md`). D01–D06 demeurent des identifiants historiques.
 
@@ -373,7 +373,7 @@ Registre nominatif exhaustif :
 
 ## Approbation P3 — Mission019 — lot 191
 
-État courant au 22 décembre 2026 :
+État historique du lot 191 au 22 décembre 2026 :
 
 IX.K.1 intégrée, certifiée et approuvée en P3.
 
@@ -423,7 +423,20 @@ P1, P2 et P3 acquises.
 Les 272 déclarations expérimentales sont préservées.
 
 Aucune modification des sources certifiées.
-Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+À cette étape historique du lot 191, IX.K.2–IX.K.4 et IX.L restaient non engagées.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+## Lot 192 — Conventions scientifiques de IX.K.2
+
+- `integralSupport` : support fini entier, compatible avec Function.support.
+- `quadraticNorm` : somme des carrés des coordonnées entières.
+- `IsMinimumNonemptyCutCard` : minimum des cardinaux des coupures non vides.
+- `IsEdgeConnectivity` : minimum sur les partitions non triviales des sommets ; existence pour deux sommets distincts, valeur zéro en cas de non-connexité, coïncidence avec le minimum précédent sous connexité.
+- `HasEvenIndexedDegrees` : parité des degrés indexés, boucles comptées deux fois ; aucune affirmation de parcours eulérien global.
+- `IsBipartite` : bipartition respectant toutes les arêtes indexées, équivalente à la bipartition du support simple avec absence de boucles.
+- `IsOrthogonallyIndecomposable` : absence de décomposition orthogonale en deux facteurs non nuls ; distinction explicite du réseau nul.
+- `HasNoCircuitSeparatingPartition` : absence de partition non triviale séparant les circuits ; cas vide explicite. Identification matroïdale générale différée à IX.L.2.
+
+Les formulations Lean certifiées font foi. Voir le [registre 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md).

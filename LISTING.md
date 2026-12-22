@@ -15,16 +15,16 @@
 
 - [Outils/](Outils/LISTING.md) — inventaire et contrôle consolidé validés depuis 134b.
 
-## Sources Lean — lot 190 certifié, P3 acquise
+## Sources Lean — lot 192 certifié, P3 acquise
 
-- [Fondations/](Fondations/LISTING.md) — 33 modules.
-- [Graphes/](Graphes/LISTING.md) — 49 modules.
+- [Fondations/](Fondations/LISTING.md) — 37 modules.
+- [Graphes/](Graphes/LISTING.md) — 56 modules.
 - [Reseaux/](Reseaux/LISTING.md) — 137 modules.
 - [Pavages/](Pavages/LISTING.md) — 37 modules.
 - [Interfaces/](Interfaces/LISTING.md) — 54 modules.
 - [Constructions/](Constructions/LISTING.md) — 19 modules.
 - [Exemples/](Exemples/LISTING.md) — 50 modules.
-- [Certification/](Certification/LISTING.md) — 22 modules.
+- [Certification/](Certification/LISTING.md) — 24 modules.
 
 ## État validé 187 — IX.J.2
 
@@ -63,7 +63,7 @@ Au stade préparatoire, le lot 190 demeurait la référence scientifique approuv
 
 ## Approbation P3 — Mission019 — lot 191
 
-État courant au 22 décembre 2026 :
+État historique du lot 191 au 22 décembre 2026 :
 
 IX.K.1 intégrée, certifiée et approuvée en P3.
 
@@ -118,7 +118,14 @@ P1, P2 et P3 acquises.
 Les 272 déclarations expérimentales sont préservées.
 
 Aucune modification des sources certifiées.
-Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+À cette étape historique du lot 191, IX.K.2–IX.K.4 et IX.L restaient non engagées.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+## Lot 192 — État local courant
+
+IX.K.2 intégrée et certifiée ; P3 acquise le 22 décembre 2026. Référence publiée : lot 191.
+
+- [Registre patrimonial 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md).
+- [Bilan de certification 192](Documentation/BILANS/BILAN-192.md).

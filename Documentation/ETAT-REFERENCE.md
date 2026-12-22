@@ -263,7 +263,7 @@ La référence scientifique reste 185 ; publication Git à vérifier.
 
 ## Candidat local 187 — certification IX.J.2
 
-355 modules, 3543 déclarations auditées, 5555 constantes distinctes, 5582 occurrences. Zéro avertissement, anomalie ou divergence. Préservation historique vérifiée dans le périmètre de la comparaison officielle. Voir [bilan 187](BILANS/BILAN-187.md). P3 en attente ; référence publique 185 inchangée.
+355 modules, 3543 déclarations auditées, 5555 constantes distinctes, 5582 occurrences. Zéro avertissement, anomalie ou divergence. Préservation historique vérifiée dans le périmètre de la comparaison officielle. Voir [bilan 187](BILANS/BILAN-187.md). P3 acquise ; référence publique 185 inchangée.
 
 ## Confirmation scientifique 187 — IX.J.2 validée
 
@@ -336,3 +336,23 @@ Les six nouvelles redondances d’import sont identifiées ; leur maintien expli
 Voir le [registre exhaustif 190](ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](BILANS/BILAN-190.md). Les empreintes documentaires du rapport correspondent à l’état lors de la certification, antérieur à la consolidation documentaire.
 
 Le lot 190 constitue la référence scientifique approuvée en P3 le 19 décembre 2026. Le lot 189 demeure la dernière référence publiée : commit scientifique `9d0b7b8ff6221b57d03e3d510c6bb96516994808`, complété par E7 au commit public `fddf3e39d3bca0abc8fc480643f7331a182e0d0b`. Publication du lot 190 explicitement autorisée le 19 décembre 2026 ; préparation du commit officiel et vérification de concordance distante selon le protocole autorisé. IX.K et IX.L ne sont pas engagées.
+
+## Lot 192 — État local certifié courant
+
+- Mission020, IX.K.2 : 20/20 objectifs.
+- 414 modules, 3890 jobs Lake.
+- 4038 déclarations de la sélection historique auditées.
+- 6938 constantes distinctes inspectées.
+- 240/240 déclarations intégrées auditées, dont 215 publiques et 25 privées.
+- 238/238 correspondances patrimoniales.
+- Aucune anomalie, divergence ou alerte axiomatique.
+- 23 signalements d’origine qualifiés ; 57 redondances d’importation qualifiées.
+- Certification 134b : temp/controle134-cln7017w/rapport.json.
+- SHA-256 : 2a0a366d45b8e207536ff422543ef809bf72b48c830e8275960fce63c3bafb96.
+- P3 acquise le 22 décembre 2026 ; référence publiée : lot 191.
+
+Voir le [bilan 192](BILANS/BILAN-192.md) et le [registre 192](ETUDES/ETUDE-192-INTEGRATION.md).
+
+## Conservation historique vérifiée
+
+6595/6595 constantes historiques conservées ; zéro disparition, modification de type normalisé, de corps normalisé ou d’axiomes. 343 constantes nouvelles distinctes. Deux changements d’attribution d’origine qualifiés, sans divergence.

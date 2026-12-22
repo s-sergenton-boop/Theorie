@@ -39,3 +39,7 @@ Réorganisation approuvée avant IX.H ; 268 modules, déplacements et imports un
 
 ## 169 — Clôture de IX.H
 Orientation rang graphique, Tutte et spécialisations électriques validée en 168a. 20 nouveaux modules et 189 noms historiques depuis la migration 161. [Bilan 169](Documentation/BILANS/BILAN-169.md). Aucune nouvelle méthode ou orientation scientifique engagée.
+
+## Lot 192 — Avancement scientifique
+
+IX.K.2 intégrée et certifiée : 20/20 objectifs. P3 acquise le 22 décembre 2026. IX.K.3 constitue la prochaine étape scientifique, sous réserve de clôture de Mission020 et de validation de son périmètre. IX.K.3, IX.K.4 et IX.L non engagées. Aucun changement méthodologique officiel.

@@ -217,3 +217,7 @@ Les développements réutilisent notamment les fondations historiques relatives 
 Le transport des mineurs par correspondance des coefficients et la conjugaison signée ne constituent pas une formalisation générale des isomorphismes de réseaux.
 
 Voir le [registre exhaustif 190](../ETUDES/ETUDE-190-INTEGRATION.md).
+
+## IX.K.2 — Lot 192 — Mission020
+
+Décomposition conforme entière, support fini, norme quadratique, parité, minimum positif, orthogonalité et facteurs supportés. Fondations génériques certifiées dans IntegralConformalDecomposition, IntegralLatticeMetric et IntegralLatticeOrthogonality. Voir le [registre 192](../ETUDES/ETUDE-192-INTEGRATION.md). P3 acquise le 22 décembre 2026.

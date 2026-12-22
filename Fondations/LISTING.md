@@ -1,6 +1,6 @@
 # Fondations — architecture 161
 
-33 modules directement présents (lot 190 certifié, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+37 modules directement présents (lot 192 certifié, P3 acquise le 22 décembre 2026). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [CauchyBinet.lean](CauchyBinet.lean) — énumération de référence des sous-ensembles de cardinal fixé ; regroupement des injections par image et permutations ; formule rectangulaire de Cauchy-Binet sur anneau commutatif.
 - [CauchyBinetExpansion.lean](CauchyBinetExpansion.lean) — développement du déterminant d'un produit rectangulaire par fonctions d'indexation ; annulation pour colonnes répétées, somme restreinte aux fonctions injectives ; anneau commutatif, types finis quelconques.
@@ -54,3 +54,11 @@ Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATIO
 - [MixedPrincipalMinors.lean](MixedPrincipalMinors.lean) — 8 déclarations explicites auditées.
 
 Voir le [registre scientifique 190](../Documentation/ETUDES/ETUDE-190-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.
+
+## Lot 192 — Mission020
+
+- [IntegralConformalDecomposition.lean](IntegralConformalDecomposition.lean) — Décomposition conforme entière et support fini.
+- [IntegralLatticeMetric.lean](IntegralLatticeMetric.lean) — Norme quadratique, parité et minimum positif.
+- [IntegralLatticeOrthogonality.lean](IntegralLatticeOrthogonality.lean) — Orthogonalité, indécomposabilité et projections supportées.
+
+Voir le [registre scientifique 192](../Documentation/ETUDES/ETUDE-192-INTEGRATION.md).

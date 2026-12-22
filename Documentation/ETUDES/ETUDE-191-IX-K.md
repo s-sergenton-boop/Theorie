@@ -564,3 +564,13 @@ sous supervision ; aucune mission préparée ni lancée.
 Aucune modification Lean, aucun changement scientifique
 ni technique, aucune compilation, aucun commit ni
 publication. Référence 190 inchangée. Attendre instructions.
+
+## Actualisation du 22 décembre 2026 — Lot 192
+
+IX.K.1 : acquise et publiée au lot 191 (21/21 objectifs).
+
+IX.K.2 : Mission020 intégrée et certifiée au lot 192 (20/20 objectifs, dont M4 et M5). P3 acquise le 22 décembre 2026. Les résolutions E6, F1 et F6 sont appliquées dans les sources officielles. La consolidation de B27 est documentée dans le registre patrimonial.
+
+IX.K.3 et IX.K.4 : non engagées. Identification matroïdale générale de F6 différée à IX.L.2.
+
+Voir [registre 192](ETUDE-192-INTEGRATION.md) et [bilan 192](../BILANS/BILAN-192.md).

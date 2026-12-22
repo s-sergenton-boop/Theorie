@@ -1,6 +1,6 @@
 # Théorèmes — registre scientifique actuel
 
-État courant : IX.K.1 intégrée, certifiée et approuvée au lot 191 ; 407 modules, 4038 déclarations de la sélection historique auditées, 6595 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 191](Documentation/BILANS/BILAN-191.md). Lot 190 : référence publiée antérieure.
+État courant : IX.K.2 intégrée et certifiée au lot 192 ; 414 modules, 4038 déclarations de la sélection historique auditées, 6938 constantes distinctes inspectées. P3 acquise le 22 décembre 2026. Voir [bilan 192](Documentation/BILANS/BILAN-192.md). Lot 191 : référence publiée.
 
 État historique 158a : 268 modules, 4487 constantes distinctes contrôlées, 2792 noms dans la sélection historique, aucun avertissement projet. VI et VII achevées ; T14 acquis dans son périmètre, nettoyage 132 et transition 138 validés. VIII validée en 140c, 141d, 142b, 143a et 144a ; [bilan 145](Documentation/BILANS/BILAN-145.md). IX.E validée en 147b–152d ; [bilan 153](Documentation/BILANS/BILAN-153.md). IX.G validée en 154–158a ; [bilan 159](Documentation/BILANS/BILAN-159.md). Les déclarations exactes figurent dans les sources ; revue scientifique ciblée des lots 122b et 124a, sans validation rétrospective exhaustive des anciens résultats ; voir [état de référence](Documentation/ETAT-REFERENCE.md). Les identifiants T01–T14 sont historiques ; T15 et T16 sont des objectifs à long terme approuvés en 154, non des théorèmes acquis. Les résultats partiels ou ouverts ne sont pas des théorèmes acquis.
 
@@ -444,7 +444,7 @@ Registre exhaustif :
 
 ## Approbation P3 — Mission019 — lot 191
 
-État courant au 22 décembre 2026 :
+État historique du lot 191 au 22 décembre 2026 :
 
 IX.K.1 intégrée, certifiée et approuvée en P3.
 
@@ -494,7 +494,94 @@ P1, P2 et P3 acquises.
 Les 272 déclarations expérimentales sont préservées.
 
 Aucune modification des sources certifiées.
-Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
+À cette étape historique du lot 191, IX.K.2–IX.K.4 et IX.L restaient non engagées.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+## Lot 192 — IX.K.2 — Mission020
+
+20 objectifs sur 20 couverts et certifiés. P3 acquise le 22 décembre 2026.
+
+- D1–D6 : circuits, cocircuits signés, minimalité des supports et décompositions conformes entières.
+- E1–E6 : parité, bipartition, degrés indexés, minimum quadratique positif, girth et coupures minimales.
+- F1–F6 : orthogonalité, facteurs non nuls, séparations par sommet et partitions séparatrices de circuits.
+- M4–M5 : certificats relatifs aux ponts, sommets séparateurs et boucles.
+
+Déclarations publiques associées aux objectifs :
+
+- `Theorie.E1_evenLattice_iff` — `Fondations.IntegralLatticeMetric`.
+- `Theorie.E4_exists_positive_quadraticMinimum` — `Fondations.IntegralLatticeMetric`.
+- `Theorie.E4_no_quadraticMinimum_bot` — `Fondations.IntegralLatticeMetric`.
+- `Theorie.E4_quadraticMinimum_unique` — `Fondations.IntegralLatticeMetric`.
+- `Theorie.F1_orthogonalDecomposition_iff` — `Fondations.IntegralLatticeOrthogonality`.
+- `Theorie.Reseaux.D1_circuit_edge_reaches` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D1_circuit_erase_independent` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D1_circuit_nonempty` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D1_loop_circuit` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D1_parallel_circuit` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D2_circuit_iff_minimal_dependent` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D3_circuit_generates_supported` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D3_circuit_support_minimal` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D3_exists_normalized_circulation` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D3_exists_signed_circuit` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D3_normalized_circuit_unitCoefficients` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D4_bond_iff_minimal_integral_support` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D4_bond_integral_vector` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D4_bond_signed_vector` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D4_bond_support_minimal` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D5_conformal_circuit_decomposition` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D5_nonzero_conformal_circuit_decomposition` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D6_conformal_bond_decomposition` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.D6_nonzero_conformal_bond_decomposition` — `Graphes.SignedCircuitsCocircuits`.
+- `Theorie.Reseaux.E2_bipartite_of_evenCycle` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E2_evenCycle_iff_bipartite` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E2_evenCycle_iff_evenCircuits` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E2_evenCycle_of_bipartite` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E3_evenCut_iff_evenIndexedDegrees` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E3_evenCut_of_evenIndexedDegrees` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E3_evenIndexedDegrees_of_evenCut` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E5_exists_girth_quadraticMinimum` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E5_quadraticMinimum_eq_girth` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E6_exists_minimumNonemptyCutCard_quadraticMinimum` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.E6_quadraticMinimum_eq_minimumNonemptyCutCard` — `Graphes.GraphicLatticeMetric`.
+- `Theorie.Reseaux.F2_cut_decomposable_of_cutVertex` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F2_cut_supportedFactors_sup` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F2_cycle_decomposable_of_cutVertex` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F2_cycle_supportedFactors_sup` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F3_signedBond_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F3_signedCircuit_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F4_cut_indecomposable_of_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F4_historical_nonseparable_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F4_nonseparable_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F5_cycle_indecomposable_of_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F5_historical_nonseparable_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F5_nonseparable_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_cut_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_cycle_indecomposable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.F6_noCircuitSeparatingPartition_iff_nonseparable` — `Graphes.GraphicLatticeIndecomposability`.
+- `Theorie.Reseaux.M4_bridgeTriangles` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridgeTriangles_boundary` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridgeTriangles_cut_decomposable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridgeTriangles_cycle_decomposable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridgeTriangles_hasCircuitSeparatingPartition` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridgeTriangles_separable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridge_coordinate_zero` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridge_deletion_disconnects` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridge_outside_circuits` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_bridge_signedCut` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles_boundary` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles_cut_decomposable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles_cycle_decomposable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles_hasCircuitSeparatingPartition` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M4_sharedVertexTriangles_separable` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_cut_coordinate_zero` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_orthogonal_factor` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_projection_eq` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_projection_mem_cycle` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_standard_factor` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_unit_mem_cycle` — `Certification.GraphicLatticeExamples`.
+- `Theorie.Reseaux.M5_loop_unit_norm` — `Certification.GraphicLatticeExamples`.
+
+Voir le [registre exhaustif 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md) et le [bilan 192](Documentation/BILANS/BILAN-192.md).

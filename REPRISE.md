@@ -1,44 +1,24 @@
-# Reprise — IX.K.1 publiée ; clôture documentaire 191
+# Reprise — Mission020 — IX.K.2 certifiée ; P3 acquise
 
 ## Situation actuelle
 
-Référence scientifique approuvée : lot 191, Mission019,
-IX.K.1, P1/P2/P3 acquises le 22 décembre 2026 au plus tard.
-21/21 objectifs validés ; 272 déclarations expérimentales
-préservées, 267 intégrées, 5 exclusions motivées.
-Six nouveaux modules ; huit imports redondants conservés
-avec approbation P3. Phase 5 achevée.
-Phases 6.1 et 6.2 acquises ; publication autorisée.
+Lot 192, Mission020, IX.K.2 : P1 et P2 acquises ; intégration officielle et certification réussies. 20/20 objectifs couverts. P3 acquise le 22 décembre 2026. Publication autorisée le 22 décembre 2026.
 
-Certification officielle 134b : 407 modules, 3875 jobs,
-4038 déclarations de la sélection historique auditées,
-6595 constantes distinctes inspectées, dont 386 nouvelles.
-267/267 correspondances Mission019 résolues.
-Aucun axiome non usuel détecté dans Mission019,
-aucune anomalie ni divergence.
-Rapport : temp/controle134-62kobsvj/rapport.json.
-SHA256 d4224cf07245edde523235d12aa711a031333fdc31de333242cc41c50d671ec0.
-[Bilan 191](Documentation/BILANS/BILAN-191.md),
-[registre 191](Documentation/ETUDES/ETUDE-191-INTEGRATION.md).
+238 déclarations expérimentales préservées : 215 conservations nominatives, 17 renommages, 6 substitutions ; 8 déclarations supplémentaires. Sept nouveaux modules, 240 déclarations intégrées, dont 215 publiques et 25 privées. Correspondances patrimoniales 238/238 ; couverture explicite de certification 240/240.
 
-Référence publiée antérieure : lot 190, commit
-b179921267bf44b52c18d302d68c23869b6e4271.
-Concordance origin/main confirmée le 22 décembre 2026.
-[Bilan 190](Documentation/BILANS/BILAN-190.md),
-[registre 190](Documentation/ETUDES/ETUDE-190-INTEGRATION.md).
-Certification historique : temp/controle134-jfqrhrzd/rapport.json.
-Origine ZMod.castHom.congr_simp historiquement signalée,
-sans cause établie. Ne pas répéter la certification sans
-motif probatoire.
+Certification officielle 134b : 414 modules, 3890 jobs, 4038 déclarations de la sélection historique auditées, 6938 constantes distinctes inspectées. 345 constantes attribuées aux sept nouveaux modules. Aucun axiome non usuel, aucune anomalie ni divergence. Deux nouveaux signalements d’origine concordants ; trois imports redondants conservés intentionnellement. Aucun avertissement à examiner.
 
-[Programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md),
-[étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md).
-77 objectifs A–M approuvés (18+18+17+17+7).
-IX.K.1 achevée avec certificats associés.
-IX.K.2–IX.K.4 et IX.L non engagées.
-Réserve B27 lemme 3 : traiter explicitement les ponts,
-même sans sommet de degré 1.
-T15/T16 à long terme ; T16 non algorithmique.
+Rapport : temp/controle134-cln7017w/rapport.json. SHA256 2a0a366d45b8e207536ff422543ef809bf72b48c830e8275960fce63c3bafb96.
+
+[Bilan 192](Documentation/BILANS/BILAN-192.md), [registre 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md).
+
+Référence publiée : lot 191, Mission019, IX.K.1, 21/21 objectifs. Commit scientifique a862093be81d9f6ce37945c8e2ae92c601bada0c ; clôture documentaire 0e7ee850372c910cf0018da1b73cff4cd3330ce6. Publication et concordance acquises. [Bilan 191](Documentation/BILANS/BILAN-191.md).
+
+[Programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md), [étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md). 77 objectifs A–M approuvés. IX.K.3, IX.K.4 et IX.L non engagées. T15/T16 à long terme ; T16 non algorithmique.
+
+Résolutions Mission020 : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale générale différée à IX.L.2. E3 : parité des degrés indexés, non parcours eulérien global. B27 : preuve consolidée, ponts explicitement traités.
+
+Ne pas répéter la certification sans motif probatoire. P3 acquise : poursuivre la phase 6 dans la même conversation ; autorisation explicite avant publication, aucun push forcé, vérifier la concordance locale et distante.
 
 ## Mission et autorité
 Formaliser en Lean/Mathlib les théories pertinentes pour les rectangles pavables par des carrés deux à deux différents ; bibliothèque générale, pas seulement énumération. Lire la mission originale et les directives dans [METHODOLOGIE.md](METHODOLOGIE.md), qui priment sur toute synthèse. L’utilisateur garantit et supervise le projet ; choix scientifiques substantiels et conventions soumis à son accord ; autonomie technique ordinaire, devoir de critique et signalement des erreurs. Voir [DECISIONS](Documentation/DECISIONS.md).
@@ -70,31 +50,3 @@ VI : reconstruction électrique et géométrique indexée, sans bijection géné
 - IX.J.4 : Burton–Pemantle, matrices Z, Y = CZ et P = DZD, projections et espaces, preuve polynomiale multivariée, mineurs principaux, identité entière uniforme, prescriptions mixtes, conséquences structurelles et six certificats exacts. Portées H7, J5, J7 et K7 précisées dans l’étude 190 ; certification acquise, P3 acquise.
 
 Navigation : [THEOREMES](THEOREMES.md), [DEFINITIONS](DEFINITIONS.md), [BIBLIOGRAPHIE](BIBLIOGRAPHIE.md), [état de référence](Documentation/ETAT-REFERENCE.md), [reprise historique 159](Documentation/REPRISE-159.md).
-
-
-## Approbation P3 — Mission019 — lot 191
-
-Décision consignée le 22 décembre 2026.
-Préparer le périmètre Git et le dossier de publication.
-À ce stade, il fallait attendre l'autorisation humaine avant commit
-et push. Aucun développement scientifique supplémentaire.
-
-## Autorisation de publication — Mission019 — lot 191
-
-Autorisation acquise le 22 décembre 2026.
-Périmètre approuvé : 18 fichiers.
-Phase 6.1 achevée ; phase 6.2 acquise.
-Phase 6.3 autorisée sur origin/main.
-Commit, push et concordance scientifique acquis.
-Aucune anticipation de IX.K.2–IX.K.4.
-
-## Publication effective — Mission019 — lot 191
-
-Lot 191 publié le 22 décembre 2026 à 01:14:41 UTC.
-Commit scientifique :
-a862093be81d9f6ce37945c8e2ae92c601bada0c.
-Concordance origin/main vérifiée.
-407 sources certifiées intactes.
-Justificatif : temp/mission019-159-t8BHJcJR/publication-191.txt.
-Clôture documentaire distincte du commit scientifique.
-IX.K.2–IX.K.4 et IX.L non engagées.

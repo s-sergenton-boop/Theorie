@@ -126,7 +126,7 @@ Conservation exclusivement documentaire ; aucun découpage en missions
 ni formalisation engagé. Les autres étapes restent prévisionnelles ;
 METHODOLOGIE inchangée. Aucun accès distant en écriture.
 
-## 187 — Intégration IX.J.2, décision P3 en attente
+## 187 — Intégration IX.J.2, décision P3 acquise
 
 P1 et P2 acquis. Intégration technique des 21 missions dans 27 modules, 166 déclarations nouvelles, quatre redondances traitées et deux certificats anonymes G4 conservés. Les sept adaptations et les choix architecturaux ordinaires sont documentés dans [le registre 187](ETUDES/ETUDE-187-INTEGRATION.md). Aucune nouvelle décision scientifique substantielle ni modification méthodologique. P3 reste réservée à l’utilisateur ; aucune autorisation de publication ou de lancement IX.J.3.
 
@@ -137,7 +137,7 @@ Approbation explicite de l’utilisateur : intégration et certification scienti
 ## 188 — Approbation du programme conjoint IX.J.3–4
 L'utilisateur confirme la publication du lot 187 (commit 100f262b32ea715d87c05996f9a03ae610bcb1e2), demande l'étude conjointe et approuve les 73 objectifs A–L présentés : 34 pour Chaiken dans le cadre non dirigé pondéré, 39 pour les courants de transfert finis pondérés, dont 11 objectifs de certificats. Les extensions dirigées, infinies et la théorie générale des mesures déterminantales sont différées. Voir [étude 188](ETUDES/ETUDE-188-IX-J-3-4.md). Conservation exclusivement documentaire, référence scientifique 187 inchangée. Aucun découpage en missions, aucun Lean, aucune compilation ni publication ; METHODOLOGIE inchangée. Attendre instructions.
 
-## 189 — Intégration IX.J.3, décision P3 en attente
+## 189 — Intégration IX.J.3, décision P3 acquise
 
 Mandat humain limité aux 34 objectifs IX.J.3 de l’étude 188. P1 et P2 acquis ; traitement des 14 réserves non bloquantes accepté. Intégration des six missions dans 27 modules, avec conservation des acquis historiques et des hypothèses scientifiques.
 
@@ -153,7 +153,7 @@ Approbation explicite de l’utilisateur : « J’approuve », en réponse à la
 
 P1, P2 et P3 acquis ; phase 5 close. Phase 6 engagée pour préparer la publication des lots 188 et 189. Aucun changement scientifique ou méthodologique. Le push reste soumis à autorisation explicite distincte. IX.J.4 non engagée.
 
-## 190 — Intégration IX.J.4, décision P3 en attente
+## 190 — Intégration IX.J.4, décision P3 acquise
 
 Mandat humain direct Mission018 : intégrer et certifier les résultats expérimentaux relatifs aux 39 objectifs IX.J.4 approuvés dans l’étude 188, préserver les acquis historiques et les sources expérimentales, traiter les réserves P2 et rechercher les réutilisations pertinentes. P1 et P2 acquis avant intégration.
 
@@ -306,3 +306,19 @@ Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+## Lot 192 — Mission020 — IX.K.2 — 22 décembre 2026
+
+P1 et P2 acquises. Intégration officielle et certification réussies. P3 acquise le 22 décembre 2026.
+
+Résolutions appliquées : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 conserve la partition séparatrice de circuits et diffère son identification matroïdale générale à IX.L.2. E3 distingue parité des degrés et parcours eulérien global.
+
+Trois imports transitivement redondants conservés pour expliciter les dépendances scientifiques directes. Aucun changement de méthodologie officielle. Publication non autorisée à ce stade.
+
+## Approbation P3 — 22 décembre 2026
+
+Approbation explicite de l’utilisateur : « J’approuve P3 ». Phase 5 achevée. Phase 6 engagée pour préparer la publication du lot 192. Autorisation explicite de publication acquise le 22 décembre 2026.
+
+## Autorisation de publication — Mission020
+
+Le 22 décembre 2026, l’utilisateur autorise explicitement la publication du lot 192 : « J’autorise la publication ». Périmètre approuvé : 26 fichiers. Phases 6.1 et 6.2 acquises ; phase 6.3 autorisée sur origin/main, sans push forcé.

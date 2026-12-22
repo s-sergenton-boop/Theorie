@@ -1,6 +1,6 @@
 # Certification — architecture 161
 
-22 modules directement présents (lot 189, P3 acquise). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
+24 modules directement présents (lot 192 certifié, P3 acquise le 22 décembre 2026). Espaces de noms historiques conservés. [Plan et correspondance](../Documentation/ARCHITECTURE-161.md).
 
 - [Certificate.lean](Certificate.lean) — Critère de recouvrement par égalité des aires, fermeture, séparation ; constructeur de pavages à partir de certificats entiers.
 - [CornerPartition.lean](CornerPartition.lean) — certificat général de partition par coins.
@@ -34,3 +34,9 @@ Voir le [registre scientifique 187](../Documentation/ETUDES/ETUDE-187-INTEGRATIO
 - [ChaikenSingleEdge.lean](ChaikenSingleEdge.lean) — 9 déclarations explicites auditées.
 
 Voir le [registre scientifique 189](../Documentation/ETUDES/ETUDE-189-INTEGRATION.md) pour les résultats, hypothèses et correspondances nominatives.
+
+## Lot 192 — Mission020
+
+- [GraphicLatticeExamples.lean](GraphicLatticeExamples.lean) — Certificats M4 et M5 : pont, sommet séparateur et boucle.
+
+Voir le [registre scientifique 192](../Documentation/ETUDES/ETUDE-192-INTEGRATION.md).

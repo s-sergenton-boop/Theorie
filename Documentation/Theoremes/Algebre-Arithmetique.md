@@ -369,3 +369,7 @@ La spécialisation entière formalise l’identité uniforme tau * det(N[S,S]) =
 La formule mixte utilise le déterminant signé de la restriction de Y à la réunion des arêtes prescrites et interdites, après soustraction de la diagonale indicatrice des arêtes interdites. La corrélation négative établie porte sur deux arêtes distinctes. L’identité algébrique du produit des coefficients réciproques est distinguée de sa non-négativité sous les hypothèses de signe.
 
 Les fondations génériques sont présentées dans [Fondations](Fondations.md). Voir également le [registre exhaustif 190](../ETUDES/ETUDE-190-INTEGRATION.md) et le [bilan 190](../BILANS/BILAN-190.md).
+
+## IX.K.2 — Lot 192 — Mission020
+
+Circuits et cocircuits signés, décompositions conformes des réseaux entiers graphiques, invariants métriques et indécomposabilité. Distinction entre coupures minimales et connectivité par arêtes ; facteurs non nuls ; partitions séparatrices de circuits. Voir le [registre 192](../ETUDES/ETUDE-192-INTEGRATION.md). P3 acquise le 22 décembre 2026.
