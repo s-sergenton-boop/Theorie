@@ -1,38 +1,38 @@
 {
- "dateUTC": "2026-12-19T20:19:58Z",
- "documents": "e51aee866ac497b275391dab1278b76f378bf73b930e77c81fcded9c0f281d44",
- "folder": "/home/arttle/Theorie/temp/controle134-jfqrhrzd",
+ "dateUTC": "2026-12-22T17:51:05Z",
+ "documents": "f234463be6f0c591299c8b3d40a4875b6ac7473031da9a9fd42945b7321923a6",
+ "folder": "/home/arttle/Theorie/temp/controle134-i79o4u5z",
  "hashes": {
-  "Controle.lean": "976f2c79b7c785c8a24f98082d0248f5235409701dc2d92be068bcc97e8ada85",
+  "Controle.lean": "cef731d9635f72b80802a7db3981a4b10fa44a9afd24bd045585c2d9dfadf2d8",
   "anomalies.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-  "couverture.json": "833162a0fc259da90edeaa8cf12720ef663d4809535cb3890246016bef669182",
-  "depart.json": "234412310b7664d12d7e4e71c8bf77b57337c2f3d1b24473d523c4952bd1b174",
+  "couverture.json": "7172af83854d7ea38bf2eb6b758bc2369a99a85c8b46c10b492039115275e218",
+  "depart.json": "22934272565a49170629cecbbcc23dd2b355ae72e901b3d4df9d29fd2583776b",
   "ecarts.json": "7d885f4c234da82e9472b6aa558882334c8c4c315dd5459ace546a5b18b18a11",
-  "historique.log": "7ded300f34e911d93c216e78ada3928f831cdc5695142180a78b9db4127cdd1b",
-  "imports.json": "9cc25882227eeef17c0be89c4cf45c28bf34b25620a688d2f168d44269a97460",
-  "index.tsv": "fc86d68cd026edc7d59325206de9ed4a73abf053794b7776e860fe94833d646d",
-  "inspection.log": "31a5c7eac276d36cd81d234208854289fc9b5495d15207ddda33acab16ec06bf",
-  "inventaire.jsonl": "f43cf82f69d0980ca107519f3a5264e7b2675f5433df2c972fdbdb88f7d6a25d",
-  "mesures.jsonl": "b0c477b74c67fbf9f14b40c5eb83fcc9a5f6582c8789d13308b11300faaece1e",
-  "origines.json": "3152fbd6da442f387d1a3d793c4869c5406de7415da44b1a83d43091a09db40b",
-  "temoin.log": "a2369336ec00a721f189c95b0e0a7a9248ea277d1954aec06f63dca6434ed37a",
-  "test-inspection.log": "369e154c18b0ea01ec19644d461bcda091316a900a66f0072d39a77928c9885e"
+  "historique.log": "14e4caf2c71a6378901e445e2628d9d03791eb4d8aa2e3c9de629fce650b9d2a",
+  "imports.json": "e80abb3fcbabee5102bab66a5dc40178620544fcbeba7ea83e350941a413c323",
+  "index.tsv": "52f11cbed5dbbdf44df6bb428c6c99af7dcaff4e07dcdf8caefa484fea387731",
+  "inspection.log": "d9b67a6c2ca3b984b05e0d3ebb1ca43815897b60488f96bebd4cdaa19aba8546",
+  "inventaire.jsonl": "6f8516ffdc1052078067c785a96def01d5fd2de54367012b9134c33ad6ad304a",
+  "mesures.jsonl": "58c91368d4547c359d998b6a5f7c2cfd46874a5e71c90969abe9272d16c5879d",
+  "origines.json": "769384b2bccbc8bb5f458fa7c95334f4cfbf9266c5a8615c187907f5fda8000e",
+  "temoin.log": "2d57d0a6b5df9ba9ae22e5bc493801033073c488fa9e4fc35b3c204de79561b8",
+  "test-inspection.log": "0835874a520e952d382a9a74d663e3a5d769b60e4de2480360ab763a2f8a8e33"
  },
  "historique": 4038,
  "inspection": {
-  "axiomsMs": 41,
+  "axiomsMs": 58,
   "differentBodies": 1,
-  "distinct": 6209,
-  "elapsedMs": 9237,
-  "end": 6239,
+  "distinct": 7190,
+  "elapsedMs": 11132,
+  "end": 7223,
   "external": 1,
-  "loaded": 6086,
-  "multiple": 20
+  "loaded": 6196,
+  "multiple": 23
  },
  "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
- "modules": 401,
- "outils": "e287299d2182582a5478bc2a9e3be2b9e3ec057fc3685f24087581514e7c1e0a",
+ "modules": 420,
+ "outils": "7ef3ef553d1f6e181a5b4905925744676fcaddda36d39483a69aa637479acd78",
  "packages": {
   "Cli": [
    "6130a47896ce867c6a4a55373441e59e565bad0f",
@@ -71,6 +71,6 @@
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/proofwidgets"
   ]
  },
- "sources": "2605ac4c3f290933d0968481cad21157b221674bd444b531ca7bf289c0273876",
- "technique": "68cb4f41f2bcf29e95977acc2f7b7a3f175569f30983a29145039880cb0d7cde"
+ "sources": "6c3c465bcc3bae91eaca46ee1f90aafce64b73959c654025f7da2f32ee6929b6",
+ "technique": "df5ed5108ea04178c044b2fcb8ce2445834170162df93872b6e67cf021a58d68"
 }

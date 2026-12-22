@@ -1,4 +1,19 @@
 {
+ "Rat.castHom.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Graphes.IntegralLatticeDiscriminant",
+   "Reseaux.ZeroExtendRational"
+  ],
+  "owner": "Graphes.IntegralLatticeDiscriminant",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Pavages.Square.area.eq_1": {
   "bodies": [
    true,
@@ -185,6 +200,21 @@
    true
   ]
  },
+ "Theorie.Reseaux.Network.IsEdgeForest.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Graphes.BasisPolynomial",
+   "Graphes.SignedCircuitsCocircuits"
+  ],
+  "owner": "Graphes.SignedCircuitsCocircuits",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.Network.current.eq_1": {
   "bodies": [
    true,
@@ -243,6 +273,21 @@
    "Reseaux.WeightedLaplacian"
   ],
   "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.simpleSupport.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Graphes.GraphicLatticeIndecomposability",
+   "Reseaux.PoleDegrees"
+  ],
+  "owner": "Graphes.GraphicLatticeIndecomposability",
   "types": [
    true,
    true

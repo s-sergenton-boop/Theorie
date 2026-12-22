@@ -342,3 +342,15 @@ Mandat direct de mise en œuvre : simplification des documents actifs, fusion sc
 Les dix documents retirés de la documentation active sont conservés à l’identique dans Archives/Reorganisation-documentaire-192 et dans l’historique Git au commit 2de588bb34f9da8ca9467669d89493c851f85d69. Les références historiques ne sont pas réécrites.
 
 La publication groupée avec la modification méthodologique approuvée demeure soumise à une autorisation explicite distincte. La référence scientifique reste le lot 192.
+
+## Mission021 — Autorisation opérationnelle du 22 décembre 2026
+
+À la demande d’arbitrage concernant l’utilisation de Python pour la certification officielle, l’utilisateur répond explicitement : « Utilisation de python autorisée. » Cette autorisation a permis le contrôle consolidé 134b, la comparaison patrimoniale et les traitements documentaires ciblés. Aucune modification de METHODOLOGIE.md.
+
+L’intégration de Mission021 est certifiée techniquement. Les arbitrages techniques sont consignés dans le [bilan 193](BILANS/BILAN-193.md) et le [registre 193](ETUDES/ETUDE-193-INTEGRATION.md). À cette étape, l’approbation humaine P3 et l’autorisation distincte de publication restaient à obtenir.
+
+## Approbation P3 et autorisation de publication — Mission021 — lot 193
+
+Le 22 décembre 2026, après présentation du bilan final P3 et succès de la vérification terminale, l’utilisateur déclare explicitement : « J’approuve P3. Publie sur GitHub en réduisant le nombre de commandes au maximum sans sacrifier la rigueur du protocole. »
+
+P3 et autorisation de publication acquises par deux décisions explicites. Périmètre : 21 fichiers, dont six nouveaux modules Lean. Publication autorisée sur origin/main, sans push forcé. Rapport officiel conservé intégralement, conformément au précédent historique. La concordance distante établit la publication effective. IX.K.4 et IX.L non engagées.

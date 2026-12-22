@@ -391,3 +391,7 @@ Intégration fondée sur les lectures ciblées de l’étude 188 et les six miss
 ## B27 — Consolidation formelle au lot 192
 
 Mission020 : consolidation de la preuve historique du lemme 3 et de la proposition 4 de Bacher–de la Harpe–Nagnibeda. Le traitement des ponts ne repose pas sur la seule absence de sommets pendants. Voir le [registre 192](Documentation/ETUDES/ETUDE-192-INTEGRATION.md). Aucune nouvelle lecture bibliographique revendiquée.
+
+## B27 — Consolidation formelle des discriminants au lot 193
+
+Mission021 : réseaux duaux intrinsèques, groupes discriminants, accouplements finis et identifications critiques dans le périmètre de Bacher–de la Harpe–Nagnibeda étudié en 191. Voir le [registre 193](Documentation/ETUDES/ETUDE-193-INTEGRATION.md). Aucune nouvelle lecture bibliographique revendiquée.

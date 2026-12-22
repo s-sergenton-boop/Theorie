@@ -217,3 +217,9 @@ Aucun engagement de IX.K.2–IX.K.4 ni de IX.L.
 
 Les mentions antérieures de publication en attente
 décrivent les étapes précédant le push officiel.
+
+## Mission021 — intégration et certification du lot 193
+
+IX.K.3 : 17 objectifs G–I et certificat M6 intégrés et certifiés, soit 18/18 objectifs. Six modules, 163 déclarations intégrées couvertes. Voir le [registre 193](ETUDES/ETUDE-193-INTEGRATION.md) et le [bilan 193](BILANS/BILAN-193.md).
+
+P3 approuvée et publication du lot 193 explicitement autorisée le 22 décembre 2026. Le lot 193 constitue la nouvelle référence scientifique approuvée. IX.K.4 et IX.L non engagées. Programme scientifique approuvé inchangé.

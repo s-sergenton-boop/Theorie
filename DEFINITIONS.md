@@ -71,6 +71,15 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - HasNoCircuitSeparatingPartition : absence de partition non triviale séparant les circuits, avec cas vide explicite. Identification matroïdale générale différée.
 - Le traitement des ponts ne peut reposer sur la seule absence de sommets pendants.
 
+## Réseaux duaux et discriminants
+
+- Le réseau dual intrinsèque est défini dans l’espace réel engendré par le réseau entier, et non dans tout l’espace ambiant.
+- Le groupe discriminant est le quotient du réseau dual par le réseau entier. Son identification au conoyau de Gram utilise une base, contrairement à sa définition intrinsèque.
+- L’accouplement discriminant prend ses valeurs dans ℚ/ℤ ; sa définition publique est indépendante du choix de base. L’inverse de Gram fournit une expression en coordonnées.
+- Distinguer l’anti-isométrie entre les discriminants des cycles et des coupures via le quotient commun des arêtes, et les isométries obtenues sous dualité d’incidence avec échange des deux réseaux.
+- Au rang nul, le déterminant de Gram vide vaut un et le groupe discriminant est trivial.
+- Une classe marquée et la valeur de son auto-accouplement constituent des données distinctes. Ne pas assimiler ces valeurs à des valeurs propres spectrales.
+
 ## Constructions et ordres
 
 - Les partitions auxiliaires utilisent des cellules rectangulaires positives ; les assemblages conservent les indices des pièces et additionnent les ordres.

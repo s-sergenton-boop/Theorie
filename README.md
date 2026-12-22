@@ -16,7 +16,7 @@ The long-term objectives are a general structural correspondence between square 
 - **Graph theory and duality:** cycle and cut spaces, spanning trees and forests, graphic matroids, critical groups, algebraic duality, rotation systems and partial geometric reconstruction.
 - **Weighted matrix-tree theory:** principal and arbitrary minors, doubly rooted spanning forests and signed incidence determinants. The general weighted all-minors theorem for undirected networks holds over arbitrary commutative rings, without positivity, connectivity or invertibility assumptions.
 - **Transfer-current theory:** Burton–Pemantle determinant identities, multivariate polynomial proofs, mixed inclusion and exclusion prescriptions, and structural consequences for spanning trees.
-- **Integral graphic lattices:** fundamental bases, Gram matrices, intrinsic covolumes, signed circuits and cocircuits, conformal decompositions and indecomposability results.
+- **Integral graphic lattices:** fundamental bases, Gram matrices, intrinsic covolumes, signed circuits and cocircuits, conformal decompositions, indecomposability results, intrinsic dual lattices, discriminant groups and their bilinear pairings.
 
 ## Scope and limitations
 
@@ -26,7 +26,7 @@ The general drawing-to-map correspondence, unrestricted reconstruction, classifi
 
 ## Latest scientific developments
 
-The most recent developments concern signed circuits and cocircuits of indexed networks, conformal decomposition of integral cycle and cut lattices, and the characterization of nonzero indecomposable elements. They extend the earlier metric and arithmetic study of graphic lattices.
+The most recent developments establish intrinsic dual lattices and discriminant groups, their nondegenerate symmetric bilinear pairings, and canonical identifications with critical groups under the appropriate connectivity hypotheses. The cycle and cut discriminant pairings are opposite under their common quotient identification, while incidence duality exchanges the corresponding discriminant structures isometrically. These results extend the earlier metric and structural study of integral graphic lattices.
 
 See the [scientific synthesis](THEOREMES.md) for the scope of these results and the remaining questions.
 
@@ -45,7 +45,7 @@ See the [scientific synthesis](THEOREMES.md) for the scope of these results and 
 
 ## Formal verification
 
-The latest consolidated scientific verification, dated December 22, 2026, covers 414 Lean modules and 6,938 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
+The latest consolidated scientific verification, dated December 22, 2026, covers 420 Lean modules and 7,190 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
 The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 

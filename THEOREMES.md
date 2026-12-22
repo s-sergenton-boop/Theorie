@@ -122,6 +122,18 @@ Le minimum des coupures non vides et la connectivité par arêtes sont distincts
 
 Le réseau nul est orthogonalement indécomposable selon la définition retenue, mais ne constitue pas un facteur non nul. Pour un réseau connexe sans boucle, la non-séparabilité équivaut à l’indécomposabilité du réseau entier des coupures (F4). Avec absence supplémentaire de sommets pendants, elle équivaut aussi à celle du réseau entier des cycles (F5) et à l’absence de partition séparatrice de circuits (F6). L’identification matroïdale générale reste différée. L’absence de sommets pendants ne suffit pas à exclure les ponts.
 
+### Réseaux duaux et groupes discriminants
+
+La bidualité intrinsèque, la représentation rationnelle des éléments du dual et l’identification du discriminant au conoyau entier de Gram sont établies. Le discriminant est fini, de cardinal égal au déterminant positif de Gram, y compris au rang nul.
+
+L’accouplement discriminant à valeurs dans ℚ/ℤ est symétrique, bilinéaire et non dégénéré. Sa définition intrinsèque est indépendante de la base ; son calcul en coordonnées utilise l’inverse de Gram.
+
+Sous les hypothèses graphiques appropriées, les projections orthogonales des vecteurs entiers sur les espaces de cycles et de coupures induisent des surjections sur les réseaux duaux. Les noyaux des applications discriminantes correspondent à la somme des deux réseaux entiers. Le quotient commun des arêtes identifie canoniquement les deux discriminants et le groupe critique ancré, avec compatibilité du changement de référence.
+
+Les deux accouplements discriminants sont opposés sous cette identification commune. La dualité d’incidence échange les discriminants par des isométries compatibles avec les classes d’arêtes marquées. Le triangle fournit un certificat de cardinal trois et des classes correspondantes d’ordre trois, dont les auto-accouplements valent respectivement 1/3 et 2/3 modulo les entiers.
+
+Ces résultats ne constituent pas encore la théorie du Jacobien et de l’accouplement de monodromie de IX.K.4.
+
 ## 10. Limites et objectifs scientifiques
 
 ### T15 — Correspondance structurelle générale des pavages (objectif à long terme)
