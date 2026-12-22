@@ -326,3 +326,7 @@ Le 22 décembre 2026, l’utilisateur autorise explicitement la publication du l
 ## Publication effective — Lot 192
 
 22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.
+
+## Décision documentaire du 22 décembre 2026
+
+Accord explicite de l’utilisateur : suppression des vingt fichiers LISTING du projet principal et abrogation des prescriptions de création, d’entretien et de conservation correspondantes. Cette décision remplace exclusivement la disposition relative aux LISTING de la mission initiale. Les archives, mentions historiques et informations probatoires sont préservées. Option A explicitement autorisée : retrait de l’exception Git et actualisation de la seule constante du verrou technique, sans modification des mécanismes de certification. Référence scientifique 192 inchangée. Aucun nouveau lot scientifique. Publication soumise à autorisation distincte.

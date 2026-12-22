@@ -34,7 +34,7 @@ Reference: milestone 189 (validated IX.J.3 scientific state), December 2026.
 - 5,964 distinct inspected constants (5,994 occurrences);
 - 3,866 declarations in the historical audit selection.
 
-The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/LISTING.md) and [scientific milestone 189](Documentation/BILANS/BILAN-189.md).
+The reference build and consolidated audit reported no warnings, anomalies or discrepancies, and only the usual Lean axioms. See the [consolidated audit](Documentation/Audit/) and [scientific milestone 189](Documentation/BILANS/BILAN-189.md).
 
 Milestone 183 completes orientation IX.I: transfer coefficients, bilinear forms and Maxwell reciprocity, rank-one electrical transformations, integral current reduction and marked critical-group invariants, and arithmetic criteria for perfection with the necessary structural hypotheses. The treatment of the 1940 results of Brooks–Smith–Stone–Tutte records the qualification of Corollary 6.21 and a certified elementary counterexample to its unrestricted reading.
 
@@ -57,15 +57,14 @@ lake build
 
 The scientific and methodological documentation is currently written primarily in French.
 
-- [Project navigation](LISTING.md)
 - [Scientific overview](THEOREMES.md)
 - [Definitions](DEFINITIONS.md)
 - [Bibliography](BIBLIOGRAPHIE.md)
 - [Methodology](METHODOLOGIE.md)
 - [Current scientific state](REPRISE.md)
-- [Detailed documentation](Documentation/LISTING.md)
+- [Detailed documentation](Documentation/)
 - [Scientific programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md)
-- [Consolidated audit artifacts](Documentation/Audit/LISTING.md)
+- [Consolidated audit artifacts](Documentation/Audit/)
 
 ## License
 

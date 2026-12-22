@@ -9,7 +9,6 @@
 
 # Fichiers temporaires du projet
 /temp/*
-!/temp/LISTING.md
 
 # Archives compressées et sauvegardes locales
 *.zip

@@ -229,7 +229,7 @@ sources Lean, cinq fichiers techniques et méthodologie inchangés ; pause avant
 ## Actualisation du miroir public — état 183
 L'état scientifique 182c, clôturé en 183, est le nouvel état destiné à la
 publication ordinaire à la suite du commit 169. Les huit pièces du rapport
-promu sont copiées intégralement dans [Audit](Audit/LISTING.md) avec contrôle
+promu sont copiées intégralement dans [Audit](Audit/) avec contrôle
 des empreintes ; les archives, caches et journaux locaux restent exclus.
 Aucun nouveau développement ou build n'est engagé lors de la publication.
 IX.J non engagée. Le commit de publication doit être vérifié contre main
