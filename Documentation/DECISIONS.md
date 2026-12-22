@@ -322,3 +322,7 @@ Approbation explicite de l’utilisateur : « J’approuve P3 ». Phase 5 achev�
 ## Autorisation de publication — Mission020
 
 Le 22 décembre 2026, l’utilisateur autorise explicitement la publication du lot 192 : « J’autorise la publication ». Périmètre approuvé : 26 fichiers. Phases 6.1 et 6.2 acquises ; phase 6.3 autorisée sur origin/main, sans push forcé.
+
+## Publication effective — Lot 192
+
+22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.

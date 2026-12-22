@@ -1,8 +1,8 @@
-# Reprise — Mission020 — IX.K.2 certifiée ; P3 acquise
+# Reprise — Mission020 — IX.K.2 publiée
 
 ## Situation actuelle
 
-Lot 192, Mission020, IX.K.2 : P1 et P2 acquises ; intégration officielle et certification réussies. 20/20 objectifs couverts. P3 acquise le 22 décembre 2026. Publication autorisée le 22 décembre 2026.
+Lot 192, Mission020, IX.K.2 : P1 et P2 acquises ; intégration officielle et certification réussies. 20/20 objectifs couverts. P3 acquise le 22 décembre 2026. Publication effective le 22 décembre 2026.
 
 238 déclarations expérimentales préservées : 215 conservations nominatives, 17 renommages, 6 substitutions ; 8 déclarations supplémentaires. Sept nouveaux modules, 240 déclarations intégrées, dont 215 publiques et 25 privées. Correspondances patrimoniales 238/238 ; couverture explicite de certification 240/240.
 
@@ -18,7 +18,7 @@ Référence publiée : lot 191, Mission019, IX.K.1, 21/21 objectifs. Commit scie
 
 Résolutions Mission020 : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale générale différée à IX.L.2. E3 : parité des degrés indexés, non parcours eulérien global. B27 : preuve consolidée, ponts explicitement traités.
 
-Ne pas répéter la certification sans motif probatoire. P3 acquise : poursuivre la phase 6 dans la même conversation ; autorisation explicite avant publication, aucun push forcé, vérifier la concordance locale et distante.
+Ne pas répéter la certification sans motif probatoire. Phase 6 achevée ; publication et concordance acquises. Ne pas répéter la certification sans motif probatoire.
 
 ## Mission et autorité
 Formaliser en Lean/Mathlib les théories pertinentes pour les rectangles pavables par des carrés deux à deux différents ; bibliothèque générale, pas seulement énumération. Lire la mission originale et les directives dans [METHODOLOGIE.md](METHODOLOGIE.md), qui priment sur toute synthèse. L’utilisateur garantit et supervise le projet ; choix scientifiques substantiels et conventions soumis à son accord ; autonomie technique ordinaire, devoir de critique et signalement des erreurs. Voir [DECISIONS](Documentation/DECISIONS.md).
@@ -50,3 +50,7 @@ VI : reconstruction électrique et géométrique indexée, sans bijection géné
 - IX.J.4 : Burton–Pemantle, matrices Z, Y = CZ et P = DZD, projections et espaces, preuve polynomiale multivariée, mineurs principaux, identité entière uniforme, prescriptions mixtes, conséquences structurelles et six certificats exacts. Portées H7, J5, J7 et K7 précisées dans l’étude 190 ; certification acquise, P3 acquise.
 
 Navigation : [THEOREMES](THEOREMES.md), [DEFINITIONS](DEFINITIONS.md), [BIBLIOGRAPHIE](BIBLIOGRAPHIE.md), [état de référence](Documentation/ETAT-REFERENCE.md), [reprise historique 159](Documentation/REPRISE-159.md).
+
+## Publication effective — Lot 192
+
+22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.

@@ -320,3 +320,7 @@ eeca106082954e0c481e6b3bbe60e0967b120677bab2bcf5e18c1750097784da  Graphes/Signed
 6948181b8c72e142838a5eef7ded2cd0abc28c871f3fcc5b36ca97ac184bfaf5  Graphes/GraphicLatticeIndecomposability.lean
 981a52d96788ffa95dde21471d91b20662740c1f681f987f0c4930678b0f645d  Certification/GraphicLatticeExamples.lean
 ```
+
+## Publication effective — Lot 192
+
+22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.

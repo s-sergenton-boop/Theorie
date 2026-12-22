@@ -137,3 +137,7 @@ Justificatif : temp/mission020-differences-historiques.txt.
 ## Approbation définitive P3
 
 P3 acquise le 22 décembre 2026. Rapport définitif approuvé intégralement par l’utilisateur, y compris les décisions techniques et les réserves qualifiées. Phase 5 achevée. Publication autorisée le 22 décembre 2026.
+
+## Publication effective — Lot 192
+
+22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.

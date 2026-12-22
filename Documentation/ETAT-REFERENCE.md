@@ -356,3 +356,7 @@ Voir le [bilan 192](BILANS/BILAN-192.md) et le [registre 192](ETUDES/ETUDE-192-I
 ## Conservation historique vérifiée
 
 6595/6595 constantes historiques conservées ; zéro disparition, modification de type normalisé, de corps normalisé ou d’axiomes. 343 constantes nouvelles distinctes. Deux changements d’attribution d’origine qualifiés, sans divergence.
+
+## Publication effective — Lot 192
+
+22 décembre 2026. Commit scientifique 08d47be17458d0eda6009b70abde209f44902540. Push sans forçage réussi ; concordance HEAD local, origin/main et HEAD distant vérifiée par la commande 098, statut 0. Sept sources certifiées intactes. Phase 6 achevée. IX.K.3, IX.K.4 et IX.L non engagées.
