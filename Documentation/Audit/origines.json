@@ -263,6 +263,36 @@
    true
   ]
  },
+ "Theorie.Reseaux.Network.edgeCriticalEquiv.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.GroupesCritiques.CriticalMarkedDuality",
+   "Reseaux.GroupesCritiques.Jacobian"
+  ],
+  "owner": "Reseaux.GroupesCritiques.CriticalMarkedDuality",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.Network.polarClass.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Reseaux.GroupesCritiques.JacobianPolar",
+   "Reseaux.GroupesCritiques.SmithCoordinates"
+  ],
+  "owner": "Reseaux.GroupesCritiques.SmithCoordinates",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.Network.reducedIncidence.eq_1": {
   "bodies": [
    true,
@@ -370,6 +400,51 @@
   "owner": "Reseaux.GroupesCritiques.CriticalEdgeClasses",
   "types": [
    true,
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.indexedDegree.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Certification.GraphicLatticeExamples",
+   "Matroides.GraphicMatroidConnectivity"
+  ],
+  "owner": "Certification.GraphicLatticeExamples",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.restrictedDegree.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Certification.GraphicLatticeExamples",
+   "Matroides.GraphicMatroidConnectivity"
+  ],
+  "owner": "Certification.GraphicLatticeExamples",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Reseaux.whitneyIdentify.congr_simp": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Graphes.WhitneyCircuits",
+   "Graphes.WhitneyTwoIsomorphism"
+  ],
+  "owner": "Graphes.WhitneyCircuits",
+  "types": [
    true,
    true
   ]

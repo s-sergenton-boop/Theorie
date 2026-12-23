@@ -237,3 +237,7 @@ Lot 194 publié (df36a151dd90be672b4a93b1fef633fd56cfae7d), IX.K clôturée : 77
 ## Mission023 — Intégration du futur lot 195
 
 IX.L.1 : A1–A6 et B1–B7 ; certificat I1. Les 14 objectifs sont intégrés et compilés. Sept modules dans la nouvelle bibliothèque Matroides et un certificat dans Certification. Compléments génériques, correspondances graphiques, connexité, séparations et non-unicité graphique. Programme scientifique approuvé inchangé. Certification officielle consolidée réussie ; P3 approuvée ; publication autorisée le 23 décembre 2026. Aucun engagement des missions suivantes.
+
+## Mission024 — Intégration partielle d’IX.L.2 et certificat I2
+
+Lot 196 en préparation, 23 décembre 2026. C1–C6, D1–D2 et I2 : 9/9 objectifs intégrés et compilés. Couverture cumulée d’IX.L : 23/60, dont 13/13 pour IX.L.1, 8/14 pour IX.L.2 et 2/5 certificats. Sens direct de la 2-isomorphie de Whitney, caractérisation des cocircuits non séparants et reconstruction d’incidence sous les hypothèses établies. D3–D8, IX.L.3–4 et les autres certificats restent différés. Certification officielle réussie le 23 décembre 2026 ; P3 approuvée et publication autorisée le 23 décembre 2026. Aucun lancement de mission suivante ni autorisation de publication implicite.

@@ -28,7 +28,9 @@ The general drawing-to-map correspondence, unrestricted reconstruction, classifi
 
 The graphic matroid of an indexed network is constructed using the native Mathlib matroid interface. The development establishes correspondences for independence, bases, ranks, circuits, cocircuits, isomorphisms, duality and minors. It also treats matroid components, connected restrictions, graphic blocks and connectivity separations, with explicit finiteness hypotheses. A four-vertex path and a four-vertex star certify that isomorphic graphic matroids need not determine isomorphic graphs.
 
-The most recent developments establish intrinsic dual lattices and discriminant groups, their nondegenerate symmetric bilinear pairings, and canonical identifications with critical groups under the appropriate connectivity hypotheses. The cycle and cut discriminant pairings are opposite under their common quotient identification, while incidence duality exchanges the corresponding discriminant structures isometrically. These results extend the earlier metric and structural study of integral graphic lattices.
+Elementary Whitney transformations preserve graphic matroids. Whitney two-isomorphism is formalized with an explicit edge correspondence, and its matroid invariance is established. For finite loopless networks with 3-connected simple support, nonseparating cocircuits characterize vertex stars, enabling reconstruction of vertex incidence from a graphic matroid isomorphism. An explicit Whitney twist produces nonisomorphic simple supports with isomorphic graphic matroids. The general converse of Whitney two-isomorphism remains open in this formalization.
+
+Earlier developments establish intrinsic dual lattices and discriminant groups, their nondegenerate symmetric bilinear pairings, and canonical identifications with critical groups under the appropriate connectivity hypotheses. The cycle and cut discriminant pairings are opposite under their common quotient identification, while incidence duality exchanges the corresponding discriminant structures isometrically. These results extend the earlier metric and structural study of integral graphic lattices.
 
 See the [scientific synthesis](THEOREMES.md) for the scope of these results and the remaining questions.
 
@@ -50,7 +52,7 @@ The intrinsic graph Jacobian is defined through degree-zero divisors modulo prin
 
 ## Formal verification
 
-The latest consolidated scientific verification, dated December 23, 2026, covers 435 Lean modules and 7,655 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
+The latest consolidated scientific verification, dated December 23, 2026, covers 444 Lean modules and 7,923 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
 The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 

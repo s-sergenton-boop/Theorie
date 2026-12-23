@@ -42,7 +42,7 @@ Les dénombrements géométriques des composantes et croisements établissent no
 
 Les cartes combinatoires utilisent les demi-arêtes E×Bool, le renversement α, la rotation σ et les faces σ∘α. La dualité combinatoire est involutive dans le cadre formalisé. Sous étiquetage exact des deux réalisations, la dualité d’incidence équivaut à la connexité de la carte et à une caractéristique d’Euler égale à 2. Ce critère ne démontre ni réalisation sur une surface ni correspondance générale entre dessins et cartes.
 
-Les représentations finies des rotations, leurs étiquetages et distances permettent des comparaisons complètes dans leur périmètre. L’unicité des rotations reste conditionnelle. Un même réseau de trois arêtes parallèles admet des cartes de caractéristiques d’Euler différentes, 2 et 0. Les théorèmes généraux de Whitney et Mac Lane restent différés.
+Les représentations finies des rotations, leurs étiquetages et distances permettent des comparaisons complètes dans leur périmètre. L’unicité des rotations reste conditionnelle. Un même réseau de trois arêtes parallèles admet des cartes de caractéristiques d’Euler différentes, 2 et 0. Les théorèmes généraux de Whitney relatifs aux plongements et celui de Mac Lane restent différés.
 
 ### T10 — Reconstruction
 
@@ -94,7 +94,19 @@ Les composantes matroïdales, les restrictions connexes maximales, les décompos
 
 La fonction de connexité λ est symétrique et sous-modulaire dans le domaine de rang fini approprié. Les séparations matroïdales sont reliées aux partitions séparatrices de circuits et aux séparations graphiques sous les hypothèses établies. Les correspondances historiques F4–F6 sont retrouvées dans leurs domaines respectifs.
 
-Le chemin et l’étoile à quatre sommets fournissent deux graphes non isomorphes dont les matroïdes graphiques sont isomorphes. Ce certificat ne constitue pas le théorème général de 2-isomorphie de Whitney, qui reste à établir.
+Le chemin et l’étoile à quatre sommets fournissent deux graphes non isomorphes dont les matroïdes graphiques sont isomorphes. Ce premier certificat est complété par un retournement explicite de Whitney.
+
+### Transformations de Whitney et reconstruction d’incidence
+
+La suppression des sommets isolés, l’identification de sommets appartenant à des composantes distinctes, la scission inverse et la torsion de Whitney à deux contacts distincts préservent les circuits et le matroïde graphique. Les transports de circulations entières établissent notamment la conservation des forêts et des circuits lors de la torsion.
+
+La relation générale de 2-isomorphie est intrinsèque et indépendante de l’égalité matroïdale. Elle admet les isomorphismes graphiques, les transports par équivalence des sommets et des arêtes et les changements d’orientation de référence. Elle est réflexive, symétrique et compatible avec la composition des correspondances d’arêtes. Elle implique l’isomorphisme des matroïdes graphiques par la correspondance prescrite.
+
+Pour les réseaux finis sans boucle dont le support simple est 3-connexe, les cocircuits non séparants sont exactement les étoiles de sommets. Un isomorphisme des matroïdes graphiques induit alors une bijection des sommets compatible avec les incidences non orientées des arêtes.
+
+Le certificat I2 utilise deux copies d’un cycle à cinq sommets muni d’une corde. Les recollements direct et croisé sont 2-isomorphes au sens de la relation générale, mais leurs supports simples ne sont pas isomorphes : leurs degrés maximaux valent respectivement six et cinq.
+
+Périmètre acquis : C1–C6, D1–D2 et I2. La réciproque générale du théorème de 2-isomorphie et les objectifs D3–D8 ne sont pas établis dans ce lot.
 
 ## 7. Réseaux pondérés et mineurs quelconques
 

@@ -79,6 +79,13 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - HasNoCircuitSeparatingPartition : absence de partition non triviale séparant les circuits, avec cas vide explicite. Identification avec la connexité du matroïde graphique désormais établie.
 - Le traitement des ponts ne peut reposer sur la seule absence de sommets pendants.
 
+## Transformations de Whitney et reconstruction
+
+- La 2-isomorphie de Whitney est définie par les transformations graphiques élémentaires et leur clôture équivalente, avec une correspondance explicite des arêtes. Les représentants finis permettent le transport entre univers sans imposer une identification des types de sommets.
+- Les transformations comprennent la suppression des sommets isolés, les identifications entre composantes distinctes, les scissions inverses, les torsions à deux contacts distincts, les réindexations de sommets et les changements d’orientation de référence.
+- Un cocircuit non séparant est un cocircuit dont la suppression laisse un matroïde connexe au sens de la connexité par circuits. Une étoile de sommet est l’ensemble des arêtes indexées incidentes à ce sommet.
+- La reconstruction d’incidence non orientée est distinguée de la reconstruction d’une orientation de référence et de la reconstruction géométrique.
+
 ## Réseaux duaux et discriminants
 
 - Le réseau dual intrinsèque est défini dans l’espace réel engendré par le réseau entier, et non dans tout l’espace ambiant.
