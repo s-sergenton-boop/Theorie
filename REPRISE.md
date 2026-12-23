@@ -2,29 +2,31 @@
 
 ## Situation scientifique et opérationnelle
 
+Mission023 — IX.L.1 et I1 : 14/14 objectifs intégrés et compilés. Huit nouveaux modules, aucune modification Lean historique. Architecture Matroides approuvée et réalisée. Sélection historique conservée intégralement : 4040/4040 ; sélection nouvelle : 181 ; total : 4221. Verrou technique actualisé et validé. Certification consolidée réussie ; P3 approuvée. Publication autorisée, non encore effectuée.
+
 Mission022 — IX.K.4 et certificat M7 : intégration achevée le 22 décembre 2026. 18/18 objectifs J1–J5, K1–K7, L1–L5 et M7 ; 158/158 correspondances expérimentales justifiées ; 156 nouvelles déclarations distinctes, dont 139 publiques et 17 privées. Sept nouveaux modules, quatre modules historiques adaptés. Compilation incrémentale sans avertissement. Certification consolidée officielle réussie.
 
-Référence scientifique approuvée : lot 194, Mission022. Référence publiée antérieure : lot 193, commit 76e58d1870ec34f70baf4e8d52237505bc9d140d. Publication du lot 194 explicitement autorisée le 22 décembre 2026.
+Référence scientifique approuvée et publiée : lot 194, Mission022, commit df36a151dd90be672b4a93b1fef633fd56cfae7d. Publication confirmée sur GitHub et par l’utilisateur.
 
 IX.K.4 : Jacobien intrinsèque, monodromie parfaite sous connexité, inverses réduit et généralisés rationnels, compatibilité avec les discriminants des coupures et des cycles, transferts, ordres et indices polaires, dualité d’incidence. Triangle M7 : cardinal et ordre trois, monodromie 2/3 modulo ℤ. Convention μ = b_N = −b_Λ. Les acquis discriminants de IX.K.3 sont maintenus.
 
-IX.K.1–3 : patrimoine à conserver intégralement. Arbitrages antérieurs à conserver : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale générale différée à IX.L.2 ; E3 concerne la parité des degrés indexés, non un parcours eulérien global ; B27 traite explicitement les ponts.
+IX.K.1–3 : patrimoine à conserver intégralement. Arbitrages antérieurs à conserver : E6 distingue minimum des coupures non vides et connectivité par arêtes ; F1 distingue réseau nul et facteurs indécomposables non nuls ; F6 traite les partitions séparatrices de circuits, identification matroïdale réalisée par Mission023 ; E3 concerne la parité des degrés indexés, non un parcours eulérien global ; B27 traite explicitement les ponts.
 
-IX.K : 77/77 objectifs intégrés, clôture officielle attendue. IX.L non engagée. Le [programme scientifique approuvé](Documentation/PROGRAMME-IX-I-L.md) et l’[étude IX.K](Documentation/ETUDES/ETUDE-191-IX-K.md) définissent le cadre prévisionnel, sans autorisation automatique de nouvelles implantations. T15 et T16 demeurent des objectifs à long terme ; T16 ne se réduit pas à une énumération algorithmique.
+IX.K : 77/77 objectifs intégrés, certifiés et publiés ; orientation clôturée. IX.L : [étude 195](Documentation/ETUDES/ETUDE-195-IX-L.md), programme de 60 objectifs A–I approuvé le 23 décembre 2026 ; 13 IX.L.1, 14 IX.L.2, 14 IX.L.3, 14 IX.L.4 et 5 certificats. Résultats attendus distincts des acquis. Mission023 intégrée et certifiée sur IX.L.1 et I1 ; aucune mission suivante engagée. T15 et T16 demeurent des objectifs à long terme ; T16 ne se réduit pas à une énumération algorithmique.
 
 Sources de suivi : [bilan 194](Documentation/BILANS/BILAN-194.md), [registre 194](Documentation/ETUDES/ETUDE-194-INTEGRATION.md), [bilan 193](Documentation/BILANS/BILAN-193.md), [registre historique 193](Documentation/ETUDES/ETUDE-193-INTEGRATION.md).
 
 ## Référence certificative
 
-Dernier contrôle officiel 134b : 22 décembre 2026, 20:03:29 UTC. 427 modules, 4023 jobs Lake, 4040 déclarations de la sélection historique, 7412 constantes distinctes inspectées. Aucun avertissement, axiome non usuel, anomalie ou divergence. 26 signalements d’origine et 59 redondances d’importation.
+Dernier contrôle officiel 134b : 23 décembre 2026, 07:34:02 UTC. 435 modules, 4036 jobs Lake, 4221 déclarations sélectionnées, 7655 constantes distinctes inspectées. Aucun avertissement, axiome non usuel, anomalie ou divergence. 28 signalements d’origine et 63 redondances d’importation, qualifiés.
 
-Rapport local : `temp/controle134-aabrb2vr/rapport.json`.
+Rapport local : `temp/controle134-sdpkloib/rapport.json`.
 
-SHA-256 : `8dd43954dd1eb6cc6a68a896307fe561354e15e166a62389137748bd383361d0`.
+SHA-256 : `83b8188e70804d048f207dd28b87745d4488befce872f5357824fab98119d731`.
 
-Agrégat des sources certifiées : `eefec3b9a802f00a2fd54d99d330cd1efd2d15bf9d18712e942c49788072e8f7`.
+Agrégat des sources certifiées : `cdbd46ba89e1a04b5b6dad94035f31e5e45fbe79acce61dd1bd8a2e1e7b3ceab`.
 
-Conservation historique : 7190/7190 constantes présentes, 222 constantes supplémentaires, aucune disparition ni modification de signature, type, nature ou axiomes. Deux déplacements de module et quatre variations de corps de preuves qualifiés. Couverture nominative 156/156, dont 139 publiques et 17 privées. Réserve technique L5 levée. Voir le registre 194.
+Conservation historique : 7412/7412 constantes intactes, 243 constantes supplémentaires. Aucune disparition ni modification historique de signature, type, nature, corps ou axiomes. Deux signalements supplémentaires d’origine sans divergence ; quatre imports redondants explicites conservés.
 
 Le pointeur `temp/dernier-controle.json` identifie le rapport officiel. Les empreintes de ses pièces ont été vérifiées. L’outil officiel `Outils/theorie.py` propose les fonctions controle, etat, chercher, imports et diff. La fonction etat contrôle les empreintes sans relancer Lean.
 
@@ -44,7 +46,7 @@ Distinguer les validations conceptuelle, mathématique et formelle. Consulter la
 - Mode Instantané ; aucun basculement volontaire vers un raisonnement supérieur sans accord formel préalable. Commandes locales sous Bash ; Python explicitement autorisé le 22 décembre 2026 pendant Mission021, utilisé pour les outils officiels et les traitements documentaires ciblés ; ni Codex, ni Work. LeanStream et LeanBridge abandonnés.
 - Commandes numérotées sur une seule ligne, retour par `2>&1 | iconv -f UTF-8 -t UTF-16LE | clip.exe`. Vérifier les statuts réels ; interrompre les opérations dépendantes en cas d’échec ; utiliser grep et find plutôt que rg.
 - Lean 4.33.1 ; Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Aucun changement de version ni lake update sans accord. Préserver les dépendances partagées et le cache persistant `.lake/build`.
-- Architecture : Fondations, Graphes, Reseaux, Pavages, Interfaces, Constructions, Exemples, Certification. Correspondances historiques dans `Outils/Architecture161.json`. Ne pas relancer Migration161.py.
+- Architecture : Fondations, Graphes, Matroides, Reseaux, Pavages, Interfaces, Constructions, Exemples, Certification. Correspondances historiques dans `Outils/Architecture161.json`. Ne pas relancer Migration161.py.
 - `Verifier.sh` : compilation incrémentale par défaut ; --audit compilation et audit ; --check contrôle sans compilation ; --full reconstruction du cache local ; --clean suppression du cache local uniquement. Axiomes autorisés : propext, Classical.choice, Quot.sound.
 - Regrouper les opérations compatibles ; compilation séquentielle lorsque justifiée, LEAN_NUM_THREADS=1 ; respecter les accords 116 et 125. Ne pas confondre compilation ciblée et audit global.
 - Préserver les rapports, pointeurs et journaux utiles dans temp/ ; ne supprimer que les fichiers connus et devenus inutiles.
@@ -61,4 +63,4 @@ Distinguer les validations conceptuelle, mathématique et formelle. Consulter la
 
 Architecture documentaire approuvée le 22 décembre 2026 et mise en œuvre sans nouveau lot scientifique. Les documents actifs remplissent les fonctions définies dans METHODOLOGIE.md. Les documents retirés sont conservés dans les archives locales et dans l’historique Git. La provenance des décisions figure dans [DECISIONS.md](Documentation/DECISIONS.md). La publication des modifications documentaires locales nécessite une autorisation explicite de l’utilisateur.
 
-Mission022 : P1, P2 et P3 acquises ; publication du lot 194 explicitement autorisée le 22 décembre 2026. Après confirmation de la concordance distante, IX.K officiellement close (77/77 objectifs). Attendre les instructions de l’utilisateur. IX.L non engagée.
+Lot documentaire 195 : étude IX.L conservée avec les lectures effectives et réserves, sans modification de METHODOLOGIE.md. Pas de LISTING à recréer. Référence scientifique 194 inchangée. Mission023 intégrée et certifiée localement ; P3 approuvée. Publication en préparation.

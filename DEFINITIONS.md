@@ -62,13 +62,21 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - Les réseaux entiers de cycles et de coupures sont le noyau de l’incidence entière et l’image de sa transposée. Distinguer leur réalisation euclidienne, leur espace réel engendré et leur réseau intrinsèque dans cet espace.
 - Les covolumes intrinsèques sont distincts des déterminants calculés dans des coordonnées ambiantes non orthonormées ; les identifications requièrent les résultats métriques appropriés.
 
+### Conventions matroïdales
+
+- Les matroïdes utilisent la structure native de Mathlib et son support propre. La finitude du support ne se confond pas avec celle du type ambiant.
+- Le rang naturel est obtenu à partir du rang étendu dans le domaine de rang fini. La conversion en entier naturel ne doit pas être interprétée comme un rang infini.
+- Pour X inclus dans le support E, λ(X) = r(X) + r(E ∖ X) − r(E). Les séparations sont formulées pour les matroïdes finis, avec les conditions de cardinal et de rang appropriées. Une séparation exacte impose une égalité de connexité.
+- Les composantes matroïdales sont définies sur le support par égalité ou appartenance à un circuit commun. Les blocs graphiques sont distingués des composantes connexes de sommets ; les boucles et les ponts donnent des blocs singleton.
+- La connexité matroïdale, la connexité graphique, la non-séparabilité et la connexité par sommets sont des notions distinctes, reliées par des théorèmes sous hypothèses explicites.
+
 ## Circuits, cocircuits et cas dégénérés
 
 - IsMinimumNonemptyCutCard : minimum des cardinaux des coupures non vides. IsEdgeConnectivity : minimum sur les partitions non triviales des sommets ; existence pour deux sommets distincts, valeur zéro en cas de non-connexité, coïncidence avec le minimum précédent sous connexité.
 - HasEvenIndexedDegrees : parité des degrés indexés, boucles comptées deux fois ; aucune affirmation de parcours eulérien global.
 - IsBipartite : bipartition respectant toutes les arêtes indexées, équivalente à celle du support simple avec absence de boucles.
 - IsOrthogonallyIndecomposable : absence de décomposition orthogonale en deux facteurs non nuls ; le réseau nul satisfait cette définition, mais ne constitue pas un facteur indécomposable non nul.
-- HasNoCircuitSeparatingPartition : absence de partition non triviale séparant les circuits, avec cas vide explicite. Identification matroïdale générale différée.
+- HasNoCircuitSeparatingPartition : absence de partition non triviale séparant les circuits, avec cas vide explicite. Identification avec la connexité du matroïde graphique désormais établie.
 - Le traitement des ponts ne peut reposer sur la seule absence de sommets pendants.
 
 ## Réseaux duaux et discriminants

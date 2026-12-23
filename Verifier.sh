@@ -43,7 +43,7 @@ trap 'rm -f -- "$LOG" "$AUDIT" "$AUDLOG"' EXIT
 start=$SECONDS
 if lake --keep-toolchain --no-ansi build >"$LOG" 2>&1; then
   # Lake can replay old info messages; omit the verbose axioms here.
-  grep -Ei '(^.*warning:|^.*error:|Build completed|Built (Fondations|Graphes|Reseaux|Pavages|Interfaces|Constructions|Exemples|Certification))' "$LOG" || true
+  grep -Ei '(^.*warning:|^.*error:|Build completed|Built (Fondations|Graphes|Matroides|Reseaux|Pavages|Interfaces|Constructions|Exemples|Certification))' "$LOG" || true
   echo "LAKE_BUILD=OK ($((SECONDS-start))s)"
 else
   tail -n 100 "$LOG"

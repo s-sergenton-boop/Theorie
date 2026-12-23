@@ -86,6 +86,16 @@ Les rangs d’incidence restreinte définissent les indépendances graphiques. L
 
 Les opérations de suppression et contraction, les relations de rang et de nullité, les polynômes générateurs et les identités de suppression-contraction du polynôme de Tutte sont établis dans le cadre graphique formalisé. Les spécialisations dénombrantes requièrent leurs hypothèses propres. La théorie générale des matroïdes ne doit pas être déduite des seuls résultats graphiques.
 
+### Matroïdes natifs, connexité et séparations
+
+Le matroïde graphique natif de Mathlib associé à un réseau indexé retrouve les indépendances, bases, rangs, circuits et cocircuits historiques. Les correspondances avec les isomorphismes, la dualité, les boucles, les coloops, les suppressions, les contractions et les mineurs sont établies. Le transport des suppressions, contractions et mineurs par équivalence est également établi pour les matroïdes généraux.
+
+Les composantes matroïdales, les restrictions connexes maximales, les décompositions directes et leur correspondance avec les blocs graphiques sont formalisées. Pour un réseau sans boucle ni sommet isolé, comportant au moins trois sommets, la connexité du matroïde graphique équivaut à la 2-connexité du support simple.
+
+La fonction de connexité λ est symétrique et sous-modulaire dans le domaine de rang fini approprié. Les séparations matroïdales sont reliées aux partitions séparatrices de circuits et aux séparations graphiques sous les hypothèses établies. Les correspondances historiques F4–F6 sont retrouvées dans leurs domaines respectifs.
+
+Le chemin et l’étoile à quatre sommets fournissent deux graphes non isomorphes dont les matroïdes graphiques sont isomorphes. Ce certificat ne constitue pas le théorème général de 2-isomorphie de Whitney, qui reste à établir.
+
 ## 7. Réseaux pondérés et mineurs quelconques
 
 Le laplacien pondéré L_c=A diag(c) Aᵀ étend les identités énergétiques, les résultats de Dirichlet, Thomson, réciprocité et réponse frontière. Les interprétations physiques et les comparaisons de résistance requièrent notamment les conditions de positivité et de connexité pertinentes.
@@ -120,7 +130,7 @@ Les circuits et cocircuits signés sont caractérisés dans le cadre des réseau
 
 Le minimum des coupures non vides et la connectivité par arêtes sont distincts en général et coïncident sous les hypothèses appropriées de connexité. La parité des degrés indexés ne constitue pas un théorème de parcours eulérien global. La bipartition doit respecter toutes les arêtes, y compris les boucles.
 
-Le réseau nul est orthogonalement indécomposable selon la définition retenue, mais ne constitue pas un facteur non nul. Pour un réseau connexe sans boucle, la non-séparabilité équivaut à l’indécomposabilité du réseau entier des coupures (F4). Avec absence supplémentaire de sommets pendants, elle équivaut aussi à celle du réseau entier des cycles (F5) et à l’absence de partition séparatrice de circuits (F6). L’identification matroïdale générale reste différée. L’absence de sommets pendants ne suffit pas à exclure les ponts.
+Le réseau nul est orthogonalement indécomposable selon la définition retenue, mais ne constitue pas un facteur non nul. Pour un réseau connexe sans boucle, la non-séparabilité équivaut à l’indécomposabilité du réseau entier des coupures (F4). Avec absence supplémentaire de sommets pendants, elle équivaut aussi à celle du réseau entier des cycles (F5) et à l’absence de partition séparatrice de circuits (F6). L’identification avec la connexité du matroïde graphique est désormais établie. L’absence de sommets pendants ne suffit pas à exclure les ponts.
 
 ### Réseaux duaux et groupes discriminants
 

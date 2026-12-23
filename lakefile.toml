@@ -1,6 +1,6 @@
 name = "theorie"
 version = "0.1.0"
-defaultTargets = ["Fondations", "Graphes", "Reseaux", "Pavages", "Interfaces", "Constructions", "Exemples", "Certification"]
+defaultTargets = ["Fondations", "Graphes", "Matroides", "Reseaux", "Pavages", "Interfaces", "Constructions", "Exemples", "Certification"]
 
 [[require]]
 name = "mathlib"
@@ -39,3 +39,7 @@ globs = ["Exemples.+"]
 name = "Certification"
 globs = ["Certification.+"]
 
+
+[[lean_lib]]
+name = "Matroides"
+globs = ["Matroides.+"]

@@ -229,3 +229,11 @@ P3 approuvée et publication du lot 193 explicitement autorisée le 22 décembre
 IX.K.4 : 17 objectifs J–L et certificat M7 intégrés et compilés, soit 18/18 objectifs. Sept nouveaux modules, quatre modules historiques adaptés, 158/158 correspondances expérimentales justifiées et 156 nouvelles déclarations distinctes, dont 139 publiques et 17 privées.
 
 Couverture du programme IX.K : Mission019, 21 objectifs ; Mission020, 20 ; Mission021, 18 ; Mission022, 18. Total : 77/77 objectifs intégrés. Certification consolidée officielle réussie ; P3 approuvée et publication du lot 194 explicitement autorisée le 22 décembre 2026. IX.L non engagée. Programme scientifique approuvé inchangé.
+
+## Clôture d'IX.K et étude 195 d'IX.L
+
+Lot 194 publié (df36a151dd90be672b4a93b1fef633fd56cfae7d), IX.K clôturée : 77/77 objectifs. IX.L : [étude 195](ETUDES/ETUDE-195-IX-L.md), 60 objectifs scientifiques A–I approuvés le 23 décembre 2026 (13 IX.L.1 ; 14 IX.L.2 ; 14 IX.L.3 ; 14 IX.L.4 ; 5 certificats). Maintien de l'ordre des quatre étapes ; conséquences graphiques et cographiques du résultat de Su–Wagner retenues sans formalisation générale des matroïdes réguliers. Les objectifs sont attendus, non certifiés. Aucun lancement de mission ni de production Lean ; attendre instructions. La référence scientifique demeure 194.
+
+## Mission023 — Intégration du futur lot 195
+
+IX.L.1 : A1–A6 et B1–B7 ; certificat I1. Les 14 objectifs sont intégrés et compilés. Sept modules dans la nouvelle bibliothèque Matroides et un certificat dans Certification. Compléments génériques, correspondances graphiques, connexité, séparations et non-unicité graphique. Programme scientifique approuvé inchangé. Certification officielle consolidée réussie ; P3 approuvée ; publication autorisée le 23 décembre 2026. Aucun engagement des missions suivantes.

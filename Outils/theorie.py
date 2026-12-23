@@ -5,7 +5,7 @@ from pathlib import Path as P
 ROOT=P(__file__).resolve().parents[1]
 os.chdir(ROOT)
 os.environ.update(LEAN_NUM_THREADS='1',GIT_OPTIONAL_LOCKS='0')
-dirs=['Fondations', 'Graphes', 'Reseaux', 'Pavages', 'Interfaces', 'Constructions', 'Exemples', 'Certification']
+dirs=['Fondations', 'Graphes', 'Matroides', 'Reseaux', 'Pavages', 'Interfaces', 'Constructions', 'Exemples', 'Certification']
 technical=list(map(P,['lakefile.toml','lake-manifest.json','lean-toolchain','Verifier.sh','.gitignore']))
 allowed={'propext','Classical.choice','Quot.sound'}
 latest=P('temp/dernier-controle.json')
@@ -29,7 +29,7 @@ def state():
         outils=group([P('Outils/theorie.py'),P('Outils/Inspection.lean.in'),P('Outils/Architecture161.json'),P('Outils/Migration161.py')]),
         documents=group(p for d in ['.',*dirs,'Outils','Documentation'] for p in (P(d).rglob('*.md') if d!='.' else P(d).glob('*.md'))))
 def locked():
-    require(group(technical)=='df5ed5108ea04178c044b2fcb8ce2445834170162df93872b6e67cf021a58d68','configuration ou Verifier.sh différent du verrou 161')
+    require(group(technical)=='a52fdc1356b92e518354da75dac5feeb2ab9855850c0d2a774fe0b1b003af3c2','configuration ou Verifier.sh différent du verrou 161')
     libs={}
     base=P('.lake/packages')
     for pkg in load('lake-manifest.json')['packages']:
@@ -49,6 +49,11 @@ def selected(files):
         prefixes=set(re.findall(r'^namespace (Theorie\.\w+)(?:\s|$)',src,re.M))
         prefix='Theorie.'+inverse[m].split('.')[0] if m in inverse else (next(iter(prefixes)) if len(prefixes)==1 else None)
         for n in re.findall(r'^#print axioms\s+([^\s]+)\s*$',p.read_text(),re.M):
+            if n.startswith("_root_."):
+                qualified=n[len("_root_."):]
+                require("." in qualified and all(qualified.split(".")), "Qualification absolue invalide : "+m+" "+n)
+                names.add(qualified)
+                continue
             require(n.startswith('Theorie.') or prefix is not None,'Namespace audit ambigu : '+m+' '+n)
             names.add(n if n.startswith('Theorie.') else prefix+'.'+n)
     return names

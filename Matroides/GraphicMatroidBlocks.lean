@@ -1,0 +1,396 @@
+import Matroides.GraphicMatroidConnectivity
+
+/-! # Graphic blocks and matroid components -/
+
+namespace Theorie.Reseaux
+open Theorie.Matroides
+
+open scoped Matroid
+
+section GraphicBlocks
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
+
+theorem Network.graphicMatroid_component_singleton_iff (G : Network V E)
+    (e : G.graphicMatroid.E) :
+    matroidComponent G.graphicMatroid e = {e} ↔
+      G.tail e.val = G.head e.val ∨
+        ¬ (G.restrictEdges (Finset.univ.erase e.val)).Reaches
+          (G.tail e.val) (G.head e.val) := by
+  rw [matroidComponent_eq_singleton_iff, G.graphicMatroid_isLoop_iff,
+    G.graphicMatroid_isColoop_iff]
+
+noncomputable def Network.incidentSubnetwork (G : Network V E)
+    (S : Finset E) : Network (↥(incidentVerticesFinset G S)) (↥S) where
+  tail e := ⟨G.tail e.val, (mem_incidentVerticesFinset G S _).mpr
+    ⟨e.val, e.property, Or.inl rfl⟩⟩
+  head e := ⟨G.head e.val, (mem_incidentVerticesFinset G S _).mpr
+    ⟨e.val, e.property, Or.inr rfl⟩⟩
+
+omit [Fintype E] [DecidableEq E] in
+theorem Network.incidentSubnetwork_tail (G : Network V E)
+    (S : Finset E) (e : ↥S) :
+    ((G.incidentSubnetwork S).tail e).val = G.tail e.val := rfl
+
+omit [Fintype E] [DecidableEq E] in
+theorem Network.incidentSubnetwork_head (G : Network V E)
+    (S : Finset E) (e : ↥S) :
+    ((G.incidentSubnetwork S).head e).val = G.head e.val := rfl
+
+omit [Fintype E] [DecidableEq E] in
+theorem Network.incidentSubnetwork_every_vertex_incident (G : Network V E)
+    (S : Finset E) (v : ↥(incidentVerticesFinset G S)) :
+    ∃ e : ↥S, (G.incidentSubnetwork S).tail e = v ∨
+      (G.incidentSubnetwork S).head e = v := by
+  obtain ⟨e, he, ht | hh⟩ := (mem_incidentVerticesFinset G S v.val).mp v.property
+  · exact ⟨⟨e, he⟩, Or.inl (Subtype.ext ht)⟩
+  · exact ⟨⟨e, he⟩, Or.inr (Subtype.ext hh)⟩
+
+#print axioms Network.graphicMatroid_component_singleton_iff
+#print axioms Network.incidentSubnetwork
+#print axioms Network.incidentSubnetwork_tail
+#print axioms Network.incidentSubnetwork_head
+#print axioms Network.incidentSubnetwork_every_vertex_incident
+
+end GraphicBlocks
+
+section VertexEmbedding
+variable {U V E : Type*}
+
+theorem network_adj_iff_of_vertexEmbedding
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (a b : U) :
+    H.Adj a b ↔ G.Adj (i a) (i b) := by
+  have hs (x y : U) : H.Step x y ↔ G.Step (i x) (i y) := by
+    constructor
+    · rintro ⟨e, he₁, he₂⟩
+      exact ⟨e, (ht e).symm.trans (congrArg i he₁),
+        (hh e).symm.trans (congrArg i he₂)⟩
+    · rintro ⟨e, he₁, he₂⟩
+      exact ⟨e, i.injective ((ht e).trans he₁),
+        i.injective ((hh e).trans he₂)⟩
+  exact or_congr (hs a b) (hs b a)
+
+theorem network_reaches_iff_of_vertexEmbedding
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (a b : U) :
+    H.Reaches a b ↔ G.Reaches (i a) (i b) := by
+  constructor
+  · intro h
+    induction h with
+    | refl => exact Relation.ReflTransGen.refl
+    | tail _ hs ih =>
+      exact ih.tail ((network_adj_iff_of_vertexEmbedding H G i ht hh _ _).mp hs)
+  · intro h
+    have liftPath : ∀ {v : V}, G.Reaches (i a) v →
+        ∃ u : U, i u = v ∧ H.Reaches a u := by
+      intro v hv
+      induction hv with
+      | refl => exact ⟨a, rfl, Relation.ReflTransGen.refl⟩
+      | tail _ hs ih =>
+        obtain ⟨u, hu, hr⟩ := ih
+        rcases hs with ⟨e, he₁, he₂⟩ | ⟨e, he₁, he₂⟩
+        · have he : H.tail e = u := i.injective ((ht e).trans (he₁.trans hu.symm))
+          exact ⟨H.head e, (hh e).trans he₂,
+            hr.tail (Or.inl ⟨e, he, rfl⟩)⟩
+        · have he : H.head e = u := i.injective ((hh e).trans (he₂.trans hu.symm))
+          exact ⟨H.tail e, (ht e).trans he₁,
+            hr.tail (Or.inr ⟨e, rfl, he⟩)⟩
+    obtain ⟨u, hu, hr⟩ := liftPath h
+    have he : u = b := i.injective hu
+    exact he ▸ hr
+
+#print axioms network_adj_iff_of_vertexEmbedding
+#print axioms network_reaches_iff_of_vertexEmbedding
+
+end VertexEmbedding
+
+section VertexEmbeddingForests
+variable {U V E : Type*} [DecidableEq E]
+
+theorem network_forest_iff_of_vertexEmbedding
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (S : Finset E) :
+    H.IsEdgeForest S ↔ G.IsEdgeForest S := by
+  have hr (e : E) :
+      (H.restrictEdges (S.erase e)).Reaches (H.tail e) (H.head e) ↔
+        (G.restrictEdges (S.erase e)).Reaches (G.tail e) (G.head e) := by
+    have h := network_reaches_iff_of_vertexEmbedding
+      (H.restrictEdges (S.erase e)) (G.restrictEdges (S.erase e)) i
+      (fun f => ht f.val) (fun f => hh f.val) (H.tail e) (H.head e)
+    simpa only [ht e, hh e] using h
+  unfold Network.IsEdgeForest
+  constructor
+  · intro h e he hreach
+    exact h e he ((hr e).mpr hreach)
+  · intro h e he hreach
+    exact h e he ((hr e).mp hreach)
+
+theorem network_circuit_iff_of_vertexEmbedding
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (C : Finset E) :
+    IsCircuit H C ↔ IsCircuit G C := by
+  unfold IsCircuit
+  constructor
+  · rintro ⟨hn, hm⟩
+    refine ⟨fun h => hn ((network_forest_iff_of_vertexEmbedding H G i ht hh C).mpr h), ?_⟩
+    intro S hS
+    exact (network_forest_iff_of_vertexEmbedding H G i ht hh S).mp (hm S hS)
+  · rintro ⟨hn, hm⟩
+    refine ⟨fun h => hn ((network_forest_iff_of_vertexEmbedding H G i ht hh C).mp h), ?_⟩
+    intro S hS
+    exact (network_forest_iff_of_vertexEmbedding H G i ht hh S).mpr (hm S hS)
+
+theorem network_independent_iff_of_vertexEmbedding [Fintype U] [Fintype V]
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (S : Finset E) :
+    H.IsEdgeIndependent S ↔ G.IsEdgeIndependent S := by
+  rw [H.isEdgeIndependent_iff_forest, G.isEdgeIndependent_iff_forest]
+  exact network_forest_iff_of_vertexEmbedding H G i ht hh S
+
+#print axioms network_forest_iff_of_vertexEmbedding
+#print axioms network_circuit_iff_of_vertexEmbedding
+#print axioms network_independent_iff_of_vertexEmbedding
+
+end VertexEmbeddingForests
+
+section IncidentMatroid
+variable {U V E : Type*} [Fintype U] [Fintype V] [Fintype E] [DecidableEq E]
+
+theorem network_graphicMatroid_eq_of_vertexEmbedding
+    (H : Network U E) (G : Network V E) (i : U ↪ V)
+    (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) :
+    H.graphicMatroid = G.graphicMatroid := by
+  apply Matroid.ext_indep
+  · simp
+  intro I _
+  rw [H.graphicMatroid_indep_set_iff, G.graphicMatroid_indep_set_iff]
+  exact network_independent_iff_of_vertexEmbedding H G i ht hh I.toFinite.toFinset
+
+omit [Fintype U] [Fintype E] in
+theorem Network.incidentSubnetwork_graphicMatroid (G : Network V E)
+    (S : Finset E) :
+    (G.incidentSubnetwork S).graphicMatroid = (G.restrictEdges S).graphicMatroid := by
+  classical
+  exact network_graphicMatroid_eq_of_vertexEmbedding
+    (G.incidentSubnetwork S) (G.restrictEdges S)
+    (Function.Embedding.subtype _) (fun _ => rfl) (fun _ => rfl)
+
+omit [Fintype U] in
+theorem Network.restrictEdges_graphicMatroid_map (G : Network V E)
+    (S : Finset E) :
+    (G.restrictEdges S).graphicMatroid.mapEmbedding (Function.Embedding.subtype _) =
+      G.graphicMatroid ↾ (S : Set E) := by
+  classical
+  apply Matroid.ext_indep
+  · simp
+  intro I hI
+  have hIS : I ⊆ (S : Set E) := by
+    simpa using hI
+  rw [Matroid.mapEmbedding_indep_iff, Matroid.restrict_indep_iff]
+  let J : Set ↥S := Set.preimage Subtype.val I
+  let T : Finset ↥S := J.toFinite.toFinset
+  have hT : (T : Set ↥S) = J := Set.Finite.coe_toFinset _
+  have hJI : Set.image Subtype.val J = I := by
+    ext e
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact hx
+    · intro he
+      exact ⟨⟨e, hIS he⟩, he, rfl⟩
+  have hset : (↑(T.image Subtype.val) : Set E) = I := by
+    rw [Finset.coe_image, hT, hJI]
+  have hind : (G.restrictEdges S).graphicMatroid.Indep J ↔ G.graphicMatroid.Indep I := by
+    rw [← hT, ← hset, Network.graphicMatroid_indep_iff, Network.graphicMatroid_indep_iff]
+    unfold Network.IsEdgeIndependent
+    rw [G.edgeRank_restrictEdges S T, Finset.card_image_of_injective T Subtype.val_injective]
+  constructor
+  · intro h
+    exact ⟨hind.mp h.1, hIS⟩
+  · intro h
+    refine ⟨hind.mpr h.1, ?_⟩
+    intro e he
+    exact ⟨⟨e, hIS he⟩, rfl⟩
+
+#print axioms network_graphicMatroid_eq_of_vertexEmbedding
+#print axioms Network.incidentSubnetwork_graphicMatroid
+#print axioms Network.restrictEdges_graphicMatroid_map
+
+end IncidentMatroid
+
+section GraphicRestrictionConnectedness
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
+
+theorem Network.incidentSubnetwork_connected_iff_restrict
+    (G : Network V E) (S : Finset E) :
+    MatroidCircuitConnected (G.incidentSubnetwork S).graphicMatroid ↔
+      MatroidCircuitConnected (G.graphicMatroid ↾ (S : Set E)) := by
+  rw [G.incidentSubnetwork_graphicMatroid]
+  rw [← G.restrictEdges_graphicMatroid_map S]
+  exact (matroid_mapEmbedding_connected_iff _ _).symm
+
+#print axioms Network.incidentSubnetwork_connected_iff_restrict
+
+end GraphicRestrictionConnectedness
+
+
+section GraphicBlocks
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
+
+omit [Fintype E] in
+def Network.IsGraphicBlockCandidate (G : Network V E) (S : Finset E) : Prop :=
+  S.Nonempty ∧ (S.card = 1 ∨
+    ∃ hl : ∀ e : ↥S, (G.incidentSubnetwork S).tail e ≠ (G.incidentSubnetwork S).head e,
+      (∀ u v, (G.incidentSubnetwork S).Reaches u v) ∧
+        IsNonseparable (G.incidentSubnetwork S) hl)
+
+omit [Fintype E] in
+def Network.IsGraphicBlock (G : Network V E) (S : Finset E) : Prop :=
+  G.IsGraphicBlockCandidate S ∧
+    ∀ T : Finset E, S ⊆ T → G.IsGraphicBlockCandidate T → T = S
+
+theorem Network.isGraphicBlockCandidate_iff_restrict_connected
+    (G : Network V E) (S : Finset E) :
+    G.IsGraphicBlockCandidate S ↔
+      S.Nonempty ∧ MatroidCircuitConnected (G.graphicMatroid ↾ (S : Set E)) := by
+  classical
+  rw [← G.incidentSubnetwork_connected_iff_restrict S]
+  let H := G.incidentSubnetwork S
+  constructor
+  · rintro ⟨hne, hs | ⟨hl, hc, hn⟩⟩
+    · refine ⟨hne, ?_⟩
+      obtain ⟨e, he⟩ := Finset.card_eq_one.mp hs
+      apply matroidCircuitConnected_of_subsingleton
+      constructor
+      intro a b
+      apply Subtype.ext
+      apply Subtype.ext
+      have ha := a.val.property
+      have hb := b.val.property
+      have hsub : S ⊆ ({e} : Finset E) := he.le
+      have hae := Finset.mem_singleton.mp (hsub ha)
+      have hbe := Finset.mem_singleton.mp (hsub hb)
+      exact hae.trans hbe.symm
+    · exact ⟨hne, H.graphicMatroid_connected_of_nonseparable hl hc hn⟩
+  · rintro ⟨hne, hm⟩
+    refine ⟨hne, ?_⟩
+    by_cases hs : S.card = 1
+    · exact Or.inl hs
+    · right
+      have hcard : 1 < S.card := by
+        have hp := Finset.card_pos.mpr hne
+        omega
+      obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp hcard
+      have he : ∃ a b : ↥S, a ≠ b :=
+        ⟨⟨a, ha⟩, ⟨b, hb⟩, fun h => hab (congrArg Subtype.val h)⟩
+      have hl := (H.loopless_bridgeless_of_graphicMatroid_connected hm he).1
+      have hi := G.incidentSubnetwork_every_vertex_incident S
+      exact ⟨hl, H.reaches_all_of_graphicMatroid_connected hi hm,
+        H.nonseparable_of_graphicMatroid_connected hl hi he hm⟩
+
+#print axioms Network.IsGraphicBlockCandidate
+#print axioms Network.IsGraphicBlock
+#print axioms Network.isGraphicBlockCandidate_iff_restrict_connected
+
+end GraphicBlocks
+
+section GraphicBlockIdentification
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
+
+theorem Network.isGraphicBlock_iff_maximalConnectedRestriction
+    (G : Network V E) (S : Finset E) :
+    G.IsGraphicBlock S ↔
+      IsMaximalConnectedRestriction G.graphicMatroid (S : Set E) := by
+  classical
+  constructor
+  · rintro ⟨hs, hmax⟩
+    obtain ⟨hne, hc⟩ := (G.isGraphicBlockCandidate_iff_restrict_connected S).mp hs
+    refine ⟨by simpa using hne, by simp, hc, ?_⟩
+    intro T hST _ hT
+    let U := T.toFinite.toFinset
+    have hU : (U : Set E) = T := by simp [U]
+    have hSU : S ⊆ U := by
+      intro e he
+      have ht := hST he
+      simpa [U] using ht
+    have hu : G.IsGraphicBlockCandidate U := by
+      apply (G.isGraphicBlockCandidate_iff_restrict_connected U).mpr
+      refine ⟨hne.mono hSU, ?_⟩
+      rw [hU]
+      exact hT
+    have heq := hmax U hSU hu
+    exact hU.symm.trans (congrArg (fun X : Finset E => (X : Set E)) heq)
+  · rintro ⟨hne, _, hc, hmax⟩
+    refine ⟨(G.isGraphicBlockCandidate_iff_restrict_connected S).mpr
+      ⟨by simpa using hne, hc⟩, ?_⟩
+    intro T hST hT
+    have ht := (G.isGraphicBlockCandidate_iff_restrict_connected T).mp hT
+    have hsub : (S : Set E) ⊆ (T : Set E) := hST
+    have heq := hmax (T : Set E) hsub (by simp) ht.2
+    exact Finset.coe_injective heq
+
+theorem Network.isGraphicBlock_iff_componentSupport
+    (G : Network V E) (S : Finset E) :
+    G.IsGraphicBlock S ↔
+      ∃ e : G.graphicMatroid.E, (S : Set E) = matroidComponentSupport G.graphicMatroid e := by
+  rw [G.isGraphicBlock_iff_maximalConnectedRestriction]
+  exact isMaximalConnectedRestriction_iff_componentSupport _ _
+
+theorem Network.isGraphicBlock_singleton_iff (G : Network V E) (e : E) :
+    G.IsGraphicBlock {e} ↔ G.tail e = G.head e ∨
+      ¬ (G.restrictEdges (Finset.univ.erase e)).Reaches (G.tail e) (G.head e) := by
+  classical
+  let x : G.graphicMatroid.E := ⟨e, by simp⟩
+  have hx : matroidComponentSupport G.graphicMatroid x = ({e} : Set E) ↔
+      matroidComponent G.graphicMatroid x = {x} := by
+    constructor
+    · intro h
+      ext y
+      constructor
+      · intro hy
+        have hyS : y.val ∈ matroidComponentSupport G.graphicMatroid x := ⟨y, hy, rfl⟩
+        rw [h] at hyS
+        exact Set.mem_singleton_iff.mpr (Subtype.ext (Set.mem_singleton_iff.mp hyS))
+      · intro hy
+        have heq := Set.mem_singleton_iff.mp hy
+        subst y
+        exact mem_matroidComponent_self _ _
+    · intro h
+      unfold matroidComponentSupport
+      rw [h]
+      simp [x]
+  rw [← G.graphicMatroid_component_singleton_iff x, ← hx]
+  rw [G.isGraphicBlock_iff_componentSupport]
+  constructor
+  · rintro ⟨y, hy⟩
+    have hym : y.val ∈ matroidComponentSupport G.graphicMatroid y :=
+      (mem_matroidComponentSupport_iff _ y y).mpr (Or.inl rfl)
+    rw [← hy] at hym
+    have hey : y = x := Subtype.ext (by simpa using hym)
+    subst y
+    simpa using hy.symm
+  · intro h
+    exact ⟨x, by simpa using h.symm⟩
+
+theorem network_graphicBlock_iff_of_vertexEmbedding
+    {U : Type*} [Fintype U] (H : Network U E) (G : Network V E)
+    (i : U ↪ V) (ht : ∀ e, i (H.tail e) = G.tail e)
+    (hh : ∀ e, i (H.head e) = G.head e) (S : Finset E) :
+    H.IsGraphicBlock S ↔ G.IsGraphicBlock S := by
+  rw [H.isGraphicBlock_iff_maximalConnectedRestriction,
+    G.isGraphicBlock_iff_maximalConnectedRestriction,
+    network_graphicMatroid_eq_of_vertexEmbedding H G i ht hh]
+
+#print axioms Network.isGraphicBlock_iff_maximalConnectedRestriction
+#print axioms Network.isGraphicBlock_iff_componentSupport
+#print axioms Network.isGraphicBlock_singleton_iff
+#print axioms network_graphicBlock_iff_of_vertexEmbedding
+
+end GraphicBlockIdentification
+
+end Theorie.Reseaux

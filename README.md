@@ -26,6 +26,8 @@ The general drawing-to-map correspondence, unrestricted reconstruction, classifi
 
 ## Latest scientific developments
 
+The graphic matroid of an indexed network is constructed using the native Mathlib matroid interface. The development establishes correspondences for independence, bases, ranks, circuits, cocircuits, isomorphisms, duality and minors. It also treats matroid components, connected restrictions, graphic blocks and connectivity separations, with explicit finiteness hypotheses. A four-vertex path and a four-vertex star certify that isomorphic graphic matroids need not determine isomorphic graphs.
+
 The most recent developments establish intrinsic dual lattices and discriminant groups, their nondegenerate symmetric bilinear pairings, and canonical identifications with critical groups under the appropriate connectivity hypotheses. The cycle and cut discriminant pairings are opposite under their common quotient identification, while incidence duality exchanges the corresponding discriminant structures isometrically. These results extend the earlier metric and structural study of integral graphic lattices.
 
 See the [scientific synthesis](THEOREMES.md) for the scope of these results and the remaining questions.
@@ -38,6 +40,7 @@ The intrinsic graph Jacobian is defined through degree-zero divisors modulo prin
 |---|---|
 | `Fondations` | Mathematical foundations |
 | `Graphes` | Graph theory and matroid structures |
+| `Matroides` | General matroid theory and graphic matroid correspondences |
 | `Reseaux` | Electrical networks and arithmetic invariants |
 | `Pavages` | Geometry and mathematics of square tilings |
 | `Interfaces` | Connections between mathematical structures |
@@ -47,7 +50,7 @@ The intrinsic graph Jacobian is defined through degree-zero divisors modulo prin
 
 ## Formal verification
 
-The latest consolidated scientific verification, dated December 22, 2026, covers 427 Lean modules and 7,412 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
+The latest consolidated scientific verification, dated December 23, 2026, covers 435 Lean modules and 7,655 distinct inspected constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
 The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 
