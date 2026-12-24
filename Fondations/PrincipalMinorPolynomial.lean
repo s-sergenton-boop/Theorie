@@ -33,9 +33,8 @@ theorem det_transferPolynomial_eq_sum_monomial (M : Matrix E E R) :
 
 /-- I2. Exact multivariate coefficient of the transfer determinant. -/
 theorem coeff_det_transferPolynomial (M : Matrix E E R) (A : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (1 + Matrix.diagonal MvPolynomial.X *
-        M.map (MvPolynomial.C : R →+* MvPolynomial E R)).det =
+    (1 + Matrix.diagonal MvPolynomial.X *
+      M.map (MvPolynomial.C : R →+* MvPolynomial E R)).det.coeff (edgeSetExponent A) =
       transferPrincipalMinor M A := by
   classical
   rw [det_transferPolynomial_eq_sum_monomial, MvPolynomial.coeff_sum]

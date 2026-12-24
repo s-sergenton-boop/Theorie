@@ -12,11 +12,11 @@ theorem nat_adj_comm (v w : V) :
     H.adjMatrix ℕ v w = H.adjMatrix ℕ w v := by
   rw [SimpleGraph.adjMatrix_apply, SimpleGraph.adjMatrix_apply]
   by_cases h : H.Adj v w
-  · rw [if_pos h, if_pos ((H.adj_comm v w).mp h)]
-  rw [if_neg h, if_neg (fun hw => h ((H.adj_comm w v).mp hw))]
+  · rw [ite_eq_left h, ite_eq_left ((H.adj_comm v w).mp h)]
+  rw [ite_eq_right h, ite_eq_right (fun hw => h ((H.adj_comm w v).mp hw))]
 
 theorem nat_adj_self (v : V) : H.adjMatrix ℕ v v = 0 := by
-  rw [SimpleGraph.adjMatrix_apply, if_neg (H.loopless.irrefl v)]
+  rw [SimpleGraph.adjMatrix_apply, ite_eq_right (H.loopless.irrefl v)]
 
 variable [Fintype V]
 
@@ -72,7 +72,7 @@ theorem four_interior_edge_sum (a b : V) (hab : a ≠ b)
   have row := degree_eq_four_interior H a b hab (by omega) (by omega)
     x y z w hs hxy hxz hxw hyz hyw hzw
   have ab : H.adjMatrix ℕ a b = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg hn]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right hn]
   have ra := (row a).symm.trans ha
   have rb := (row b).symm.trans hb
   have rx := (row x).symm.trans (hd x (by rw [hs]; simp))

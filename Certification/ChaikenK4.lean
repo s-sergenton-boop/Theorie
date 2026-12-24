@@ -400,8 +400,7 @@ theorem chaikenK4_laplacian_crossEntries {R : Type*} [CommRing R]
   have h32 := Ne.symm h23
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     rw [Network.weightedLaplacian_apply, Fin.sum_univ_six] <;>
-    norm_num [Network.incidence, chaikenK4Network, h01, h02, h03, h12, h13, h23, h10, h20, h30, h21, h31, h32] <;>
-    simp [Matrix.cons_val, h01, h02, h03, h12, h13, h23, h10, h20, h30, h21, h31, h32]
+    norm_num [Network.incidence, chaikenK4Network, h01, h02, h03, h12, h13, h23, h10, h20, h30, h21, h31, h32]
 
 #print axioms chaikenK4_laplacian_crossEntries
 

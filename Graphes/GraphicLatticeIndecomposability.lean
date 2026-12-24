@@ -515,7 +515,7 @@ theorem exists_circuit_of_degree_except_one [Fintype E] [DecidableEq E] (G : Net
         apply Finset.sum_congr rfl
         intro v hv
         simp [(Finset.mem_erase.mp hv).1]
-      rw [hc, if_pos rfl, Finset.card_erase_of_mem hb] at he
+      rw [hc, ite_eq_left rfl, Finset.card_erase_of_mem hb] at he
       have hp := Finset.card_pos.mpr ⟨b, hb⟩
       omega
     · have he : (∑ v ∈ U, if v = b then (1 : ℕ) else 2) = U.card * 2 := by

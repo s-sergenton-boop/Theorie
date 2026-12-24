@@ -432,7 +432,7 @@ theorem signedCut_exists_conformal_bond (G : Network V E) (S : Set V)
   have hall : ∀ n, P n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro A hn ha
       by_cases hb : IsBond G (G.cutEdges A)
       · exact ⟨A, hb, fun e => Or.inr rfl⟩
@@ -583,10 +583,10 @@ omit [Fintype V] in theorem D3_exists_normalized_circulation (G : Network V E)
   let z : E → ℤ := fun f => if hf : f ∈ C.erase e then j ⟨f, hf⟩ else 0
   have hz : ∀ f ∉ C.erase e, z f = 0 := by
     intro f hf
-    exact dif_neg hf
+    exact dite_eq_right hf
   have hres : (fun f : ↥(C.erase e) => z f.val) = j := by
     funext f
-    exact dif_pos f.property
+    exact dite_eq_left f.property
   have hdiv := G.incidence_mulVec_restrict_of_support (C.erase e) z hz
   rw [hres, hj] at hdiv
   refine ⟨Pi.single (M := fun _ : E => ℤ) e 1 - z, ?_, ?_, ?_⟩
@@ -595,7 +595,7 @@ omit [Fintype V] in theorem D3_exists_normalized_circulation (G : Network V E)
     rw [Matrix.mulVec_sub, ← hdiv, Matrix.mulVec_single_one]
     funext v
     by_cases ht : G.tail e = v <;> by_cases hh : G.head e = v <;>
-      simp [Matrix.col, Network.incidence, ht, hh]
+      simp [Matrix.col, Function.swap, Network.incidence, ht, hh]
   · change Pi.single (M := fun _ : E => ℤ) e 1 e - z e = 1
     rw [hz e (Finset.notMem_erase e C)]
     simp
@@ -889,7 +889,7 @@ theorem intCycle_exists_conformal_circuit (G : Network V E)
   have hall : ∀ n, P n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro y hy hym hyn
       obtain ⟨C, hC, hs⟩ := intCycle_exists_circuit_support_subset G y hym hyn
       have hsub : C ⊆ integralSupport y := fun e he => (mem_integralSupport y e).mpr (hs e he)

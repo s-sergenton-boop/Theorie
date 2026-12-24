@@ -53,12 +53,12 @@ theorem Tiling.horizontal_cover {W H : ℝ} {n : ℕ} (T : Tiling W H n)
       ⟨lt_of_le_of_ne hi.2.2.1 (Ne.symm (hr i).1),
         lt_of_le_of_ne hi.2.2.2 (hr i).2⟩
     refine ⟨i, ?_⟩
-    simpa only [horizontalClosed, if_pos ha, Set.mem_Icc] using
+    simpa only [horizontalClosed, ite_eq_left ha, Set.mem_Icc] using
       (And.intro hi.1 hi.2.1)
   · rintro ⟨i, hi⟩
     by_cases ha : T.HorizontalActive h i
     · have hx : (T.tile i).x ≤ x ∧ x ≤ (T.tile i).x + (T.tile i).side := by
-        simpa only [horizontalClosed, if_pos ha, Set.mem_Icc] using hi
+        simpa only [horizontalClosed, ite_eq_left ha, Set.mem_Icc] using hi
       have hp : (x, h) ∈ (T.tile i).carrier :=
         ⟨hx.1, hx.2, ha.1.le, ha.2.le⟩
       have hb := T.tile_subset i hp
@@ -76,9 +76,9 @@ theorem Tiling.horizontal_open_pairwise {W H : ℝ} {n : ℕ}
   by_cases hai : T.HorizontalActive h i
   · by_cases haj : T.HorizontalActive h j
     · have hxi : (T.tile i).x < x ∧ x < (T.tile i).x + (T.tile i).side := by
-        simpa only [horizontalOpen, if_pos hai, Set.mem_Ioo] using hi
+        simpa only [horizontalOpen, ite_eq_left hai, Set.mem_Ioo] using hi
       have hxj : (T.tile j).x < x ∧ x < (T.tile j).x + (T.tile j).side := by
-        simpa only [horizontalOpen, if_pos haj, Set.mem_Ioo] using hj
+        simpa only [horizontalOpen, ite_eq_left haj, Set.mem_Ioo] using hj
       have hpi : (x, h) ∈ (T.tile i).interior := ⟨hxi.1, hxi.2, hai.1, hai.2⟩
       have hpj : (x, h) ∈ (T.tile j).interior := ⟨hxj.1, hxj.2, haj.1, haj.2⟩
       exact Set.disjoint_left.mp (T.interiors_disjoint i j hij) hpi hpj
@@ -93,8 +93,8 @@ theorem Tiling.horizontal_open_subset_closed {W H : ℝ} {n : ℕ}
   by_cases ha : T.HorizontalActive h i
   · intro x hx
     have hx' : (T.tile i).x < x ∧ x < (T.tile i).x + (T.tile i).side := by
-      simpa only [horizontalOpen, if_pos ha, Set.mem_Ioo] using hx
-    simpa only [horizontalClosed, if_pos ha, Set.mem_Icc] using
+      simpa only [horizontalOpen, ite_eq_left ha, Set.mem_Ioo] using hx
+    simpa only [horizontalClosed, ite_eq_left ha, Set.mem_Icc] using
       (And.intro hx'.1.le hx'.2.le)
   · simp [horizontalOpen, horizontalClosed, ha]
 
@@ -104,7 +104,7 @@ theorem Tiling.horizontal_open_measurable {W H : ℝ} {n : ℕ}
     MeasurableSet (T.horizontalOpen h i) := by
   classical
   by_cases ha : T.HorizontalActive h i
-  · simpa only [horizontalOpen, if_pos ha] using
+  · simpa only [horizontalOpen, ite_eq_left ha] using
       (measurableSet_Ioo : MeasurableSet (Set.Ioo (T.tile i).x ((T.tile i).x + (T.tile i).side)))
   · simp [horizontalOpen, ha]
 
@@ -113,7 +113,7 @@ theorem Tiling.horizontal_length_nonneg {W H : ℝ} {n : ℕ}
     (T : Tiling W H n) (h : ℝ) (i : Fin n) : 0 ≤ T.horizontalLength h i := by
   classical
   by_cases ha : T.HorizontalActive h i
-  · simpa only [horizontalLength, if_pos ha] using (T.tile i).side_pos.le
+  · simpa only [horizontalLength, ite_eq_left ha] using (T.tile i).side_pos.le
   · simp [horizontalLength, ha]
 
 /-- The measure of a closed section interval equals its length. -/
@@ -123,7 +123,7 @@ theorem Tiling.horizontal_volume_closed {W H : ℝ} {n : ℕ}
   classical
   by_cases ha : T.HorizontalActive h i
   · have hx : (T.tile i).x + (T.tile i).side - (T.tile i).x = (T.tile i).side := by ring
-    simp only [horizontalClosed, horizontalLength, if_pos ha, Real.volume_Icc, hx]
+    simp only [horizontalClosed, horizontalLength, ite_eq_left ha, Real.volume_Icc, hx]
   · simp [horizontalClosed, horizontalLength, ha]
 
 /-- The measure of an open section interval equals its length. -/
@@ -133,7 +133,7 @@ theorem Tiling.horizontal_volume_open {W H : ℝ} {n : ℕ}
   classical
   by_cases ha : T.HorizontalActive h i
   · have hx : (T.tile i).x + (T.tile i).side - (T.tile i).x = (T.tile i).side := by ring
-    simp only [horizontalOpen, horizontalLength, if_pos ha, Real.volume_Ioo, hx]
+    simp only [horizontalOpen, horizontalLength, ite_eq_left ha, Real.volume_Ioo, hx]
   · simp [horizontalOpen, horizontalLength, ha]
 
 /-- The sum of the sides of tiles crossed at a regular height is the width. -/

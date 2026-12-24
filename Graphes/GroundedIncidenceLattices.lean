@@ -56,12 +56,12 @@ theorem Network.reducedIncidence_surjective (G : Network V E) (b : V)
     funext w
     have hw : w.val ≠ b := by simpa using w.property
     change (G.incidence ℤ *ᵥ j) w.val = (Pi.single v (1 : ℤ) : I → ℤ) w
-    simp only [hj,if_neg hw.symm,sub_zero]
+    simp only [hj,ite_eq_right hw.symm,sub_zero]
     by_cases h : v = w
     · subst w
       simp
     · have h' : v.val ≠ w.val := fun he => h (Subtype.ext he)
-      rw [if_neg h']
+      rw [ite_eq_right h']
       symm
       simp [Ne.symm h]
   choose j hj using h
@@ -71,11 +71,6 @@ theorem Network.reducedIncidence_surjective (G : Network V E) (b : V)
   simp only [map_sum,map_smul,hj]
   funext w
   simp [Finset.sum_apply, Pi.single_apply, mul_ite]
-  rw [Finset.sum_eq_single w]
-  · simp
-  · intro i _ hi
-    simp [Ne.symm hi]
-  · simp
 
 omit [DecidableEq V] in
 theorem Network.sum_incidence_mulVec_int (G : Network V E) (j : E → ℤ) :

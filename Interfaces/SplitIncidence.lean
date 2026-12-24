@@ -221,21 +221,21 @@ theorem germWeight_eq (a b x : ℝ) (hab : a < b) :
   · subst x
     have h1 : ¬ axisGerm a b a false := fun h => (lt_irrefl a) h.1
     have h2 : axisGerm a b a true := ⟨le_rfl, hab⟩
-    rw [germWeight, if_neg h1, if_pos h2, if_neg hab.ne, if_pos rfl]
+    rw [germWeight, ite_eq_right h1, ite_eq_left h2, ite_eq_right hab.ne, ite_eq_left rfl]
   · by_cases hb : x = b
     · subst x
       have h1 : axisGerm a b b false := ⟨hab, le_rfl⟩
       have h2 : ¬ axisGerm a b b true := fun h => (lt_irrefl b) h.2
-      rw [germWeight, if_pos h1, if_neg h2, if_pos rfl, if_neg ha]
+      rw [germWeight, ite_eq_left h1, ite_eq_right h2, ite_eq_left rfl, ite_eq_right ha]
     · by_cases h : a < x ∧ x < b
       · have h1 : axisGerm a b x false := ⟨h.1, h.2.le⟩
         have h2 : axisGerm a b x true := ⟨h.1.le, h.2⟩
-        simp only [germWeight, if_pos h1, if_pos h2, if_neg hb, if_neg ha, sub_self]
+        simp only [germWeight, ite_eq_left h1, ite_eq_left h2, ite_eq_right hb, ite_eq_right ha, sub_self]
       · have h1 : ¬ axisGerm a b x false :=
           fun hh => h ⟨hh.1, lt_of_le_of_ne hh.2 hb⟩
         have h2 : ¬ axisGerm a b x true :=
           fun hh => h ⟨lt_of_le_of_ne hh.1 (fun he => ha he.symm), hh.2⟩
-        rw [germWeight, if_neg h1, if_neg h2, if_neg hb, if_neg ha]
+        rw [germWeight, ite_eq_right h1, ite_eq_right h2, ite_eq_right hb, ite_eq_right ha]
 
 
 /-- The signed incidence product factors into two local interval weights. -/
@@ -418,7 +418,7 @@ theorem endpoint_of_germWeight_ne_zero (a b x : ℝ) (hab : a < b)
     (h : germWeight a b x ≠ 0) : x = a ∨ x = b := by
   by_contra hn
   apply h
-  simp only [germWeight_eq a b x hab, if_neg (not_or.mp hn).2, if_neg (not_or.mp hn).1, sub_self]
+  simp only [germWeight_eq a b x hab, ite_eq_right (not_or.mp hn).2, ite_eq_right (not_or.mp hn).1, sub_self]
 
 /-- Before completion the incidence product has only the four polar entries. -/
 theorem split_incidence_boundary (s : SplitComponent T) (c : HComponent T.transpose) :

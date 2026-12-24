@@ -243,7 +243,7 @@ theorem Network.graphicMatroid_contractEdge_indep_iff [DecidableEq V]
     rw [Matroid.contract_eq_delete_of_subset_loops (Set.singleton_subset_iff.mpr hm),
       Matroid.delete_indep_iff, and_iff_left hd, G.graphicMatroid_indep_iff]
     have hz : G.edgeRank ({e} : Finset E) = 0 :=
-    by rw [G.edgeRank_singleton, if_pos hl]
+    by rw [G.edgeRank_singleton, ite_eq_left hl]
     have hi : G.edgeRank (insert e (T.image Subtype.val)) = G.edgeRank (T.image Subtype.val) :=
     by
       apply (G.edgeRank_insert_eq_iff_reaches _ _).2
@@ -259,7 +259,7 @@ theorem Network.graphicMatroid_contractEdge_indep_iff [DecidableEq V]
     rw [hn.indep.contract_indep_iff, and_iff_right hd]
     rw [Set.union_singleton, ← Finset.coe_insert, G.graphicMatroid_indep_iff]
     have ho : G.edgeRank ({e} : Finset E) = 1 :=
-    by rw [G.edgeRank_singleton, if_neg hl]
+    by rw [G.edgeRank_singleton, ite_eq_right hl]
     rw [ho] at hr
     unfold Network.IsEdgeIndependent
     rw [← hr, hci]

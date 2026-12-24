@@ -129,12 +129,12 @@ end Examples
 private theorem M4_bridgeTriangles_degrees (v : Fin 6) :
     indexedDegree M4_bridgeTriangles v = ![(2 : ℤ), 2, 3, 3, 2, 2] v := by
   classical
-  fin_cases v <;> norm_num [indexedDegree, restrictedDegree, M4_bridgeTriangles, Fin.sum_univ_succ] <;> decide
+  fin_cases v <;> norm_num [indexedDegree, restrictedDegree, M4_bridgeTriangles, Fin.sum_univ_succ]
 
 private theorem M4_sharedVertexTriangles_degrees (v : Fin 5) :
     indexedDegree M4_sharedVertexTriangles v = ![(4 : ℤ), 2, 2, 2, 2] v := by
   classical
-  fin_cases v <;> norm_num [indexedDegree, restrictedDegree, M4_sharedVertexTriangles, Fin.sum_univ_succ] <;> decide
+  fin_cases v <;> norm_num [indexedDegree, restrictedDegree, M4_sharedVertexTriangles, Fin.sum_univ_succ]
 
 private theorem M4_bridgeTriangles_noPendant : NoPendantVertices M4_bridgeTriangles := by
   intro v
@@ -189,7 +189,7 @@ theorem M4_bridge_signedCut :
       Pi.single (M := fun _ : Fin 7 => ℤ) 6 1 := by
   classical
   funext e
-  fin_cases e <;> norm_num [signedCut, M4_bridgeTriangles, Pi.single, Function.update] <;> decide
+  fin_cases e <;> norm_num [signedCut, M4_bridgeTriangles, Pi.single, Function.update]
 
 theorem M4_bridge_coordinate_zero (x : Fin 7 → ℤ)
     (hx : x ∈ M4_bridgeTriangles.intCycleLattice) : x 6 = 0 := by

@@ -20,14 +20,14 @@ python3 - <<'PY'
 from pathlib import Path
 import json,subprocess
 root=Path.cwd(); manifest=json.loads((root/'lake-manifest.json').read_text())
-assert (root/'lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
+assert (root/'lean-toolchain').read_text().strip()=='leanprover/lean4:v4.37.1'
 assert manifest['packagesDir']=='.lake/packages'
 for pkg in manifest['packages']:
     path=root/'.lake/packages'/pkg['name']
     assert path.is_dir(), f'Dependance manquante : {path}'
     head=subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()
     assert head==pkg['rev'], f'Dependance modifiee : {path} ; arret avant Lake'
-assert next(x['rev'] for x in manifest['packages'] if x['name']=='mathlib')=='0df444a360eaa60ab8c11dca51a86af692955474'
+assert next(x['rev'] for x in manifest['packages'] if x['name']=='mathlib')=='58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf'
 assert (root/'.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean').is_file(), 'Cache Mathlib absent'
 PY
 lean --version

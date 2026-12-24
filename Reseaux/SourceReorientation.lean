@@ -16,7 +16,7 @@ theorem Network.pairSource_reorient
       (if m e then (-1 : ℝ) else 1) • pairSource ℝ (G.tail e) (G.head e) := by
   cases hm : m e
   · simp [Network.reorient, hm]
-  · simpa only [Network.reorient, hm, if_true, neg_one_smul] using
+  · simpa only [Network.reorient, hm, ite_true, neg_one_smul] using
       pairSource_reverse ℝ (G.tail e) (G.head e)
 
 end Theorie.Reseaux

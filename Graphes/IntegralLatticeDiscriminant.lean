@@ -116,7 +116,7 @@ theorem intrinsicDualBasis_repr_mulVec (p : Module.Basis ι ℤ L)
   have hx := (intrinsicRealBasis p).sum_repr x
   funext i
   conv_lhs => rw [← hx]
-  simp only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul,
+  simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply, smul_eq_mul,
     intrinsicDualBasis_repr_realBasis, intrinsicRealGram,
     Matrix.mulVec, dotProduct, Matrix.map_apply]
   apply Finset.sum_congr rfl
@@ -258,11 +258,11 @@ theorem intrinsicDualCoordinates_cast (p : Module.Basis ι ℤ L)
     (intrinsicDualCoordinates p x i : ℝ) =
       (intrinsicDualBasis p).repr x.val i := by
   rw [intrinsicDualBasis_repr]
-  change ((LinearMap.BilinForm.dualSubmoduleParing (innerₗ (euclideanSpan L))
+  change ((LinearMap.BilinForm.dualSubmodulePairing (innerₗ (euclideanSpan L))
     x (intrinsicBasisInLattice p i) : ℤ) : ℝ) = _
   simpa [intrinsicRealBasis, intrinsicIntegralBasis, Module.Basis.map_apply,
     intrinsicBasisInLattice] using
-    LinearMap.BilinForm.dualSubmoduleParing_spec (innerₗ (euclideanSpan L))
+    LinearMap.BilinForm.dualSubmodulePairing_spec (innerₗ (euclideanSpan L))
       x (intrinsicBasisInLattice p i)
 
 end DiscriminantCoordinates

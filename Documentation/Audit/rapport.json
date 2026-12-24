@@ -1,76 +1,76 @@
 {
- "dateUTC": "2026-12-23T17:50:28Z",
- "documents": "697c2606fb8ba6fecf6e7a921dd50ffefccbb868f5d5ffa5f0fbbf4801d88e2a",
- "folder": "/home/arttle/Theorie/temp/controle134-1cytst0v",
+ "dateUTC": "2026-12-24T08:05:47Z",
+ "documents": "3fd507d2aeac4900a8314a01728ed2b6979a1432918c506d964b80bd59092907",
+ "folder": "/home/arttle/Theorie/temp/controle134-v66akc06",
  "hashes": {
   "Controle.lean": "27aef94e0d73021cb6e7d92de165bd68ff364b2e163b541312732914b99579d2",
   "anomalies.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-  "couverture.json": "808ae07751e477560bea1a1904d8f526975b355b95dcae50725dfb1d5450de3e",
-  "depart.json": "e00d4c48f275b462320758f3c97fa0e4c710b1306cf0bde9fa52ee42d77f80a8",
+  "couverture.json": "a8efd5ab090edf53a504f4475f89e57bf4d52269902237d78001baf725e60b50",
+  "depart.json": "c161c7e52a6d041adf441580b01f24a2060f592caed1e65236c68ec3211bdb04",
   "ecarts.json": "7d885f4c234da82e9472b6aa558882334c8c4c315dd5459ace546a5b18b18a11",
-  "historique.log": "f54476eb83c0c3ff6e6ae3f5ef499200f4c3efab3cfce6cb3a7eac7e5228e8b4",
-  "imports.json": "7529ca46cbcf0fc22697c3b0743d9eaab6d0627ad097e5f121623115bfe25d83",
+  "historique.log": "1128e88333e8b3f325c625c745a559e4ba315901aa50d452ed8b4221c909d1de",
+  "imports.json": "fdbd78e4862494fad9dc3f0937905eca9f8caa2b3e1231ed5a73bf73bf9bf530",
   "index.tsv": "82e489c46304c9dea49974e923d6e405c824778ed42f10345c500115b876e34a",
-  "inspection.log": "b9f02fc1309d63eb40be5db9cc6b901c3aa8c8fa73bfd1898ef15e96eb8b78be",
-  "inventaire.jsonl": "08be210a1f634be865a1f2c22986f4b2596964cc08c6004c663c7000e912b5ec",
-  "mesures.jsonl": "a6614cc2a75d65b95801a62f2ae1bbc04b28eb03d46537a73f7a7838d093d41b",
-  "origines.json": "5e3f406ab9c994485966213baad1370ae73d291a3fc0b3092c237fafe900a691",
-  "temoin.log": "302d9ba281b69a772fed65ec4bd0ff8eaefe936d312cf05c9ca12e89a5368614",
-  "test-inspection.log": "943da4c07520afb4cfff537faf6858738fdd96dee5e716a3d3f8184737936997"
+  "inspection.log": "f5a08a301d452147809067de1f2fc733305943af293b9e8b9dc0f116bb189140",
+  "inventaire.jsonl": "0c93393b86e0a055d5cdff0f3c97a38fc0403f9ce401db4eaf1afe62a840e717",
+  "mesures.jsonl": "432f6ea7d69630fe71ace5b42b241b194d0263e9c551b18a79ed59f3e42f31ce",
+  "origines.json": "cb3e6778b6b56095dac5dd59cb06daa6feb4fa11589d869d4b699c3da6dd4fa3",
+  "temoin.log": "bd906924ab3b0a86a9fd90f23a3ec5a99e3562e912c36b6f3bd523f03424489a",
+  "test-inspection.log": "34fe01f5c3b4bb02d489623fcc40b0ff0d64f3886a35aa429b6ae2e8ec5f9c8c"
  },
  "historique": 4409,
  "inspection": {
-  "axiomsMs": 51,
+  "axiomsMs": 32,
   "differentBodies": 1,
-  "distinct": 7923,
-  "elapsedMs": 12351,
-  "end": 7961,
+  "distinct": 7943,
+  "elapsedMs": 10860,
+  "end": 7983,
   "external": 1,
-  "loaded": 6344,
-  "multiple": 28
+  "loaded": 6784,
+  "multiple": 30
  },
- "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
- "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+ "lake": "Lake version 5.0.0-src+6be762c (Lean version 4.37.1)",
+ "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
  "modules": 444,
- "outils": "eb31638b03a1c1d6d70b6fbc812d84d73d5631c2d80460a198364b4d55c38a36",
+ "outils": "01a671ffd5dca4727675e4fdb4d9d8e0626b50870848e22e3c55fd90f7b2b61d",
  "packages": {
   "Cli": [
-   "6130a47896ce867c6a4a55373441e59e565bad0f",
+   "34f029c3662d55f9d83b8231c636030769aaa555",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/Cli"
   ],
   "LeanSearchClient": [
-   "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+   "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/LeanSearchClient"
   ],
   "Qq": [
-   "92c15be17b7caf78c2ad767ec40f89052d908d81",
+   "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/Qq"
   ],
   "aesop": [
-   "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+   "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/aesop"
   ],
   "batteries": [
-   "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+   "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/batteries"
   ],
   "importGraph": [
-   "16f02aa7642864af59f1ff0e384a015994db9118",
+   "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/importGraph"
   ],
   "mathlib": [
-   "0df444a360eaa60ab8c11dca51a86af692955474",
+   "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/mathlib"
   ],
   "plausible": [
-   "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+   "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/plausible"
   ],
   "proofwidgets": [
-   "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+   "b73b2425e20b658d63cd5ae2ed30be6348834470",
    "/home/arttle/Mathlib/formal-conjectures/.lake/packages/proofwidgets"
   ]
  },
- "sources": "efbc8abc55ba4d6f40323fd1a7f694dc21ebb4f87148073bea141e8277947c64",
- "technique": "a52fdc1356b92e518354da75dac5feeb2ab9855850c0d2a774fe0b1b003af3c2"
+ "sources": "c73e2a0841624fab9d58e12efbc90b898b5b2a1390d16a0a78976c23e8659087",
+ "technique": "0d24a387f6d53dcd15939c2acebe4afb2f500baf130ac534ee1ae10878122227"
 }

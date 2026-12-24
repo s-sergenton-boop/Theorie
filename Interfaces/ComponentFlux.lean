@@ -51,7 +51,7 @@ theorem crossing_width_zero {c : HComponent T} {J : Set ℝ} {h : ℝ}
   have hm : volume.real (Ioo (T.tile i).x ((T.tile i).x + (T.tile i).side) ∩ J) =
       (T.tile i).widthIn J := by
     unfold Square.widthIn
-    exact measureReal_congr (ae_eq_set_inter Ioo_ae_eq_Icc Filter.EventuallyEq.rfl)
+    exact measureReal_congr (ae_eq_set_inter Ioo_ae_eq_Icc (by rfl))
   rw [Set.disjoint_iff_inter_eq_empty.mp hd, measureReal_empty] at hm
   exact hm.symm
 
@@ -87,19 +87,19 @@ theorem outgoing_eq_length {c : HComponent T} {a b h : ℝ}
     side_contribution T hs (i, .upper)
   rw [hw]
   by_cases hu' : T.HorizontalActive u i
-  · rw [if_pos hu']
+  · rw [ite_eq_left hu']
     obtain ⟨hy, hz⟩ := (hu i).mp hu'
     by_cases hz' : (T.tile i).y + (T.tile i).side = h
-    · rw [if_pos hz']
-    · rw [if_neg hz']
+    · rw [ite_eq_left hz']
+    · rw [ite_eq_right hz']
       exact (crossing_width_zero T hs i ⟨hy, lt_of_le_of_ne hz (Ne.symm hz')⟩).symm
-  · rw [if_neg hu']
+  · rw [ite_eq_right hu']
     have hn : (T.tile i).y + (T.tile i).side ≠ h := by
       intro hz
       apply hu'
       apply (hu i).mpr
       exact ⟨by linarith [(T.tile i).side_pos], hz.ge⟩
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
 
 /-- Kirchhoff's law gives the same length for the incoming current. -/
 theorem incoming_eq_length {c : HComponent T} {a b h : ℝ}

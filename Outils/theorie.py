@@ -29,7 +29,7 @@ def state():
         outils=group([P('Outils/theorie.py'),P('Outils/Inspection.lean.in'),P('Outils/Architecture161.json'),P('Outils/Migration161.py')]),
         documents=group(p for d in ['.',*dirs,'Outils','Documentation'] for p in (P(d).rglob('*.md') if d!='.' else P(d).glob('*.md'))))
 def locked():
-    require(group(technical)=='a52fdc1356b92e518354da75dac5feeb2ab9855850c0d2a774fe0b1b003af3c2','configuration ou Verifier.sh différent du verrou 161')
+    require(group(technical)=='0d24a387f6d53dcd15939c2acebe4afb2f500baf130ac534ee1ae10878122227','configuration ou Verifier.sh différent du verrou 161')
     libs={}
     base=P('.lake/packages')
     for pkg in load('lake-manifest.json')['packages']:
@@ -39,7 +39,7 @@ def locked():
         libs[pkg['name']]=[pkg['rev'],str(d.resolve())]
     require((base/'mathlib/.lake/build/lib/lean/Mathlib.olean').is_file(),'Cache Mathlib absent')
     v=sp.check_output(['lean','--version'],text=True).strip()
-    require('version 4.33.1,' in v and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in v,v)
+    require('version 4.37.1,' in v and '6be762c4573d467cf3159beda61a8e74cc269a36' in v,v)
     return dict(packages=libs,lean=v,lake=sp.check_output(['lake','--version'],text=True).strip())
 def selected(files):
     names={'Theorie.Pavages.'+x for x in ['Square.area_pos','Square.interior_subset_carrier','Tiling.tile_subset','Tiling.side_ne','Tiling.order_pos']}

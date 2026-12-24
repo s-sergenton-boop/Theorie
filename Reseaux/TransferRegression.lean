@@ -102,8 +102,8 @@ theorem path_fullCurrent_value (e : Fin 1 ⊕ Fin 1) :
     · change seriesVoltage ((1:ℝ)/2) 2 / ((1:ℝ)/2) = 0
       have hv : seriesVoltage ((1:ℝ)/2) 2 = 0 := by
         unfold seriesVoltage
-        rw [if_neg (by decide : (2 : Fin 3) ≠ 0),
-          if_neg (by decide : (2 : Fin 3) ≠ 1)]
+        rw [ite_eq_right (by decide : (2 : Fin 3) ≠ 0),
+          ite_eq_right (by decide : (2 : Fin 3) ≠ 1)]
       rw [hv, zero_div]
     · change (seriesNetwork (Fin 1) (Fin 1)).divergence (fun v => seriesVoltage ((1:ℝ)/2) v / ((1:ℝ)/2)) 0 = 1
       rw [(seriesNetwork (Fin 1) (Fin 1)).divergence_div, series_divergence_top]
@@ -159,7 +159,7 @@ theorem triangle_completion_trivial_imperfection :
     rw [(seriesNetwork (Fin 1) (Fin 1)).mem_cutEdges]
     cases i with
     | inl i => fin_cases i; norm_num [seriesNetwork]
-    | inr i => fin_cases i; norm_num [seriesNetwork]; decide
+    | inr i => fin_cases i; norm_num [seriesNetwork]
 
 #print axioms mixed_fullCurrent_values
 #print axioms mixed_transfer_ground_values

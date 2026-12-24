@@ -64,7 +64,7 @@ theorem treeIncidence_det_sq (G : Network V E) (b : V)
   have hd := G.reducedLaplacian_restrictEdges_det_eq_minor_sq {b} ℤ s
   change ((G.restrictEdges T).reducedLaplacian {b} ℤ).det =
     (if (G.restrictEdges T).ReachesBoundary {b} then 1 else 0) at hi
-  rw [if_pos hr] at hi
+  rw [ite_eq_left hr] at hi
   change ((G.restrictEdges T).reducedLaplacian {b} ℤ).det =
     (treeIncidence G b T hT).det ^ 2 at hd
   exact hd.symm.trans hi
@@ -235,7 +235,7 @@ theorem fundamentalCycleVector_mem (G : Network V E) (b : V)
   simp only [treeCotreeEquiv_inl, treeCotreeEquiv_inr,
     fundamentalCycleVector_tree, fundamentalCycleVector_cotree,
     ← treeIncidence_apply, ← cotreeIncidence_apply, mul_neg, Finset.sum_neg_distrib,
-    mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have hm := congrFun (congrFun (treeIncidence_mul_fundamentalMatrix G b T hT) i) j
   change (∑ k : GroundIndex b, treeIncidence G b T hT i k *
     fundamentalMatrix G b T hT k j) = cotreeIncidence G b T i j at hm
@@ -432,9 +432,9 @@ theorem fundamentalCutVector_eq_separation (G : Network V E) (b : V)
     rw [← hei, fundamentalCutVector_tree]
     by_cases hij : i = j
     · subst i
-      rw [if_pos rfl, fundamentalSeparationVector_self G b T hT _
+      rw [ite_eq_left rfl, fundamentalSeparationVector_self G b T hT _
         (treeIndexEquiv G b T hT j).property]
-    · rw [if_neg hij]
+    · rw [ite_eq_right hij]
       symm
       apply fundamentalSeparationVector_retained
       apply Finset.mem_erase.mpr
@@ -654,7 +654,7 @@ theorem fundamentalCycleVector_support_minimal (G : Network V E) (b : V)
     have hsub : (⟨e, he⟩ : CotreeIndex T) ≠ j := by
       intro h
       exact hej (congrArg Subtype.val h)
-    simpa only [if_neg hsub] using hc
+    simpa only [ite_eq_right hsub] using hc
   have hm := fundamentalCycleVector_generates_supported G b T hT j x hx hsupport
   have ha : x j.val ≠ 0 := by
     intro h

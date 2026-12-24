@@ -32,7 +32,6 @@ theorem weightedSeries_voltage_spec :
   · rw [← Network.incidence_weightedCurrent Gs]
     norm_num [Matrix.mulVec, dotProduct, Fintype.sum_sum_type,
       Network.incidence, Network.weightedCurrent, seriesNetwork, seriesVoltage]
-    norm_num [(show (2 : Fin 3) ≠ 1 from by decide), (show (2 : Fin 3) ≠ 0 from by decide)]
   · exact (h2 rfl).elim
 
 /-- H4.1. The canonical weighted voltage has middle value two fifths. -/

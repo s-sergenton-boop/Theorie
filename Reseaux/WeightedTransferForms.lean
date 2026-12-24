@@ -349,7 +349,7 @@ theorem Network.weightedEffectiveResistance_eq_sourceTransfer
     have hv := congrFun hl v
     change (G.weightedLaplacian c *ᵥ p) v = _ at hv
     by_cases ha : v = a <;> by_cases hbv : v = b <;>
-      simpa only [pairSource, ha, hbv, if_true, if_false] using hv
+      simpa only [pairSource, ha, hbv, ite_true, ite_false] using hv
   have he := G.weightedGroundedGeneralPotential_unique c b (pairSource ℝ a b) p hc hb hp.2 hL
   have hs : ∑ v : V, pairSource ℝ a b v = 0 := sum_pairSource ℝ a b
   rw [← G.weightedSourceTransfer_ground_independent c b g _ _ hc hb hg hs hs]

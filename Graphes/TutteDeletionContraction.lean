@@ -110,7 +110,7 @@ theorem Network.rankGenerating_insert_loop (G : Network V E) (S : Finset E)
   have hr := (G.edgeRank_insert_eq_iff_reaches S e).mpr (by
     rw [hl]
     exact Relation.ReflTransGen.refl)
-  have h0 : G.edgeRank {e} = 0 := by rw [G.edgeRank_singleton,if_pos hl]
+  have h0 : G.edgeRank {e} = 0 := by rw [G.edgeRank_singleton,ite_eq_left hl]
   have hc := (G.contractNetwork e).rankGenerating_congr G S
     (fun A _ => G.contract_rank_of_loop A e hl) x y
   rw [G.rankGenerating_insert S e he,hr,Nat.sub_self,h0,Nat.sub_zero,pow_zero,

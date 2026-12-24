@@ -18,8 +18,8 @@ theorem Network.contractVertex_potential_pullback (G : Network V E) (e : E)
     u (G.contractVertex e v).val = u v := by
   rw [G.contractVertex_val]
   by_cases hv : v = G.head e
-  · rw [if_pos hv, hv, h]
-  · rw [if_neg hv]
+  · rw [ite_eq_left hv, hv, h]
+  · rw [ite_eq_right hv]
 
 omit [Fintype V] in
 /-- Connectivity descends, even when the deleted contracted index was a bridge. -/

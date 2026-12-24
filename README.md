@@ -58,7 +58,7 @@ The [current reference](REPRISE.md) identifies the corresponding report and scie
 
 ## Building the project
 
-The project uses Lean 4.33.1 and Mathlib v4.33.1.
+The project uses Lean 4.37.1 and Mathlib v4.37.1.
 
 ```bash
 lake exe cache get

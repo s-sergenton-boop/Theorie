@@ -118,10 +118,10 @@ theorem Network.reducedLaplacian_restrictEdges_det_eq_indicator
       (by classical exact if (G.restrictEdges s.val).ReachesBoundary B then 1 else 0) := by
   classical
   by_cases hr : (G.restrictEdges s.val).ReachesBoundary B
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     have hn := ((G.restrictEdges s.val).reducedLaplacian_int_det_ne_zero_iff B).mpr hr
     exact (G.reducedLaplacian_restrictEdges_det_zero_or_one B s).resolve_left hn
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     exact (G.restrictEdges s.val).reducedLaplacian_int_det_eq_zero_of_not_reachesBoundary B hr
 
 variable [Fintype E]

@@ -169,7 +169,7 @@ theorem exists_common_circuit_of_inter {M : Matroid α} [M.Finite]
     exact aux _ C D rfl hC hD he hg hCD
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro C D hn hC hD he hg hCD
     by_cases hgC : g ∈ C
     · exact ⟨C, hC, he, hgC⟩
@@ -432,7 +432,7 @@ theorem matroid_disjointSum_restrict_iff (M : Matroid α)
         M.Indep (I ∩ X) ∧ M.Indep (I ∩ Y) ∧ I ⊆ M.E := by
     intro I
     simp [Matroid.disjointSum_indep_iff, Matroid.restrict_indep_iff,
-      Set.inter_subset_right, hu]
+      hu]
   constructor
   · intro heq C hC
     by_contra hn
@@ -483,7 +483,7 @@ theorem matroid_disjointSum_restrict_left (N P : Matroid α)
     intro x hx
     exact Set.disjoint_left.mp hd (hI hx.1) hx.2
   simp [Matroid.restrict_indep_iff, Matroid.disjointSum_indep_iff,
-    hiN, hiP, hI, hI.trans Set.subset_union_left]
+    hiP, hI, hI.trans Set.subset_union_left]
 
 theorem matroid_disjointSum_restrict_right (N P : Matroid α)
     (hd : Disjoint N.E P.E) :
@@ -498,7 +498,7 @@ theorem matroid_disjointSum_restrict_right (N P : Matroid α)
     intro x hx
     exact Set.disjoint_left.mp hd hx.2 (hI hx.1)
   simp [Matroid.restrict_indep_iff, Matroid.disjointSum_indep_iff,
-    hiN, hiP, hI, hI.trans Set.subset_union_right]
+    hiN, hI, hI.trans Set.subset_union_right]
 
 theorem matroid_nontrivialDirectDecomposition_iff (M : Matroid α) :
     MatroidNontrivialDirectDecomposition M ↔

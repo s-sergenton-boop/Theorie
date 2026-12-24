@@ -47,7 +47,7 @@ theorem whitneyIdentifyVertex_eq_iff (a b : V) (hab : a ≠ b)
     whitneyIdentifyVertex a b hab u = whitneyIdentifyVertex a b hab v ↔
       u = v ∨ (u = a ∧ v = b) ∨ (u = b ∧ v = a) := by
   by_cases hu : u = b <;> by_cases hv : v = b <;>
-    simp [whitneyIdentifyVertex, hu, hv, Subtype.ext_iff]; try aesop
+    simp [whitneyIdentifyVertex, hu, hv, Subtype.ext_iff]; aesop
 
 end WhitneyIdentification
 section WhitneySplitting

@@ -42,7 +42,7 @@ theorem series_divergence_top (x : ℝ) :
     (show (1 : Fin 3) ≠ 0 from by decide),
     (show (2 : Fin 3) ≠ 0 from by decide),
     (show (2 : Fin 3) ≠ 1 from by decide)]
-  all_goals ring
+  ring
 
 theorem series_divergence_middle (x : ℝ) :
     (seriesNetwork E F).divergence (seriesVoltage x) 1 =
@@ -54,7 +54,7 @@ theorem series_divergence_middle (x : ℝ) :
     (show (1 : Fin 3) ≠ 0 from by decide),
     (show (2 : Fin 3) ≠ 1 from by decide),
     (show (2 : Fin 3) ≠ 0 from by decide)]
-  all_goals ring
+  ring
 
 theorem series_divergence_bottom (x : ℝ) :
     (seriesNetwork E F).divergence (seriesVoltage x) 2 = -(Fintype.card F : ℝ) * x := by
@@ -130,7 +130,7 @@ theorem series_voltage_ratio_spec (h : Nonempty E ∨ Nonempty F) :
   apply (series_voltage_spec _).mpr
   have hne := ne_of_gt (series_card_sum_pos h)
   field_simp [hne]
-  all_goals ring
+  ring
 
 theorem series_unitPotential (h : Nonempty E ∨ Nonempty F) :
     (seriesNetwork E F).unitPotential 0 2 (by decide) (series_access h) =
@@ -147,7 +147,7 @@ theorem series_conductance (h : Nonempty E ∨ Nonempty F) :
     (series_access h) _ (series_voltage_ratio_spec h), series_divergence_top]
   have hne := ne_of_gt (series_card_sum_pos h)
   field_simp [hne]
-  all_goals ring
+  ring
 
 theorem series_resistance (hE : Nonempty E) (hF : Nonempty F) :
     (seriesNetwork E F).effectiveResistance 0 2 (by decide) (series_access (Or.inl hE))
@@ -160,7 +160,7 @@ theorem series_resistance (hE : Nonempty E) (hF : Nonempty F) :
     exact ne_of_gt (by exact_mod_cast (Fintype.card_pos_iff.mpr hF : 0 < Fintype.card F))
   have hs := ne_of_gt (series_card_sum_pos (Or.inl hE : Nonempty E ∨ Nonempty F))
   field_simp [he, hf, hs]
-  all_goals ring
+  ring
 
 theorem series_reoriented_energy (m : E ⊕ F → Bool) (x : ℝ) :
     ((seriesNetwork E F).reorient m).energy (seriesVoltage x) =

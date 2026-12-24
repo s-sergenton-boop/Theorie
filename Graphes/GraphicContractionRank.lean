@@ -60,9 +60,9 @@ theorem Network.card_contractVertex (G : Network V E) (e : E) :
           intro v
           rw [G.contractVertex_val]
           by_cases hv : v = G.head e
-          · rw [if_pos hv,h,hv]
-          · rw [if_neg hv] }
-    simpa only [if_pos h,Nat.add_zero] using Fintype.card_congr eqv
+          · rw [ite_eq_left hv,h,hv]
+          · rw [ite_eq_right hv] }
+    simpa only [ite_eq_left h,Nat.add_zero] using Fintype.card_congr eqv
   · let eqv : G.ContractVertex e ≃ {v : V // v ≠ G.head e} :=
       { toFun := fun v => ⟨v.val,v.property.elim id (fun hv => by simpa only [hv] using h)⟩
         invFun := fun v => ⟨v.val,Or.inl v.property⟩
@@ -71,7 +71,7 @@ theorem Network.card_contractVertex (G : Network V E) (e : E) :
     have hc : Fintype.card {v : V // v ≠ G.head e} = Fintype.card V - 1 := by
       simpa only [Fintype.card_subtype_eq] using
         (Fintype.card_subtype_compl (fun v : V => v = G.head e))
-    rw [Fintype.card_congr eqv,hc,if_neg h]
+    rw [Fintype.card_congr eqv,hc,ite_eq_right h]
     have hp : 0 < Fintype.card V := Fintype.card_pos_iff.mpr ⟨G.tail e⟩
     omega
 
@@ -94,13 +94,13 @@ theorem Network.contract_rank_of_nonloop (G : Network V E) (S : Finset E) (e : E
     (h : G.tail e ≠ G.head e) :
     (G.contractNetwork e).edgeRank S + 1 = G.edgeRank (insert e S) := by
   have hh := G.contract_rank_add_singleton S e
-  rwa [G.edgeRank_singleton,if_neg h] at hh
+  rwa [G.edgeRank_singleton,ite_eq_right h] at hh
 
 theorem Network.contract_rank_of_loop (G : Network V E) (S : Finset E) (e : E)
     (h : G.tail e = G.head e) :
     (G.contractNetwork e).edgeRank S = G.edgeRank S := by
   have hh := G.contract_rank_add_singleton S e
-  rw [G.edgeRank_singleton,if_pos h,Nat.add_zero] at hh
+  rw [G.edgeRank_singleton,ite_eq_left h,Nat.add_zero] at hh
   have hr := (G.edgeRank_insert_eq_iff_reaches S e).mpr (by
     rw [h]
     exact Relation.ReflTransGen.refl)

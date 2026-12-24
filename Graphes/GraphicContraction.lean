@@ -31,7 +31,7 @@ theorem Network.contractVertex_val (G : Network V E) (e : E) (v : V) :
 
 @[simp] theorem Network.contractVertex_head (G : Network V E) (e : E) :
     (G.contractVertex e (G.head e)).val = G.tail e := by
-  rw [G.contractVertex_val,if_pos rfl]
+  rw [G.contractVertex_val,ite_eq_left rfl]
 
 theorem Network.contractVertex_endpoints (G : Network V E) (e : E) :
     G.contractVertex e (G.tail e) = G.contractVertex e (G.head e) := by
@@ -43,7 +43,7 @@ theorem Network.contractVertex_endpoints (G : Network V E) (e : E) :
   apply Subtype.ext
   rw [G.contractVertex_val]
   rcases v.property with h | h
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
   · rw [h]
     split <;> rfl
 
@@ -70,9 +70,9 @@ theorem Network.reaches_contractVertex (G : Network V E) (S : Finset E) (e : E) 
     (G.restrictEdges (insert e S)).Reaches v (G.contractVertex e v).val := by
   rw [G.contractVertex_val]
   by_cases h : v = G.head e
-  · rw [if_pos h,h]
+  · rw [ite_eq_left h,h]
     exact Relation.ReflTransGen.single (Or.inr ⟨⟨e,Finset.mem_insert_self _ _⟩,rfl,rfl⟩)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Relation.ReflTransGen.refl
 
 /-- Paths descend under the identification, with the distinguished edge

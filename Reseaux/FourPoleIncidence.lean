@@ -15,12 +15,12 @@ theorem adj_alternative_of_sum_one (a x b y : V)
   by_cases hx : H.Adj a x
   · left
     refine ⟨hx, fun hy => ?_⟩
-    rw [if_pos hx, if_pos hy] at h
+    rw [ite_eq_left hx, ite_eq_left hy] at h
     omega
   right
   refine ⟨hx, ?_⟩
   by_contra hy
-  rw [if_neg hx, if_neg hy] at h
+  rw [ite_eq_right hx, ite_eq_right hy] at h
   omega
 
 theorem adj_both_of_sum_two (a b x : V)
@@ -29,10 +29,10 @@ theorem adj_both_of_sum_two (a b x : V)
   simp only [SimpleGraph.adjMatrix_apply] at h
   constructor
   · by_contra ha
-    rw [if_neg ha] at h
+    rw [ite_eq_right ha] at h
     split at h <;> omega
   · by_contra hb
-    rw [if_neg hb] at h
+    rw [ite_eq_right hb] at h
     split at h <;> omega
 
 theorem adj_neither_of_sum_zero (a b x : V)
@@ -41,10 +41,10 @@ theorem adj_neither_of_sum_zero (a b x : V)
   simp only [SimpleGraph.adjMatrix_apply] at h
   constructor
   · intro ha
-    rw [if_pos ha] at h
+    rw [ite_eq_left ha] at h
     omega
   · intro hb
-    rw [if_pos hb] at h
+    rw [ite_eq_left hb] at h
     omega
 
 variable [Fintype V] (a b : V) (hab : a ≠ b)
@@ -68,7 +68,7 @@ theorem four_pole_counts :
   have row := degree_eq_four_interior H a b hab (by omega) (by omega)
     x y z w hs hxy hxz hxw hyz hyw hzw
   have ab : H.adjMatrix ℕ a b = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg hn]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right hn]
   have ra := (row a).symm.trans ha
   have rx := (row x).symm.trans (hd x (by rw [hs]; simp))
   have ry := (row y).symm.trans (hd y (by rw [hs]; simp))
@@ -95,17 +95,17 @@ theorem cycle_pole_incidences
   obtain ⟨_, rx, ry, rz, rw'⟩ :=
     four_pole_counts H a b hab ha hb hn hd x y z w hs hxy hxz hxw hyz hyw hzw
   have mxy : H.adjMatrix ℕ x y = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg nxy]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right nxy]
   have mxz : H.adjMatrix ℕ x z = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos exz]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left exz]
   have mxw : H.adjMatrix ℕ x w = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos exw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left exw]
   have myz : H.adjMatrix ℕ y z = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos eyz]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left eyz]
   have myw : H.adjMatrix ℕ y w = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos eyw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left eyw]
   have mzw : H.adjMatrix ℕ z w = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg nzw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right nzw]
   simp only [mxy, mxz, mxw, myz, myw, mzw] at rx ry rz rw'
   refine ⟨adj_alternative_of_sum_one H a x b x ?_, adj_alternative_of_sum_one H a y b y ?_,
     adj_alternative_of_sum_one H a z b z ?_, adj_alternative_of_sum_one H a w b w ?_⟩
@@ -122,24 +122,24 @@ theorem pendant_pole_incidences
   obtain ⟨ra, rx, ry, rz, rw'⟩ :=
     four_pole_counts H a b hab ha hb hn hd x y z w hs hxy hxz hxw hyz hyw hzw
   have mxy : H.adjMatrix ℕ x y = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg nxy]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right nxy]
   have mxz : H.adjMatrix ℕ x z = 0 := by
-    rw [SimpleGraph.adjMatrix_apply, if_neg nxz]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_right nxz]
   have mxw : H.adjMatrix ℕ x w = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos exw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left exw]
   have myz : H.adjMatrix ℕ y z = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos eyz]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left eyz]
   have myw : H.adjMatrix ℕ y w = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos eyw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left eyw]
   have mzw : H.adjMatrix ℕ z w = 1 := by
-    rw [SimpleGraph.adjMatrix_apply, if_pos ezw]
+    rw [SimpleGraph.adjMatrix_apply, ite_eq_left ezw]
   simp only [mxy, mxz, mxw, myz, myw, mzw] at rx ry rz rw'
   have px := adj_both_of_sum_two H a b x (by omega)
   have pw := adj_neither_of_sum_zero H a b w (by omega)
   have py := adj_alternative_of_sum_one H a y b y (by omega)
   have pz := adj_alternative_of_sum_one H a z b z (by omega)
-  have ax : H.adjMatrix ℕ a x = 1 := by rw [SimpleGraph.adjMatrix_apply, if_pos px.1]
-  have aw : H.adjMatrix ℕ a w = 0 := by rw [SimpleGraph.adjMatrix_apply, if_neg pw.1]
+  have ax : H.adjMatrix ℕ a x = 1 := by rw [SimpleGraph.adjMatrix_apply, ite_eq_left px.1]
+  have aw : H.adjMatrix ℕ a w = 0 := by rw [SimpleGraph.adjMatrix_apply, ite_eq_right pw.1]
   have pyz := adj_alternative_of_sum_one H a y a z (by omega)
   refine ⟨px, pw, ?_⟩
   rcases pyz with ⟨ay, az⟩ | ⟨ay, az⟩

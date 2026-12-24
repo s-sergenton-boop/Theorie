@@ -47,7 +47,7 @@ theorem Network.contractEdge_isEdgeBasis_iff [Fintype V] [DecidableEq V]
     (G.contractEdge e).IsEdgeBasis T Finset.univ ↔
       G.IsEdgeBasis (insert e (T.map (retainedEdgeEmbedding (Finset.univ.erase e))))
         Finset.univ := by
-  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton, if_neg hl]
+  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton, ite_eq_right hl]
   have ht := G.contractEdge_rank e T
   rw [h1] at ht
   have hm : T.map (retainedEdgeEmbedding (Finset.univ.erase e)) = T.image Subtype.val := by

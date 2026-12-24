@@ -21,10 +21,11 @@ theorem Network.finrank_cycleSpace_add_cutSpace [Fintype V] [Fintype E]
     Module.finrank K (G.cycleSpace K) + Module.finrank K (G.cutSpace K) =
       Fintype.card E := by
   have h := LinearMap.finrank_range_add_finrank_ker (G.incidence K).mulVecLin
+  rw [Matrix.finrank_range_mulVecLin] at h
   change (G.incidence K).rank + Module.finrank K (G.cycleSpace K) =
     Module.finrank K (E → K) at h
   rw [Module.finrank_pi] at h
-  change Module.finrank K (G.cycleSpace K) + ((G.incidence K)ᵀ).rank = _
+  rw [Network.cutSpace, Matrix.finrank_range_mulVecLin]
   rw [Matrix.rank_transpose, add_comm]
   exact h
 
@@ -124,8 +125,7 @@ theorem Network.incidence_rank_sum_iff [Fintype V] [Fintype U] [Fintype E]
         Nonempty.map D.connectivityGraph.connectedComponentMk hD.nonempty⟩
   rw [hcg] at hg
   rw [hcd] at hd
-  change ((G.incidence K)ᵀ).rank + 1 = Fintype.card V at hg
-  change ((D.incidence K)ᵀ).rank + 1 = Fintype.card U at hd
+  rw [Network.cutSpace, Matrix.finrank_range_mulVecLin] at hg hd
   rw [Matrix.rank_transpose] at hg hd
   omega
 
@@ -143,9 +143,9 @@ theorem Network.IsIncidenceDual.cutSpace_eq_cycleSpace
   apply Submodule.eq_of_le_of_finrank_eq (h.1.cutSpace_le_cycleSpace K)
   have hs := G.finrank_cycleSpace_add_cutSpace K
   have hr := h.rank_sum K
-  change Module.finrank K (G.cycleSpace K) + ((G.incidence K)ᵀ).rank = Fintype.card E at hs
+  rw [Network.cutSpace, Matrix.finrank_range_mulVecLin] at hs
   rw [Matrix.rank_transpose] at hs
-  change ((D.incidence K)ᵀ).rank = Module.finrank K (G.cycleSpace K)
+  rw [Network.cutSpace, Matrix.finrank_range_mulVecLin]
   rw [Matrix.rank_transpose]
   omega
 

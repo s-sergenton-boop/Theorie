@@ -68,8 +68,7 @@ theorem triangle_treePolynomial_homogeneous
 
 /-- H3. Exact coefficients indexed by characteristic edge exponents. -/
 theorem triangle_treePolynomial_coeff (A : Finset (Option (Fin 1 ⊕ Fin 1))) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (((seriesNetwork (Fin 1) (Fin 1)).addPolarEdge 0 2).spanningTreePolynomial 2) =
+    (((seriesNetwork (Fin 1) (Fin 1)).addPolarEdge 0 2).spanningTreePolynomial 2).coeff (edgeSetExponent A) =
       if A ∈ ((seriesNetwork (Fin 1) (Fin 1)).addPolarEdge 0 2).spanningTrees 2
       then 1 else 0 :=
   Network.spanningTreePolynomial_coeff_edgeSet _ _ _

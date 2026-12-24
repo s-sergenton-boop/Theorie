@@ -100,7 +100,7 @@ theorem no_edgeSeparation_of_three_connected (hl : ∀ e, G.tail e ≠ G.head e)
     (hc : IsVertexConnected (G.simpleSupport hl) 3) : ¬ G.HasEdgeSeparation 2 := by
   rintro ⟨F,hF,hC,S,hS,hB⟩
   obtain ⟨u,hu,huS⟩ := G.exists_edgePartVertex_outside_of_two hl hi hF S hS
-  obtain ⟨v,hv,hvS⟩ := G.exists_edgePartVertex_outside_of_two hl hi hC S hS
+  obtain ⟨v,hv,hvS⟩ := G.exists_edgePartVertex_outside_of_two hl hi (F := Fᶜ) hC S hS
   exact G.not_connected_induce_of_edgePart hl hinc S hB hu huS hv hvS (hc.2 S (by omega))
 
 /-- Choose all edges incident to a vertex subset. -/

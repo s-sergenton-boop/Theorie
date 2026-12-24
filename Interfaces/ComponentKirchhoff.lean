@@ -51,14 +51,14 @@ theorem side_contribution {c : HComponent T} {J : Set ℝ} {h : ℝ}
     obtain ⟨p, hp⟩ := (side_connected T j).nonempty
     have hy : p.2 = sideHeight T j := hp.2
     have hh : p.2 = h := (hin hp).2
-    rw [if_pos hc, if_pos (hy.symm.trans hh)]
+    rw [ite_eq_left hc, ite_eq_left (hy.symm.trans hh)]
     symm
     apply Square.widthIn_of_subset
     intro x hx
     exact (hin (show (x, sideHeight T j) ∈ sideSet T j from ⟨hx, rfl⟩)).1
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     by_cases hh : sideHeight T j = h
-    · rw [if_pos hh]
+    · rw [ite_eq_left hh]
       symm
       apply Square.widthIn_of_disjoint
       apply Set.disjoint_left.mpr
@@ -69,7 +69,7 @@ theorem side_contribution {c : HComponent T} {J : Set ℝ} {h : ℝ}
         exact ⟨hxJ, hh⟩
       exact Set.disjoint_left.mp (componentUnion_disjoint (sideSet T) hc)
         (sideSet_subset_support T j hp) hq
-    · rw [if_neg hh]
+    · rw [ite_eq_right hh]
 
 /-- Divergence as the difference of the two localized sums. -/
 theorem componentNetwork_divergence {c : HComponent T} {J : Set ℝ} {h : ℝ}

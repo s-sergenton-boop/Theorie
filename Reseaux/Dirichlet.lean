@@ -112,7 +112,7 @@ theorem Network.exists_tail_of_flux [Fintype E] (G : Network V E)
   · have hb : (if G.head e = a then G.current u e else 0) ≤
         ∑ i : E, if G.head i = a then G.current u i else 0 :=
       Finset.single_le_sum (fun i _ => hnon i) (Finset.mem_univ e)
-    rw [if_pos he] at hb
+    rw [ite_eq_left he] at hb
     linarith [hpos e]
   · linarith
 

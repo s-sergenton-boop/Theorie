@@ -83,7 +83,7 @@ abbrev WhitneyEquivalent (K : Type v) :
 
 theorem whitneyEquivalent_equivalence :
     Equivalence (WhitneyEquivalent.{u, v, w} K) :=
-  Relation.EqvGen.is_equivalence _
+  Relation.EqvGen.equivalence _
 
 /-- Every equivalence relation containing the elementary operations contains
     their generated closure. -/
@@ -171,9 +171,7 @@ theorem whitneyReindex_split (a : E ≃ F) (p q : V) (hne : p ≠ q)
   obtain ⟨h₁, h₂⟩ := h
   constructor <;> first
  
-  | assumption
  
-  | exact fun hr => h₂ ((Network.reindexEdges_reaches_iff _ _ _ _).mp hr)
   | exact fun hr => h₁ ((Network.reindexEdges_reaches_iff _ _ _ _).mp hr)
   | rw [whitneyReindex_identify, h₁]
   | rw [whitneyReindex_identify, h₂]
@@ -1013,19 +1011,19 @@ theorem whitneyGraphicalIsomorphism_decompose
       p (G.head e) = H.head (f e)
   all_goals
     first
-    | have hm : m e = false := if_pos hd
-      simp only [hm, Bool.false_eq_true, if_false]
+    | have hm : m e = false := ite_eq_left hd
+      simp only [hm, Bool.false_eq_true, ite_false]
       exact hd.1
-    | have hm : m e = false := if_pos hd
-      simp only [hm, Bool.false_eq_true, if_false]
+    | have hm : m e = false := ite_eq_left hd
+      simp only [hm, Bool.false_eq_true, ite_false]
       exact hd.2
-    | have hm : m e = true := if_neg hd
+    | have hm : m e = true := ite_eq_right hd
       have hc := (h e).resolve_left hd
-      simp only [hm, if_true]
+      simp only [hm, ite_true]
       exact hc.2
-    | have hm : m e = true := if_neg hd
+    | have hm : m e = true := ite_eq_right hd
       have hc := (h e).resolve_left hd
-      simp only [hm, if_true]
+      simp only [hm, ite_true]
       exact hc.1
 
 end WhitneyGraphicalIsomorphism

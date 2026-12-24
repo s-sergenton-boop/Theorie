@@ -51,7 +51,7 @@ theorem Network.reducedIncidence_transpose_mulVec_eq_full
     _ = ∑ v : {v : V // v ∉ ({g} : Finset V)}, f v.val := by
       apply Finset.sum_congr rfl
       intro v _
-      simp only [f, dif_pos v.property]
+      simp only [f, dite_eq_left v.property]
     _ = ∑ v ∈ Finset.univ.erase g, f v := by
       exact (Finset.sum_subtype (Finset.univ.erase g) (p := fun v => v ∉ ({g} : Finset V)) (by intro v; simp) f).symm
     _ = ∑ v : V, f v := by

@@ -29,7 +29,7 @@ theorem Network.rootedForestPolynomial_support_loop
     (hd : d ∈ (G.rootedForestPolynomial B).support)
     (e : E) (he : G.tail e = G.head e) : d e = 0 := by
   obtain ⟨A, hA, rfl⟩ := (G.mem_rootedForestPolynomial_support B d).mp hd
-  rw [edgeSetExponent_apply, if_neg (G.rootedSpanningForests_notMem_of_loop B A hA e he)]
+  rw [edgeSetExponent_apply, ite_eq_right (G.rootedSpanningForests_notMem_of_loop B A hA e he)]
 
 /-- D6. The rooted forest polynomial is independent of every loop variable. -/
 theorem Network.rootedForestPolynomial_degreeOf_loop
@@ -51,7 +51,7 @@ theorem Network.spanningTreePolynomial_degreeOf_loop
 theorem Network.rootedForestPolynomial_coeff_eq_zero_of_loop
     (G : Network V E) (B : Finset V) (d : E →₀ ℕ)
     (e : E) (he : G.tail e = G.head e) (hd : d e ≠ 0) :
-    MvPolynomial.coeff d (G.rootedForestPolynomial B) = 0 := by
+    (G.rootedForestPolynomial B).coeff d = 0 := by
   by_contra hn
   exact hd (G.rootedForestPolynomial_support_loop B d
     (MvPolynomial.mem_support_iff.mpr hn) e he)

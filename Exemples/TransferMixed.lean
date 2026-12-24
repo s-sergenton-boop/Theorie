@@ -52,15 +52,13 @@ theorem transferMixed_potentialMatrix :
   norm_num at ht
   have hz1 : mixedNetwork.potentialTransferMatrix cm false 1 1 = 1 / 5 := by linarith
   ext i j
-  all_goals
-    have hm01 : mixedNetwork.potentialTransferMatrix cm false 0 1 = -1 / 5 := by
-      rw [mixedNetwork.potentialTransferMatrix_apply]
-      exact h01
-    have hm10 : mixedNetwork.potentialTransferMatrix cm false 1 0 = -1 / 5 := by
-      rw [mixedNetwork.potentialTransferMatrix_apply]
-      exact h10
-    fin_cases i <;> fin_cases j <;> norm_num [hz0, hz1, hz2, hz2r, hm01, hm10]
-    all_goals first | exact hz2r _ | exact hz2 _
+  have hm01 : mixedNetwork.potentialTransferMatrix cm false 0 1 = -1 / 5 := by
+    rw [mixedNetwork.potentialTransferMatrix_apply]
+    exact h01
+  have hm10 : mixedNetwork.potentialTransferMatrix cm false 1 0 = -1 / 5 := by
+    rw [mixedNetwork.potentialTransferMatrix_apply]
+    exact h10
+  fin_cases i <;> fin_cases j <;> norm_num [hz0, hz1, hz2, hz2r, hm01, hm10]
 
 /-- L2. Exact physical current transfer matrix. -/
 theorem transferMixed_currentMatrix :

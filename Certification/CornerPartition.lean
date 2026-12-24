@@ -50,15 +50,15 @@ noncomputable def RectanglePartition.ofCornerCount {W H : ℝ} {ι : Type*} [Fin
     simp only [Finset.sum_const,nsmul_eq_mul,mul_one] at hs
     rw [cornerBox_eq _ _ _ _ _ hW.le hH.le] at hs
     by_cases hp : 0 ≤ p.1 ∧ p.1 < W ∧ 0 ≤ p.2 ∧ p.2 < H
-    · rw [if_pos hp] at hs ⊢
+    · rw [ite_eq_left hp] at hs ⊢
       exact_mod_cast hs
-    · rw [if_neg hp] at hs ⊢
+    · rw [ite_eq_right hp] at hs ⊢
       exact_mod_cast hs
   have inside (p : ℝ × ℝ) (i : ι) (hi : p ∈ (a i).halfOpen) :
       0 ≤ p.1 ∧ p.1 < W ∧ 0 ≤ p.2 ∧ p.2 < H := by
     by_contra hp
     have h := hn p
-    rw [if_neg hp] at h
+    rw [ite_eq_right hp] at h
     have hm : i ∈ Finset.univ.filter (fun j => p ∈ (a j).halfOpen) :=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩
     rw [Finset.card_eq_zero.mp h] at hm
@@ -66,7 +66,7 @@ noncomputable def RectanglePartition.ofCornerCount {W H : ℝ} {ι : Type*} [Fin
   have unique (p : ℝ × ℝ) (hp : 0 ≤ p.1 ∧ p.1 < W ∧ 0 ≤ p.2 ∧ p.2 < H) :
       ∃! i, p ∈ (a i).halfOpen := by
     have h := hn p
-    rw [if_pos hp] at h
+    rw [ite_eq_left hp] at h
     obtain ⟨i,hi⟩ := Finset.card_eq_one.mp h
     refine ⟨i,?_,?_⟩
     · have hm : i ∈ Finset.univ.filter (fun j => p ∈ (a j).halfOpen) := by rw [hi]; simp

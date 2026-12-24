@@ -37,13 +37,10 @@ theorem transferTriangle_pair_reaches
     first
     | exact (hef rfl).elim
     | exact Relation.ReflTransGen.refl
-    | exact Relation.ReflTransGen.single (Or.inl ⟨⟨transferTriangleLeft, by decide⟩, rfl, rfl⟩)
     | exact Relation.ReflTransGen.single (Or.inr ⟨⟨transferTriangleLeft, by decide⟩, rfl, rfl⟩)
-    | exact Relation.ReflTransGen.single (Or.inl ⟨⟨transferTrianglePolar, by decide⟩, rfl, rfl⟩)
     | exact Relation.ReflTransGen.single (Or.inr ⟨⟨transferTrianglePolar, by decide⟩, rfl, rfl⟩)
     | apply Relation.ReflTransGen.tail (b := (1 : Fin 3)) <;>
         first
-        | exact Relation.ReflTransGen.single (Or.inl ⟨⟨transferTriangleRight, by decide⟩, rfl, rfl⟩)
         | exact Relation.ReflTransGen.single (Or.inr ⟨⟨transferTriangleRight, by decide⟩, rfl, rfl⟩)
         | exact Or.inr ⟨⟨transferTriangleLeft, by decide⟩, rfl, rfl⟩
     | apply Relation.ReflTransGen.tail (b := (2 : Fin 3)) <;>

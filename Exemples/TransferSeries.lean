@@ -24,10 +24,6 @@ theorem transferSeries_incidence_injective :
   have h2 := congrFun h (2 : Fin 3)
   norm_num [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Network.incidence,
     seriesNetwork] at h0 h2
-  have hn20 : (2 : Fin 3) ≠ 0 := by decide
-  have hn02 : (0 : Fin 3) ≠ 2 := by decide
-  have hn12 : (1 : Fin 3) ≠ 2 := by decide
-  simp [hn20, hn02, hn12] at h0 h2
   funext e
   cases e with
   | inl i =>

@@ -44,11 +44,11 @@ theorem exists_rectangleCorner_of_admissible_card_one {W H : ℝ}
   rw [admissibleQuadrants_card hW hH hp] at hq
   have hnx : ¬ (0 < p.1 ∧ p.1 < W) := by
     intro hx
-    rw [if_pos hx] at hq
+    rw [ite_eq_left hx] at hq
     split_ifs at hq <;> omega
   have hny : ¬ (0 < p.2 ∧ p.2 < H) := by
     intro hy
-    rw [if_neg hnx, if_pos hy] at hq
+    rw [ite_eq_right hnx, ite_eq_left hy] at hq
     omega
   have hx : ∃ d : Bool, axisCorner 0 W d = p.1 := by
     by_cases h : p.1 = 0

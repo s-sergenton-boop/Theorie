@@ -66,7 +66,7 @@ theorem Network.basisPolynomial_eq_sum_monomial
 
 theorem Network.basisPolynomial_coeff_edgeSet
     (G : Network V E) (A T : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent T) (G.basisPolynomial A) =
+    (G.basisPolynomial A).coeff (edgeSetExponent T) =
       if T ∈ G.edgeBases A then 1 else 0 := by
   classical
   rw [G.basisPolynomial_eq_sum_monomial, MvPolynomial.coeff_sum]
@@ -76,12 +76,12 @@ theorem Network.basisPolynomial_coeff_edgeSet
 theorem Network.basisPolynomial_coeff_eq_zero
     (G : Network V E) (A : Finset E) (d : E →₀ ℕ)
     (h : ∀ T ∈ G.edgeBases A, edgeSetExponent T ≠ d) :
-    MvPolynomial.coeff d (G.basisPolynomial A) = 0 := by
+    (G.basisPolynomial A).coeff d = 0 := by
   classical
   rw [G.basisPolynomial_eq_sum_monomial, MvPolynomial.coeff_sum]
   apply Finset.sum_eq_zero
   intro T hT
-  rw [MvPolynomial.coeff_monomial, if_neg (h T hT)]
+  rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm (h T hT))]
 
 theorem Network.mem_basisPolynomial_support
     (G : Network V E) (A : Finset E) (d : E →₀ ℕ) :
@@ -97,18 +97,18 @@ theorem Network.mem_basisPolynomial_support
     intro T hT he
     exact hn ⟨T, hT, he⟩
   · rintro ⟨T, hT, rfl⟩
-    rw [G.basisPolynomial_coeff_edgeSet, if_pos hT]
+    rw [G.basisPolynomial_coeff_edgeSet, ite_eq_left hT]
     norm_num
 
 theorem Network.basisPolynomial_coeff_zero_or_one
     (G : Network V E) (A : Finset E) (d : E →₀ ℕ) :
-    MvPolynomial.coeff d (G.basisPolynomial A) = 0 ∨
-      MvPolynomial.coeff d (G.basisPolynomial A) = 1 := by
+    (G.basisPolynomial A).coeff d = 0 ∨
+      (G.basisPolynomial A).coeff d = 1 := by
   classical
   by_cases h : ∃ T ∈ G.edgeBases A, edgeSetExponent T = d
   · obtain ⟨T, hT, rfl⟩ := h
     right
-    rw [G.basisPolynomial_coeff_edgeSet, if_pos hT]
+    rw [G.basisPolynomial_coeff_edgeSet, ite_eq_left hT]
   · left
     apply G.basisPolynomial_coeff_eq_zero A d
     intro T hT he

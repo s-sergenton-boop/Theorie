@@ -50,7 +50,7 @@ theorem exists_avoiding_of_disjoint_sequence {α β : Type*} (sizes : α → Fin
   have hex : ∃ i, z ∈ sizes (a i) := ⟨N,hz⟩
   have hi : z ∈ sizes (a (index z)) := by
     dsimp [index]
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact Classical.choose_spec hex
   have hbound : index z ≤ ∑ w ∈ F, index w :=
     Finset.single_le_sum (fun w _ => Nat.zero_le (index w)) hzF

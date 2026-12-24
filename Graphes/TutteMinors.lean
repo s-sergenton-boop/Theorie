@@ -106,7 +106,7 @@ theorem Network.tutteValue_bridge [CommRing R] (G : Network V E) (e : E)
     apply hb
     rw [hh]
     exact Relation.ReflTransGen.refl
-  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton,if_neg hl]
+  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton,ite_eq_right hl]
   have hr := G.edgeRank_erase_add_one_of_bridge (Finset.mem_univ e) hb
   have hr' : G.edgeRank (insert e (Finset.univ.erase e)) =
       G.edgeRank (Finset.univ.erase e) + 1 := by
@@ -129,7 +129,7 @@ theorem Network.tutteValue_ordinary [CommRing R] (G : Network V E) (e : E)
     G.tutteValue Finset.univ x y = (G.deleteEdge e).tutteValue Finset.univ x y +
       (G.contractEdge e).tutteValue Finset.univ x y := by
   have hr := (G.edgeRank_insert_eq_iff_reaches (Finset.univ.erase e) e).mpr hb
-  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton,if_neg hl]
+  have h1 : G.edgeRank {e} = 1 := by rw [G.edgeRank_singleton,ite_eq_right hl]
   rw [G.tutteValue_deleteEdge,G.tutteValue_contractEdge]
   unfold Network.tutteValue
   have h := G.rankGenerating_insert_ordinary (Finset.univ.erase e) e (by simp)

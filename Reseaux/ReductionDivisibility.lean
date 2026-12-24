@@ -23,10 +23,10 @@ theorem nat_dvd_gcd_sq_of_forall {ι : Type*} (s : Finset ι) (f : ι → ℕ) (
     · simp [hz]
     · apply (hp.pow_dvd_iff_le_factorization hz).mpr
       have hh := (Nat.factorization_prime_le_iff_dvd hk (pow_ne_zero _ hz)).mpr (h i hi) p hp
-      simp only [Nat.factorization_pow, Finsupp.smul_apply, nsmul_eq_mul] at hh
+      simp only [Nat.factorization_pow, _root_.smul_apply, nsmul_eq_mul] at hh
       omega
   have he := (hp.pow_dvd_iff_le_factorization hm).mp hd
-  simp only [Nat.factorization_pow, Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [Nat.factorization_pow, _root_.smul_apply, nsmul_eq_mul]
   omega
 
 variable {V E : Type*} [DecidableEq V] [Fintype V] [Fintype E] [DecidableEq E]

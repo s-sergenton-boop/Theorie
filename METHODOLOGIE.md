@@ -36,7 +36,7 @@ Les résultats antérieurs à cette directive conservent leur état formel ; leu
 
 ## Conventions techniques et échanges
 - Racine ~/Theorie. Téléchargements Windows : C:\Users\<utilisateur>\Downloads ; accès WSL /mnt/c/Users/<utilisateur>/Downloads. Scripts Bash numérotés. Commandes à fournir : mkdir -p ~/Theorie/temp ; bash /mnt/c/Users/<utilisateur>/Downloads/theorie-NNN.sh 2>&1 | tee ~/Theorie/temp/theorie-NNN.log ; iconv -f UTF-8 -t UTF-16LE ~/Theorie/temp/theorie-NNN.log | clip.exe ; retour Ctrl+V dans la conversation.
-- Lean 4.33.1 verrouillé, Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474 ; projet Lake natif. Aucun lake update ni changement des versions sans accord.
+- Lean 4.37.1 verrouillé, Mathlib commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf ; projet Lake natif. Aucun lake update ni changement des versions sans accord.
 - .lake/packages est un répertoire local ; ses packages individuels sont liés à ~/Mathlib/formal-conjectures/.lake/packages (diagnostics 133 et 139). Vérifier les liens individuels ; ne jamais nettoyer ni modifier les dépendances partagées. .lake/build est le cache local persistant, pas un dossier temporaire.
 - Verifier.sh : par défaut compilation incrémentale ; --audit compilation puis audit ; --check contrôle sans compilation ; --full reconstruction du cache local ; --clean suppression du cache local uniquement. Axiomes autorisés : propext, Classical.choice, Quot.sound. Éviter native_decide si son audit introduit un axiome supplémentaire. Replayed = messages du cache, pas recompilation.
 - Documentation française, identifiants Lean anglais. Les scripts ne doivent pas écraser des sources inattendues ni annoncer un succès Lean non constaté. Le nombre de déclarations auditées n'est pas le nombre de théorèmes.

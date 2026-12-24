@@ -24,9 +24,9 @@ theorem Network.reducedLaplacian_addReversePolarEdge_mulVec (G : Network V E) (a
   have hs : (if a = v.val then (1 : ℤ) else 0) = groundedSource a b v := by
     unfold groundedSource
     by_cases h : a = v.val
-    · rw [if_pos h, if_pos h.symm]
-    · rw [if_neg h, if_neg (Ne.symm h)]
-  simp only [hz, if_neg hb.symm, zero_sub, hs, neg_mul_neg]
+    · rw [ite_eq_left h, ite_eq_left h.symm]
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
+  simp only [hz, ite_eq_right hb.symm, zero_sub, hs, neg_mul_neg]
 
 noncomputable def Network.polarQuotientReverseCompletionEquiv (G : Network V E) (a b : V) :
     G.PolarQuotient a b ≃ₗ[ℤ] (G.addPolarEdge b a).PolarQuotient a b :=

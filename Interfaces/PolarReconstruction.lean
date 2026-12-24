@@ -77,7 +77,7 @@ noncomputable def reconstructedTiling (G : Network V E) (D : Network U E)
     exact ⟨⟨hx, hx'⟩, ⟨hy, hy'⟩⟩
   · intro z hz
     have hz' : 0 ≤ z.1 ∧ z.1 < W ∧ 0 ≤ z.2 ∧ z.2 < H := ⟨hz.1.1, hz.1.2, hz.2.1, hz.2.2⟩
-    have h1 : G.halfOpenCount D p q z.1 z.2 = 1 := by rw [hc z, if_pos hz']
+    have h1 : G.halfOpenCount D p q z.1 z.2 = 1 := by rw [hc z, ite_eq_left hz']
     obtain ⟨e, he, _⟩ := G.existsUnique_halfOpenContains_of_count_one D p q z.1 z.2 h1
     have hn : G.current p e ≠ 0 := fun hzero =>
       G.not_halfOpenContains_of_current_zero D p q z.1 z.2 e hzero he
@@ -89,7 +89,7 @@ noncomputable def reconstructedTiling (G : Network V E) (D : Network U E)
     have hi' := (reconstructedSquare_halfOpen_iff G D p q h (f i) z).mp hi
     have hj' := (reconstructedSquare_halfOpen_iff G D p q h (f j) z).mp hj
     have hz := G.halfOpenContains_inside_of_count D p q W H z.1 z.2 (f i).val (hc z) hi'
-    have h1 : G.halfOpenCount D p q z.1 z.2 = 1 := by rw [hc z, if_pos hz]
+    have h1 : G.halfOpenCount D p q z.1 z.2 = 1 := by rw [hc z, ite_eq_left hz]
     obtain ⟨e, _, he⟩ := G.existsUnique_halfOpenContains_of_count_one D p q z.1 z.2 h1
     apply f.injective
     apply Subtype.ext

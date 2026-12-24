@@ -90,10 +90,10 @@ theorem finTwoPerm_eq_swap_of_zero (p : Equiv.Perm (Fin 2))
 theorem finTwoPerm_sign (p : Equiv.Perm (Fin 2)) :
     (Equiv.Perm.sign p : ℤ) = if p 0 = 0 then 1 else -1 := by
   by_cases h : p 0 = 0
-  · rw [if_pos h, finTwoPerm_eq_one_of_zero p h]
+  · rw [ite_eq_left h, finTwoPerm_eq_one_of_zero p h]
     simp
   · have h1 : p 0 = 1 := by omega
-    rw [if_neg h, finTwoPerm_eq_swap_of_zero p h1,
+    rw [ite_eq_right h, finTwoPerm_eq_swap_of_zero p h1,
       Equiv.Perm.sign_swap (by decide : (0 : Fin 2) ≠ 1)]
     simp
 
@@ -108,8 +108,8 @@ theorem rootPair_orderEmb_common {V : Type*} [LinearOrder V]
     ({g, i} : Finset V).orderEmbOfFin (rootPair_card g i hi)
       (if g < i then 0 else 1) = g := by
   by_cases h : g < i
-  · rw [if_pos h, rootPair_orderEmb_zero g i hi, min_eq_left h.le]
-  · rw [if_neg h, rootPair_orderEmb_one g i hi, max_eq_left (le_of_not_gt h)]
+  · rw [ite_eq_left h, rootPair_orderEmb_zero g i hi, min_eq_left h.le]
+  · rw [ite_eq_right h, rootPair_orderEmb_one g i hi, max_eq_left (le_of_not_gt h)]
 
 #print axioms rootPair_orderEmb_common
 /-- A permutation of two elements has positive sign exactly when it fixes a given element. -/
@@ -119,24 +119,24 @@ theorem finTwoPerm_sign_of_apply (p : Equiv.Perm (Fin 2))
   fin_cases a <;> fin_cases b
   · change p 0 = 0 at h
     change (Equiv.Perm.sign p : ℤ) = if (0 : Fin 2) = 0 then 1 else -1
-    rw [finTwoPerm_sign, if_pos h, if_pos rfl]
+    rw [finTwoPerm_sign, ite_eq_left h, ite_eq_left rfl]
   · change p 0 = 1 at h
     change (Equiv.Perm.sign p : ℤ) = if (0 : Fin 2) = 1 then 1 else -1
     have hn : p 0 ≠ 0 := by omega
-    rw [finTwoPerm_sign, if_neg hn, if_neg (by decide : (0 : Fin 2) ≠ 1)]
+    rw [finTwoPerm_sign, ite_eq_right hn, ite_eq_right (by decide : (0 : Fin 2) ≠ 1)]
   · change p 1 = 0 at h
     change (Equiv.Perm.sign p : ℤ) = if (1 : Fin 2) = 0 then 1 else -1
     have hn : p 0 ≠ 0 := by
       intro he
       exact (by decide : (0 : Fin 2) ≠ 1) (p.injective (he.trans h.symm))
-    rw [finTwoPerm_sign, if_neg hn, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+    rw [finTwoPerm_sign, ite_eq_right hn, ite_eq_right (by decide : (1 : Fin 2) ≠ 0)]
   · change p 1 = 1 at h
     change (Equiv.Perm.sign p : ℤ) = if (1 : Fin 2) = 1 then 1 else -1
     have hn : p 0 ≠ 1 := by
       intro he
       exact (by decide : (0 : Fin 2) ≠ 1) (p.injective (he.trans h.symm))
     have hz : p 0 = 0 := by omega
-    rw [finTwoPerm_sign, if_pos hz, if_pos rfl]
+    rw [finTwoPerm_sign, ite_eq_left hz, ite_eq_left rfl]
 
 #print axioms finTwoPerm_sign_of_apply
 /-- The deleted-position sign for two root pairs with a common root. -/
@@ -168,10 +168,10 @@ theorem succAbove_val_eq_add_indicator {n : ℕ}
     (g.succAbove a).val = a.val + (if g < g.succAbove a then 1 else 0) := by
   by_cases h : g ≤ a.castSucc
   · have hh := (Fin.lt_succAbove_iff_le_castSucc g a).mpr h
-    rw [if_pos hh, Fin.succAbove_of_le_castSucc g a h]
+    rw [ite_eq_left hh, Fin.succAbove_of_le_castSucc g a h]
     rfl
   · have hh : ¬ g < g.succAbove a := fun he => h ((Fin.lt_succAbove_iff_le_castSucc g a).mp he)
-    rw [if_neg hh, Fin.succAbove_of_castSucc_lt g a (lt_of_not_ge h)]
+    rw [ite_eq_right hh, Fin.succAbove_of_castSucc_lt g a (lt_of_not_ge h)]
     simp
 
 #print axioms succAbove_val_eq_add_indicator

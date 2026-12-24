@@ -25,7 +25,7 @@ theorem Network.groundedForestNumerator_eq_sum_separationIndicators
   · subst v
     simp [Network.groundedForestNumerator, Network.forestSeparationIndicator_ground]
   unfold Network.groundedForestNumerator
-  rw [if_neg (not_or.mpr ⟨hu, hv⟩)]
+  rw [ite_eq_right (not_or.mpr ⟨hu, hv⟩)]
   rw [G.doubleRootedSpanningForests_pair_eq_filter g v u hv, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro S hS

@@ -55,8 +55,8 @@ theorem exists_first_nonedge (S : Finset V) (x y z w : V)
     simp only [Finset.mem_insert, Finset.mem_singleton]
     tauto
   simp only [SimpleGraph.adjMatrix_apply] at hc
-  rw [if_pos (not_not.mp nxy), if_pos (not_not.mp nxz), if_pos (not_not.mp nxw),
-    if_pos (not_not.mp nyz), if_pos (not_not.mp nyw), if_pos (not_not.mp nzw)] at hc
+  rw [ite_eq_left (not_not.mp nxy), ite_eq_left (not_not.mp nxz), ite_eq_left (not_not.mp nxw),
+    ite_eq_left (not_not.mp nyz), ite_eq_left (not_not.mp nyw), ite_eq_left (not_not.mp nzw)] at hc
   omega
 
 /-- Among five potential edges with four present, specify the missing one. -/
@@ -70,7 +70,7 @@ theorem one_missing_of_five (A B C D E : Prop)
     split <;> omega
   have bit_one (P : Prop) (hp : (if P then 1 else 0 : ℕ) = 1) : P := by
     by_contra hn
-    rw [if_neg hn] at hp
+    rw [ite_eq_right hn] at hp
     omega
   have ba := bound A
   have bb := bound B
@@ -78,24 +78,24 @@ theorem one_missing_of_five (A B C D E : Prop)
   have bd := bound D
   have be := bound E
   by_cases hA : ¬ A
-  · rw [if_neg hA] at h
+  · rw [ite_eq_right hA] at h
     exact Or.inl ⟨hA, bit_one B (by omega), bit_one C (by omega), bit_one D (by omega), bit_one E (by omega)⟩
   by_cases hB : ¬ B
-  · rw [if_neg hB] at h
+  · rw [ite_eq_right hB] at h
     exact Or.inr (Or.inl ⟨not_not.mp hA, hB, bit_one C (by omega), bit_one D (by omega), bit_one E (by omega)⟩)
   by_cases hC : ¬ C
-  · rw [if_neg hC] at h
+  · rw [ite_eq_right hC] at h
     exact Or.inr (Or.inr (Or.inl ⟨not_not.mp hA, not_not.mp hB, hC,
       bit_one D (by omega), bit_one E (by omega)⟩))
   by_cases hD : ¬ D
-  · rw [if_neg hD] at h
+  · rw [ite_eq_right hD] at h
     exact Or.inr (Or.inr (Or.inr (Or.inl ⟨not_not.mp hA, not_not.mp hB,
       not_not.mp hC, hD, bit_one E (by omega)⟩)))
   by_cases hE : ¬ E
   · exact Or.inr (Or.inr (Or.inr (Or.inr (⟨not_not.mp hA, not_not.mp hB,
       not_not.mp hC, not_not.mp hD, hE⟩))))
-  rw [if_pos (not_not.mp hA), if_pos (not_not.mp hB), if_pos (not_not.mp hC),
-    if_pos (not_not.mp hD), if_pos (not_not.mp hE)] at h
+  rw [ite_eq_left (not_not.mp hA), ite_eq_left (not_not.mp hB), ite_eq_left (not_not.mp hC),
+    ite_eq_left (not_not.mp hD), ite_eq_left (not_not.mp hE)] at h
   omega
 
 /-- In the first alternative the opposite pairs are xy and zw.
@@ -114,7 +114,7 @@ theorem four_interior_shapes [Fintype V] (a b : V) (hab : a ≠ b)
     exists_first_nonedge H _ i j k l ht hij hik hil hjk hjl hkl hsum
   have h := four_interior_edge_sum H a b hab ha hb hn hd x y z w hs
     hxy hxz hxw hyz hyw hzw
-  simp only [SimpleGraph.adjMatrix_apply, if_neg nxy, zero_add] at h
+  simp only [SimpleGraph.adjMatrix_apply, ite_eq_right nxy, zero_add] at h
   rcases one_missing_of_five (H.Adj x z) (H.Adj x w) (H.Adj y z) (H.Adj y w)
       (H.Adj z w) h with
     ⟨nxz, exw, eyz, eyw, ezw⟩ | ⟨exz, nxw, eyz, eyw, ezw⟩ |

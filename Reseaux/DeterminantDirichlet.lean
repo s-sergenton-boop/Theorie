@@ -126,7 +126,7 @@ theorem Network.divergence_integral_of_current_integral [Fintype E]
     apply Finset.sum_congr rfl
     intro e _
     by_cases he : f e = v
-    · simpa only [he, if_true] using hk e
+    · simpa only [he, ite_true] using hk e
     · simp [he]
   refine ⟨(∑ e : E, if G.tail e = v then k e else 0) -
     (∑ e : E, if G.head e = v then k e else 0), ?_⟩

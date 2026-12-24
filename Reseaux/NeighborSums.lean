@@ -32,7 +32,7 @@ theorem Network.sum_singleton_cut_eq_sum_neighbors
     · simp [Network.edgePair, other, h]
     · have hne : G.tail e ≠ x := fun ht => hl e (ht.trans h.symm)
       unfold Network.edgePair other
-      rw [if_neg hne, h]
+      rw [ite_eq_right hne, h]
       exact Sym2.eq_swap
   refine Finset.sum_bij (fun e _ => other e) ?_ ?_ ?_ ?_
   · intro e he
@@ -54,12 +54,12 @@ theorem Network.sum_singleton_cut_eq_sum_neighbors
     · have hne : G.tail e ≠ x := fun ht => hl e (ht.trans h.symm)
       refine ⟨e, (G.mem_singleton_cut_iff hl x e).mpr (Or.inr h), ?_⟩
       unfold other
-      rw [if_neg hne, h']
+      rw [ite_eq_right hne, h']
   · intro e he
     by_cases h : G.tail e = x
-    · simpa only [other, if_pos h] using ht e h
+    · simpa only [other, ite_eq_left h] using ht e h
     · have h' := ((G.mem_singleton_cut_iff hl x e).mp he).resolve_left h
-      simpa only [other, if_neg h] using hh e h'
+      simpa only [other, ite_eq_right h] using hh e h'
 
 theorem Network.card_singleton_cut_eq_degree (hi : Function.Injective G.edgePair) (x : V) :
     (G.cutEdges {x}).card = (G.simpleSupport hl).degree x := by

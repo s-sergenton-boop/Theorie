@@ -103,13 +103,10 @@ theorem metricTriangle_cotree_eq_tree_mul_one :
   rcases hi with hi | hi
   · subst i
     change metricTriangle.incidence ℤ 1 none = metricTriangle.incidence ℤ 1 (some (Sum.inl 0)) + metricTriangle.incidence ℤ 1 (some (Sum.inr 0))
-    have h21 : (2 : Fin 3) ≠ 1 := by decide
-    norm_num [Network.incidence, metricTriangle, Network.addPolarEdge, seriesNetwork]; simp [h21]
+    norm_num [Network.incidence, metricTriangle, Network.addPolarEdge, seriesNetwork]
   · subst i
     change metricTriangle.incidence ℤ 2 none = metricTriangle.incidence ℤ 2 (some (Sum.inl 0)) + metricTriangle.incidence ℤ 2 (some (Sum.inr 0))
-    have h02 : (0 : Fin 3) ≠ 2 := by decide
-    have h12 : (1 : Fin 3) ≠ 2 := by decide
-    norm_num [Network.incidence, metricTriangle, Network.addPolarEdge, seriesNetwork]; simp [h02, h12]
+    norm_num [Network.incidence, metricTriangle, Network.addPolarEdge, seriesNetwork]
 
 /-- Every coefficient of the triangle fundamental matrix is one. -/
 theorem metricTriangle_fundamentalMatrix_eq :
@@ -136,7 +133,7 @@ theorem metricTriangle_cycleGram_eq :
       fin_cases j <;> first | rfl | exact (hj (by decide)).elim
     exact hi.trans hj.symm
   subst j
-  simp [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply, hc]
+  simp [Matrix.add_apply, Matrix.mul_apply, hc]
 
 /-- The triangle cut Gram matrix has diagonal two and off-diagonal one. -/
 theorem metricTriangle_cutGram_eq :
@@ -145,7 +142,7 @@ theorem metricTriangle_cutGram_eq :
   rw [fundamentalCutGram_eq, metricTriangle_fundamentalMatrix_eq]
   ext i j
   have hc : Fintype.card (CotreeIndex metricTriangleTree) = 1 := by decide
-  by_cases h : i = j <;> simp [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply, h, hc]
+  by_cases h : i = j <;> simp [Matrix.add_apply, Matrix.mul_apply, h, hc]
 
 end
 
@@ -280,7 +277,7 @@ theorem metricCycleFour_cycleGram_eq :
     fin_cases e <;> first | rfl | exact (he (by decide)).elim
   have hij : i = j := Subtype.ext ((hv i).trans (hv j).symm)
   subst j
-  simp [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply, hc]
+  simp [Matrix.add_apply, Matrix.mul_apply, hc]
 
 /-- The four-cycle cut Gram matrix has diagonal two and off-diagonal one. -/
 theorem metricCycleFour_cutGram_eq :
@@ -289,7 +286,7 @@ theorem metricCycleFour_cutGram_eq :
   rw [fundamentalCutGram_eq, metricCycleFour_fundamentalMatrix_eq]
   ext i j
   have hc : Fintype.card (CotreeIndex metricCycleFourTree) = 1 := by decide
-  by_cases h : i = j <;> simp [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply, h, hc]
+  by_cases h : i = j <;> simp [Matrix.add_apply, Matrix.mul_apply, h, hc]
 
 end
 
@@ -392,10 +389,6 @@ theorem metricTriangleDual_orthogonal :
   have h02 : (0 : Fin 3) ≠ 2 := by decide
   have h12 : (1 : Fin 3) ≠ 2 := by decide
   fin_cases v <;> cases u <;> norm_num [Network.incidence, metricTriangle, metricTriangleDual, Network.reorient, parallelNetwork, Network.addPolarEdge, seriesNetwork, h01, h02, h12, Ne.symm h01, Ne.symm h02, Ne.symm h12]
-  all_goals
-    have hl : (some (Sum.inl 0) : TriangleEdge) ≠ none := by decide
-    have hr : (some (Sum.inr 0) : TriangleEdge) ≠ none := by decide
-    simp [hl, hr]
 
 end
 

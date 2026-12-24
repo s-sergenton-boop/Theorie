@@ -182,6 +182,36 @@
    true
   ]
  },
+ "Theorie.Pavages.widePair.match_1.congr_eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
+ "Theorie.Pavages.widePair.match_1.congr_eq_2": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Exemples.Rectangle130x79.WideExample2",
+   "Exemples.WideExample4"
+  ],
+  "owner": "Exemples.Rectangle130x79.WideExample2",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.Network.CriticalGroup.congr_simp": {
   "bodies": [
    true,

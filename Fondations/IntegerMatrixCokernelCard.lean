@@ -39,9 +39,7 @@ theorem integerMatrixCokernel_card (A : Matrix ι ι ℤ) (hd : A.det ≠ 0) :
         Nat.card ((ι → ℤ) ⧸ N) :=
     Submodule.natAbs_det_equiv N e.toAddEquiv
   have hdet : LinearMap.det A.mulVecLin = A.det := by
-    first
-    | exact Matrix.det_mulVecLin A
-    | exact LinearMap.det_toLin' A
+    exact Matrix.det_mulVecLin A
   rw [he, hdet] at h
   exact h.symm
 

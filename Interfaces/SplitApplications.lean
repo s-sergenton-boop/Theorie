@@ -51,7 +51,7 @@ theorem split_divergence (s : SplitComponent T) :
   change (∑ i : Fin n, (splitNetwork T).incidence ℝ s i *
     (splitNetwork T).current (splitPotential T) i) = _
   by_cases ht : splitTop T = s <;> by_cases hb : splitBottom T = s
-  all_goals simp only [ht, hb, if_true, if_false] at hz ⊢
+  all_goals simp only [ht, hb, ite_true, ite_false] at hz ⊢
   all_goals linarith only [hz]
 
 /-- Kirchhoff's law holds at every nonpolar split cut. -/
@@ -104,7 +104,7 @@ theorem split_conductance_eq [Fintype (SplitComponent T)] :
     have hc := G.unitPotential_spec (splitTop T) (splitBottom T)
       (splitTop_ne_splitBottom T) (split_reaches_poles T)
     apply G.unitPotential_unique <;>
-      first | exact split_reaches_poles T | exact splitTop_ne_splitBottom T | exact hu | exact hc
+      first | exact split_reaches_poles T | exact hu | exact hc
   change G.divergence (G.unitPotential (splitTop T) (splitBottom T)
     (splitTop_ne_splitBottom T) (split_reaches_poles T)) (splitTop T) = _
   rw [he, Network.divergence_div]

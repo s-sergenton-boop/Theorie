@@ -79,7 +79,7 @@ theorem conformal_decomposition (L : Submodule ℤ (E → ℤ))
   have hall : ∀ n, Q n := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro z hz hn
       by_cases hzero : z = 0
       · subst z

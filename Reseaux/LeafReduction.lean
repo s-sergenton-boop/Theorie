@@ -58,8 +58,8 @@ theorem Network.divergence_erase_singleton_cut (a : V) (e : E)
   change (if G.tail i.val = a then G.current u i.val else 0) =
     (if G.head i.val = a then G.current u i.val else 0)
   by_cases ht : G.tail i.val = a
-  · rw [if_pos ht, if_pos (hn.mp ht)]
-  · rw [if_neg ht, if_neg (mt hn.mpr ht)]
+  · rw [ite_eq_left ht, ite_eq_left (hn.mp ht)]
+  · rw [ite_eq_right ht, ite_eq_right (mt hn.mpr ht)]
 
 /-- Move a pole to its unique neighbor. Harmonicity holds away from the new
 pair, including at the former pole if it is now an interior vertex. -/

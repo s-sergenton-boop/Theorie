@@ -69,8 +69,8 @@ theorem Network.cut_flux_eq_zero {S : Set V} {j : E → ℝ}
   apply Finset.sum_eq_zero
   intro v _
   by_cases hv : v ∈ S
-  · rw [if_pos hv, hbal v hv]
-  · rw [if_neg hv]
+  · rw [ite_eq_left hv, hbal v hv]
+  · rw [ite_eq_right hv]
 
 /-- Two crossing edges of a balanced cut carry equal absolute flow. -/
 theorem Network.abs_flow_eq_of_cut_pair {S : Set V} {j : E → ℝ} {e f : E}

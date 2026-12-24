@@ -97,18 +97,18 @@ theorem Network.threshold_current_product (G : Network V E) (D : Network U E)
   unfold Network.current at he ⊢
   have hh := thresholdIndicator_mul_of_gradient_eq he x y
   by_cases hm : G.HalfOpenContains D p q x y e
-  · rw [if_pos hm]
+  · rw [ite_eq_left hm]
     have hm' : min (p (G.tail e)) (p (G.head e)) ≤ y ∧
         y < max (p (G.tail e)) (p (G.head e)) ∧
         min (q (D.tail e)) (q (D.head e)) ≤ x ∧
         x < max (q (D.tail e)) (q (D.head e)) := hm
-    simpa only [if_pos hm'] using hh
-  · rw [if_neg hm]
+    simpa only [ite_eq_left hm'] using hh
+  · rw [ite_eq_right hm]
     have hm' : ¬ (min (p (G.tail e)) (p (G.head e)) ≤ y ∧
         y < max (p (G.tail e)) (p (G.head e)) ∧
         min (q (D.tail e)) (q (D.head e)) ≤ x ∧
         x < max (q (D.tail e)) (q (D.head e))) := hm
-    simpa only [if_neg hm'] using hh
+    simpa only [ite_eq_right hm'] using hh
 
 /-- Exact real-valued sum of edge membership indicators. -/
 theorem Network.halfOpen_indicator_sum [Fintype V] [Fintype U] [Fintype E]
@@ -157,9 +157,9 @@ theorem Network.halfOpenCount_eq [Fintype V] [Fintype U] [Fintype E]
   simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at hs
   unfold Network.halfOpenCount
   by_cases hp : 0 ≤ x ∧ x < W ∧ 0 ≤ y ∧ y < H
-  · rw [if_pos hp] at hs ⊢
+  · rw [ite_eq_left hp] at hs ⊢
     exact_mod_cast hs
-  · rw [if_neg hp] at hs ⊢
+  · rw [ite_eq_right hp] at hs ⊢
     exact_mod_cast hs
 
 /-- A point covered by a piece cannot be outside when the count has its polar value. -/
@@ -171,7 +171,7 @@ theorem Network.halfOpenContains_inside_of_count [Fintype E]
     (he : G.HalfOpenContains D p q x y e) : 0 ≤ x ∧ x < W ∧ 0 ≤ y ∧ y < H := by
   classical
   by_contra hn
-  rw [if_neg hn] at hc
+  rw [ite_eq_right hn] at hc
   change (Finset.univ.filter (G.HalfOpenContains D p q x y)).card = 0 at hc
   have hm : e ∈ Finset.univ.filter (G.HalfOpenContains D p q x y) :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩

@@ -15,9 +15,7 @@ theorem Network.edgeRank_add_potentialDimension (G : Network V E) (S : Finset E)
       Module.finrank ℚ (LinearMap.ker (((G.restrictEdges S).incidence ℚ)ᵀ).mulVecLin) =
       Fintype.card V := by
   have h := LinearMap.finrank_range_add_finrank_ker (((G.restrictEdges S).incidence ℚ)ᵀ).mulVecLin
-  change (((G.restrictEdges S).incidence ℚ)ᵀ).rank +
-    Module.finrank ℚ (LinearMap.ker (((G.restrictEdges S).incidence ℚ)ᵀ).mulVecLin) =
-      Module.finrank ℚ (V → ℚ) at h
+  rw [Matrix.finrank_range_mulVecLin] at h
   rw [Matrix.rank_transpose, Module.finrank_pi] at h
   exact h
 

@@ -51,11 +51,11 @@ theorem Network.reducedLaplacian_addPolarEdge_mulVec (G : Network V E) (a b : V)
   have hz : zeroExtend {b} z b = 0 := zeroExtend_boundary _ _ (by simp)
   have hs : ((if a = v.val then (1 : ℤ) else 0) - (if b = v.val then 1 else 0)) =
       groundedSource a b v := by
-    rw [if_neg hb.symm, sub_zero]
+    rw [ite_eq_right hb.symm, sub_zero]
     unfold groundedSource
     by_cases h : a = v.val
-    · rw [if_pos h, if_pos h.symm]
-    · rw [if_neg h, if_neg (Ne.symm h)]
+    · rw [ite_eq_left h, ite_eq_left h.symm]
+    · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
   rw [hz,sub_zero,hs]
 
 #print axioms Network.laplacian_addPolarEdge_mulVec

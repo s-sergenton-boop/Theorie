@@ -126,7 +126,7 @@ theorem Network.orderedIncidenceMinor_eq_zero_of_not_rootedForest
     ((G.incidence ℤ).submatrix (Pᶜ.orderEmbOfFin hc)
       (fun i => (e i).val)).det = 0 := by
   have hs := G.orderedIncidenceMinor_sq_eq_rootedForestIndicator P hc S e
-  rw [if_neg h] at hs
+  rw [ite_eq_right h] at hs
   rw [pow_two] at hs
   exact (mul_eq_zero.mp hs).elim id id
 

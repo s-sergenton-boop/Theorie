@@ -56,7 +56,7 @@ def Network.supportEdge (e : E) : (G.simpleSupport hl).edgeSet :=
 theorem Network.supportEdge_surjective : Function.Surjective (G.supportEdge hl) := by
   rintro ⟨p, hp⟩
   obtain ⟨x, y, rfl⟩ : ∃ x y : V, p = s(x, y) :=
-    Sym2.ind (f := fun q => ∃ x y : V, q = s(x, y)) (fun x y => ⟨x, y, rfl⟩) p
+    p.inductionOn (fun x y => ⟨x, y, rfl⟩)
   change G.Adj x y at hp
   rcases hp with ⟨e, ht, hh⟩ | ⟨e, ht, hh⟩
   · refine ⟨e, Subtype.ext ?_⟩

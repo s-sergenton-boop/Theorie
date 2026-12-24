@@ -40,9 +40,9 @@ theorem Tiling.horizontal_sum_in (T : Tiling W H n)
     fun _ hx => ⟨T.horizontal_open_subset_closed h i hx.1, hx.2⟩
   have he (i : Fin n) : volume (U i) = volume (F i) := by
     by_cases ha : T.HorizontalActive h i
-    · simp only [U, F, Tiling.horizontalOpen, Tiling.horizontalClosed, if_pos ha]
+    · simp only [U, F, Tiling.horizontalOpen, Tiling.horizontalClosed, ite_eq_left ha]
       apply measure_congr
-      exact ae_eq_set_inter Ioo_ae_eq_Icc (Filter.EventuallyEq.rfl)
+      exact ae_eq_set_inter Ioo_ae_eq_Icc (by rfl)
     · simp [U, F, Tiling.horizontalOpen, Tiling.horizontalClosed, ha]
   have hcover : (⋃ i, F i) = J := by
     ext x
@@ -103,7 +103,7 @@ private theorem local_balance_term (y z w h : ℝ) (hyz : y < z) :
     simp [hyz, hyz.le, hyz.ne]
   have h1 : y ≤ h ↔ y < h := le_iff_lt_or_eq.trans (or_iff_left hy)
   have h2 : h ≤ z ↔ h < z := le_iff_lt_or_eq.trans (or_iff_left (Ne.symm hz))
-  simp only [hy, hz, if_false, h1, h2]
+  simp only [hy, hz, ite_false, h1, h2]
 
 /-- At every interior height the upper and lower sides have equal total
 length inside J, even if several components share this height. -/

@@ -41,7 +41,7 @@ theorem Network.incidenceMinor_eq_zero_of_not_rootedForest
     ((G.reducedIncidence P ℤ).submatrix id (subsetIndexMap s)).det = 0 := by
   classical
   have hs := G.incidenceMinor_sq_eq_rootedForestIndicator P s
-  rw [if_neg h] at hs
+  rw [ite_eq_right h] at hs
   rw [pow_two] at hs
   exact (mul_eq_zero.mp hs).elim id id
 
@@ -54,7 +54,7 @@ theorem Network.incidenceMinor_eq_one_or_neg_one_of_rootedForest
     ((G.reducedIncidence P ℤ).submatrix id (subsetIndexMap s)).det = -1 := by
   classical
   have hs := G.incidenceMinor_sq_eq_rootedForestIndicator P s
-  rw [if_pos h] at hs
+  rw [ite_eq_left h] at hs
   have hp : (((G.reducedIncidence P ℤ).submatrix id (subsetIndexMap s)).det - 1) *
       (((G.reducedIncidence P ℤ).submatrix id (subsetIndexMap s)).det + 1) = 0 := by
     nlinarith only [hs]
@@ -131,7 +131,7 @@ theorem Network.orderedIncidenceMinor_sq_eq_one
     change (G.reindexEdges b).IsRootedForest P
     exact (G.isRootedForest_reindexEdges_iff b P).mpr h
   have hi := G.orderedIncidenceMinor_sq_eq_rootedForestIndicator P hc Finset.univ u
-  rw [if_pos hr] at hi
+  rw [ite_eq_left hr] at hi
   exact hi
 
 

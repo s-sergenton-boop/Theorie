@@ -17,12 +17,12 @@ theorem transfer_prod_exclusion_indicator (D T : Finset E) :
       if Disjoint D T then 1 else 0 := by
   classical
   by_cases h : Disjoint D T
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply Finset.prod_eq_one
     intro e he
     have hn : e ∉ T := fun ht => Finset.disjoint_left.mp h he ht
     simp [hn]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ e ∈ D, e ∈ T := by
       by_contra hn
       apply h
@@ -39,11 +39,11 @@ theorem transfer_prod_containment_indicator (S T : Finset E) :
       if S ⊆ T then 1 else 0 := by
   classical
   by_cases h : S ⊆ T
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply Finset.prod_eq_one
     intro e he
     simp [h he]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hex : ∃ e ∈ S, e ∉ T := by
       by_contra hn
       apply h

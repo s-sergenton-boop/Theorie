@@ -133,7 +133,7 @@ theorem Network.weightedDirichlet_interior_eq_inv
     zeroExtend S ((G.weightedReducedLaplacian S c)⁻¹ *ᵥ
       (fun w : {w : V // w ∉ S} => j w.val -
         (G.weightedLaplacian c *ᵥ (fun a => if a ∈ S then q a else 0)) w.val)) v.val = _
-  rw [if_neg v.property, zeroExtend_interior, zero_add]
+  rw [ite_eq_right v.property, zeroExtend_interior, zero_add]
 
 /-- A balanced injection on a connected network admits a grounded weighted potential. -/
 theorem Network.exists_weightedGroundedPotential

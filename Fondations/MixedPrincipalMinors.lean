@@ -182,7 +182,7 @@ theorem transfer_exclusionDet_eq_sum_minors (M : Matrix E E R)
   classical
   let N : Matrix ↥D ↥D R := M.submatrix (Subtype.val : ↥D → E) (Subtype.val : ↥D → E)
   have h := signed_det_sub_diagonal_indicator_eq_sum_minors N (Finset.univ : Finset ↥D)
-  simp only [Finset.mem_univ, if_true, Finset.sdiff_self, Finset.empty_union] at h
+  simp only [Finset.mem_univ, ite_true, Finset.sdiff_self, Finset.empty_union] at h
   have hd : Matrix.diagonal (fun _ : ↥D => (1 : R)) = 1 := by simp
   rw [hd] at h
   have hu : (D.subtype (fun e => e ∈ D)) = Finset.univ := by

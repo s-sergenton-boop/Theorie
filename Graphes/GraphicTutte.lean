@@ -76,9 +76,9 @@ theorem Network.rankGenerating_zero_zero [CommSemiring R] (G : Network V E)
         have h2 : A.card - G.edgeRank A = 0 := by
           have hi : G.edgeRank A = A.card := h.2.1
           omega
-        rw [if_pos h,h1,h2]
+        rw [ite_eq_left h,h1,h2]
         simp
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         by_cases hr : G.edgeRank S = G.edgeRank A
         · have hn : A.card - G.edgeRank A ≠ 0 := by
             intro hz

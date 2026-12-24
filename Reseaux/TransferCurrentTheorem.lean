@@ -12,8 +12,7 @@ variable {E R : Type*} [DecidableEq E] [CommRing R]
 
 /-- J1. Coefficient of a squarefree monomial in a product of linear factors. -/
 theorem transfer_coeff_prod_one_add_X (A T : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (∏ e ∈ T, (1 + MvPolynomial.X e : MvPolynomial E R)) =
+    (∏ e ∈ T, (1 + MvPolynomial.X e : MvPolynomial E R)).coeff (edgeSetExponent A) =
       if A ⊆ T then 1 else 0 := by
   classical
   rw [Finset.prod_one_add, MvPolynomial.coeff_sum]
@@ -23,8 +22,7 @@ theorem transfer_coeff_prod_one_add_X (A T : Finset E) :
 
 /-- J1. Coefficient extraction for a single weighted edge set. -/
 theorem transfer_coeff_weighted_edgeSet (c : E → R) (A T : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (edgeSetWeight (fun e => MvPolynomial.C (c e) * (1 + MvPolynomial.X e)) T) =
+    (edgeSetWeight (fun e => MvPolynomial.C (c e) * (1 + MvPolynomial.X e)) T).coeff (edgeSetExponent A) =
       if A ⊆ T then edgeSetWeight c T else 0 := by
   classical
   unfold edgeSetWeight
@@ -56,9 +54,8 @@ omit [Fintype V] [DecidableEq V] in
 /-- J1. The prescribed-tree sum is the coefficient of the perturbed tree polynomial. -/
 theorem Network.coeff_weightedSpanningTreeSum_perturbation
     (G : Network V E) (g : V) (c : E → R) (A : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (G.weightedSpanningTreeSum g
-        (fun e => MvPolynomial.C (c e) * (1 + MvPolynomial.X e))) =
+    (G.weightedSpanningTreeSum g
+      (fun e => MvPolynomial.C (c e) * (1 + MvPolynomial.X e))).coeff (edgeSetExponent A) =
       G.weightedSpanningTreeContainingSum g c A := by
   classical
   unfold Network.weightedSpanningTreeSum Network.weightedSpanningTreeContainingSum

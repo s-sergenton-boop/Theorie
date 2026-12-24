@@ -162,7 +162,7 @@ theorem moveList_continuous (vs : List V) (x : ℝ) : Continuous (fun y => D.mov
   | nil => exact continuous_const
   | cons v vs ih =>
     change Continuous (fun y => D.localMotion v y (D.moveList vs y x))
-    exact (D.localMotion_continuous v).comp (continuous_id.prodMk ih)
+    exact (D.localMotion_continuous v).comp₂ continuous_id ih
 
 theorem moveList_strict (vs : List V) (y : ℝ) (hy : ∀ v, y ≠ L.height v) :
     StrictMono (D.moveList vs y) := by

@@ -26,8 +26,7 @@ theorem Network.rootedForestPolynomial_eq_sum_monomial
 /-- D4. Exact coefficient at an edge-set exponent. -/
 theorem Network.rootedForestPolynomial_coeff_edgeSet
     (G : Network V E) (B : Finset V) (A : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (G.rootedForestPolynomial B) =
+    (G.rootedForestPolynomial B).coeff (edgeSetExponent A) =
         if A ∈ G.rootedSpanningForests B then 1 else 0 := by
   classical
   rw [G.rootedForestPolynomial_eq_sum_monomial,
@@ -41,13 +40,13 @@ theorem Network.rootedForestPolynomial_coeff_eq_zero
     (G : Network V E) (B : Finset V) (d : E →₀ ℕ)
     (h : ∀ A ∈ G.rootedSpanningForests B,
       edgeSetExponent A ≠ d) :
-    MvPolynomial.coeff d (G.rootedForestPolynomial B) = 0 := by
+    (G.rootedForestPolynomial B).coeff d = 0 := by
   classical
   rw [G.rootedForestPolynomial_eq_sum_monomial,
     MvPolynomial.coeff_sum]
   apply Finset.sum_eq_zero
   intro A hA
-  rw [MvPolynomial.coeff_monomial, if_neg (h A hA)]
+  rw [MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm (h A hA))]
 
 /-- D4. Exact characterization of polynomial support. -/
 theorem Network.mem_rootedForestPolynomial_support
@@ -65,20 +64,20 @@ theorem Network.mem_rootedForestPolynomial_support
     intro A hA he
     exact hn ⟨A, hA, he⟩
   · rintro ⟨A, hA, rfl⟩
-    rw [G.rootedForestPolynomial_coeff_edgeSet, if_pos hA]
+    rw [G.rootedForestPolynomial_coeff_edgeSet, ite_eq_left hA]
     norm_num
 
 /-- D4. Every coefficient is zero or one. -/
 theorem Network.rootedForestPolynomial_coeff_zero_or_one
     (G : Network V E) (B : Finset V) (d : E →₀ ℕ) :
-    MvPolynomial.coeff d (G.rootedForestPolynomial B) = 0 ∨
-      MvPolynomial.coeff d (G.rootedForestPolynomial B) = 1 := by
+    (G.rootedForestPolynomial B).coeff d = 0 ∨
+      (G.rootedForestPolynomial B).coeff d = 1 := by
   classical
   by_cases h : ∃ A ∈ G.rootedSpanningForests B,
       edgeSetExponent A = d
   · obtain ⟨A, hA, rfl⟩ := h
     right
-    rw [G.rootedForestPolynomial_coeff_edgeSet, if_pos hA]
+    rw [G.rootedForestPolynomial_coeff_edgeSet, ite_eq_left hA]
   · left
     apply G.rootedForestPolynomial_coeff_eq_zero B d
     intro A hA he
@@ -86,8 +85,7 @@ theorem Network.rootedForestPolynomial_coeff_zero_or_one
 
 theorem Network.spanningTreePolynomial_coeff_edgeSet
     (G : Network V E) (b : V) (A : Finset E) :
-    MvPolynomial.coeff (edgeSetExponent A)
-      (G.spanningTreePolynomial b) =
+    (G.spanningTreePolynomial b).coeff (edgeSetExponent A) =
         if A ∈ G.spanningTrees b then 1 else 0 := by
   rw [G.spanningTreePolynomial_eq_rootedForestPolynomial]
   exact G.rootedForestPolynomial_coeff_edgeSet {b} A
@@ -109,7 +107,7 @@ theorem Network.rootedForestPolynomial_support_le_one
 theorem Network.rootedForestPolynomial_coeff_eq_zero_of_one_lt
     (G : Network V E) (B : Finset V) (d : E →₀ ℕ)
     (e : E) (he : 1 < d e) :
-    MvPolynomial.coeff d (G.rootedForestPolynomial B) = 0 := by
+    (G.rootedForestPolynomial B).coeff d = 0 := by
   by_contra hn
   have hd := MvPolynomial.mem_support_iff.mpr hn
   exact (not_lt_of_ge (G.rootedForestPolynomial_support_le_one B d hd e)) he
@@ -117,7 +115,7 @@ theorem Network.rootedForestPolynomial_coeff_eq_zero_of_one_lt
 theorem Network.spanningTreePolynomial_coeff_eq_zero_of_one_lt
     (G : Network V E) (b : V) (d : E →₀ ℕ)
     (e : E) (he : 1 < d e) :
-    MvPolynomial.coeff d (G.spanningTreePolynomial b) = 0 := by
+    (G.spanningTreePolynomial b).coeff d = 0 := by
   rw [G.spanningTreePolynomial_eq_rootedForestPolynomial]
   exact G.rootedForestPolynomial_coeff_eq_zero_of_one_lt {b} d e he
 

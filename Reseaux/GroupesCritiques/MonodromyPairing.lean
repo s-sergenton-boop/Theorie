@@ -485,9 +485,9 @@ private theorem groundedGeneralizedInverse_mulVec (G : Network V E) (b : V)
       by_cases hw : w ∉ ({b} : Finset V)
       · rw [show w = (⟨w, hw⟩ : {w : V // w ∉ ({b} : Finset V)}).val from rfl,
           zeroExtend_interior]
-        simp only [groundedGeneralizedInverse, dif_pos hv, dif_pos hw, z, i]
+        simp only [groundedGeneralizedInverse, dite_eq_left hv, dite_eq_left hw, z, i]
       · rw [zeroExtend_boundary _ _ (not_not.mp hw)]
-        simp only [groundedGeneralizedInverse, dif_pos hv, dif_neg hw]
+        simp only [groundedGeneralizedInverse, dite_eq_left hv, dite_eq_right hw]
     change dotProduct (groundedGeneralizedInverse G b v) x = _
     rw [he, dotProduct_comm]
     rw [show v = i.val from rfl, zeroExtend_interior]
@@ -498,7 +498,7 @@ private theorem groundedGeneralizedInverse_mulVec (G : Network V E) (b : V)
     change dotProduct (groundedGeneralizedInverse G b v) x = 0
     have he : groundedGeneralizedInverse G b v = 0 := by
       funext w
-      simp only [groundedGeneralizedInverse, dif_neg hv, Pi.zero_apply]
+      simp only [groundedGeneralizedInverse, dite_eq_right hv, Pi.zero_apply]
     rw [he, zero_dotProduct]
 
 omit [DecidableEq V] in

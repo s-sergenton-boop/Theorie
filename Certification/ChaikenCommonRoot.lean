@@ -88,7 +88,7 @@ theorem chaikenCommonRoot_matchingSign :
   apply Units.ext
   have h := (chaikenCommonRootNetwork.restrictEdges (Finset.univ : Finset Unit)).rootCorrespondencePerm_pair_sign (0 : Fin 3) 1 2 (by decide) (by decide) chaikenCommonRoot_full_doubleRooted
   have ho : ((0 : Fin 3) < 1 ↔ (0 : Fin 3) < 2) := by decide
-  rw [if_pos ho] at h
+  rw [ite_eq_left ho] at h
   exact h
 
 /-- F2. The deleted-position sign is negative. -/
