@@ -1060,3 +1060,94 @@ end WhitneyGraphicalIsomorphismCompatibility
 
 
 end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+section WhitneySimultaneousEdgeTransport
+
+variable {V W E K : Type*} [Fintype V] [Fintype W]
+
+theorem whitneyTwoIsomorphic_reindex_both
+    (G : Network V E) (H : Network W E) (p : K ≃ E)
+    (h : WhitneyTwoIsomorphic G H (Equiv.refl E)) :
+    WhitneyTwoIsomorphic (G.reindexEdges p) (H.reindexEdges p)
+      (Equiv.refl K) := by
+  have h₁ := whitneyTwoIsomorphic_reindexEdges G p
+  have h₂ := whitneyTwoIsomorphic_reindexEdges H p
+  have ht := whitneyTwoIsomorphic_trans
+    (whitneyTwoIsomorphic_trans h₁ h) (whitneyTwoIsomorphic_symm h₂)
+  simpa only [Equiv.trans_refl, Equiv.self_trans_symm] using ht
+
+#print axioms whitneyTwoIsomorphic_reindex_both
+
+end WhitneySimultaneousEdgeTransport
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+section WhitneyEmptyNetworks
+variable {V E W F : Type*} [Fintype V] [Fintype W]
+
+theorem whitneyTwoIsomorphic_of_isEmpty_edges
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    [IsEmpty E] [IsEmpty F] :
+    WhitneyTwoIsomorphic G H f := by
+  classical
+  let : IsEmpty {v : V // ¬ whitneyIsolated G v} :=
+    ⟨fun v => v.property (fun e => isEmptyElim e)⟩
+  let : IsEmpty {v : W // ¬ whitneyIsolated H v} :=
+    ⟨fun v => v.property (fun e => isEmptyElim e)⟩
+  let p : {v : V // ¬ whitneyIsolated G v} ≃
+      {v : W // ¬ whitneyIsolated H v} :=
+    { toFun := fun v => isEmptyElim v
+      invFun := fun v => isEmptyElim v
+      left_inv := fun v => isEmptyElim v
+      right_inv := fun v => isEmptyElim v }
+  have hG : WhitneyTwoIsomorphic G (whitneyRemoveIsolated G) (Equiv.refl E) :=
+    whitneyEquivalent_representativeRemoveIsolated G
+  have hH : WhitneyTwoIsomorphic H (whitneyRemoveIsolated H) (Equiv.refl F) :=
+    whitneyEquivalent_representativeRemoveIsolated H
+  have h : WhitneyTwoIsomorphic (whitneyRemoveIsolated G)
+      (whitneyRemoveIsolated H) f := by
+    apply whitneyTwoIsomorphic_of_graphicalIsomorphism _ _ p f
+    intro e
+    exact isEmptyElim e
+  simpa using whitneyTwoIsomorphic_trans
+    (whitneyTwoIsomorphic_trans hG h) (whitneyTwoIsomorphic_symm hH)
+
+#print axioms whitneyTwoIsomorphic_of_isEmpty_edges
+end WhitneyEmptyNetworks
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+/-- An incidence-preserving vertex equivalence preserves
+the unordered endpoints of every loopless source edge. -/
+theorem whitney_endpoints_of_incidence
+    {V W E F : Type*}
+    (G : Network V E) (H : Network W F)
+    (p : V ≃ W) (f : E ≃ F)
+    (hlG : ∀ e : E, G.tail e ≠ G.head e)
+    (hp : ∀ (v : V) (e : E),
+      (G.tail e = v ∨ G.head e = v) ↔
+        (H.tail (f e) = p v ∨
+          H.head (f e) = p v)) :
+    ∀ e : E,
+      (p (G.tail e) = H.tail (f e) ∧
+        p (G.head e) = H.head (f e)) ∨
+      (p (G.tail e) = H.head (f e) ∧
+        p (G.head e) = H.tail (f e)) := by
+  intro e
+  have ht := (hp (G.tail e) e).mp (Or.inl rfl)
+  have hh := (hp (G.head e) e).mp (Or.inr rfl)
+  have hn : p (G.tail e) ≠ p (G.head e) :=
+    fun h => hlG e (p.injective h)
+  rcases ht with ht | ht <;> rcases hh with hh | hh
+  · exact False.elim (hn (ht.symm.trans hh))
+  · exact Or.inl ⟨ht.symm, hh.symm⟩
+  · exact Or.inr ⟨ht.symm, hh.symm⟩
+  · exact False.elim (hn (ht.symm.trans hh))
+
+#print axioms whitney_endpoints_of_incidence
+
+end Theorie.Reseaux

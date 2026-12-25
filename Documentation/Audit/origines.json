@@ -308,6 +308,21 @@
    true
   ]
  },
+ "Theorie.Reseaux.Network.edgePartBoundary.eq_1": {
+  "bodies": [
+   true,
+   true
+  ],
+  "modules": [
+   "Matroides.WhitneyCircuitPermutations",
+   "Matroides.WhitneyVirtualEdges"
+  ],
+  "owner": "Matroides.WhitneyCircuitPermutations",
+  "types": [
+   true,
+   true
+  ]
+ },
  "Theorie.Reseaux.Network.polarClass.eq_1": {
   "bodies": [
    true,

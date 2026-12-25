@@ -394,3 +394,167 @@ theorem network_graphicBlock_iff_of_vertexEmbedding
 end GraphicBlockIdentification
 
 end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+open Theorie.Matroides
+
+variable {V E W F : Type*}
+variable [Fintype V] [Fintype E] [DecidableEq E]
+variable [Fintype W] [Fintype F] [DecidableEq F]
+
+theorem graphicBlock_map_of_matroid_equiv
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid)
+    (S : Finset E) (hS : G.IsGraphicBlock S) :
+    H.IsGraphicBlock (S.map f.toEmbedding) := by
+  classical
+  obtain ⟨a, ha⟩ := (G.isGraphicBlock_iff_componentSupport S).mp hS
+  let x : H.graphicMatroid.E := ⟨f a.val, by simp⟩
+  have hg : f '' G.graphicMatroid.E = H.graphicMatroid.E := by
+    rw [G.graphicMatroid_ground, H.graphicMatroid_ground]
+    exact Set.image_univ_of_surjective f.surjective
+  have hc := (G.graphicMatroid_map_eq_iff_circuit H f).mp hm
+  have ht := matroidComponentSupport_image_eq_of_circuit_equiv
+    G.graphicMatroid H.graphicMatroid f hg hc a x rfl
+  apply (H.isGraphicBlock_iff_componentSupport _).mpr
+  refine ⟨x, ?_⟩
+  rw [Finset.coe_map]
+  change f '' (S : Set E) = matroidComponentSupport H.graphicMatroid x
+  rw [ha]
+  exact ht
+
+#print axioms graphicBlock_map_of_matroid_equiv
+
+end Theorie.Reseaux
+namespace Theorie.Reseaux
+
+open Theorie.Matroides
+
+variable {V E W F : Type*}
+variable [Fintype V] [Fintype E] [DecidableEq E]
+variable [Fintype W] [Fintype F] [DecidableEq F]
+
+theorem graphicBlock_map_iff_of_matroid_equiv
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid)
+    (S : Finset E) :
+    G.IsGraphicBlock S ↔ H.IsGraphicBlock (S.map f.toEmbedding) := by
+  constructor
+  · exact graphicBlock_map_of_matroid_equiv G H f hm S
+  · intro hS
+    have hc := (G.graphicMatroid_map_eq_iff_circuit H f).mp hm
+    have hi : H.graphicMatroid.mapEquiv f.symm = G.graphicMatroid := by
+      apply (H.graphicMatroid_map_eq_iff_circuit G f.symm).mpr
+      intro C
+      simpa using (hc (f.symm '' C)).symm
+    have ht := graphicBlock_map_of_matroid_equiv H G f.symm hi
+      (S.map f.toEmbedding) hS
+    have heq : (S.map f.toEmbedding).map f.symm.toEmbedding = S := by
+      ext e
+      simp
+    rw [heq] at ht
+    exact ht
+
+#print axioms graphicBlock_map_iff_of_matroid_equiv
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+open Theorie.Matroides
+open scoped Matroid
+
+section LocalMatroidTransport
+
+variable {V E W F : Type*}
+variable [Fintype V] [Fintype E] [DecidableEq E]
+variable [Fintype W] [Fintype F] [DecidableEq F]
+
+theorem incidentSubnetwork_matroid_equiv
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid)
+    (S : Finset E) :
+    (G.incidentSubnetwork S).graphicMatroid.mapEquiv (whitneyLocalEdgeEquiv f S) =
+      (H.incidentSubnetwork (S.map f.toEmbedding)).graphicMatroid := by
+  classical
+  let T := S.map f.toEmbedding
+  let g := whitneyLocalEdgeEquiv f S
+  let i : ↥S ↪ E := Function.Embedding.subtype _
+  let j : ↥T ↪ F := Function.Embedding.subtype _
+  have hG : (G.incidentSubnetwork S).graphicMatroid.mapEmbedding i =
+      G.graphicMatroid ↾ (S : Set E) := by
+    rw [G.incidentSubnetwork_graphicMatroid]
+    exact G.restrictEdges_graphicMatroid_map S
+  have hH : (H.incidentSubnetwork T).graphicMatroid.mapEmbedding j =
+      H.graphicMatroid ↾ (T : Set F) := by
+    rw [H.incidentSubnetwork_graphicMatroid]
+    exact H.restrictEdges_graphicMatroid_map T
+  have hT : (T : Set F) = f '' (S : Set E) := by
+    rw [Finset.coe_map]
+    rfl
+  have hr : (G.graphicMatroid ↾ (S : Set E)).mapEquiv f =
+      H.graphicMatroid ↾ (T : Set F) := by
+    rw [matroid_mapEquiv_restrict_eq, hm, hT]
+  apply ((G.incidentSubnetwork S).graphicMatroid_map_eq_iff_indep
+    (H.incidentSubnetwork T) g).mpr
+  intro I
+  have h1 := matroid_mapEmbedding_image_indep_iff
+    (G.incidentSubnetwork S).graphicMatroid i I
+  have h2 := matroid_mapEmbedding_image_indep_iff
+    (H.incidentSubnetwork T).graphicMatroid j (g '' I)
+  rw [hG] at h1
+  rw [hH] at h2
+  have heq : j '' (g '' I) = f '' (i '' I) := by
+    rw [Set.image_image, Set.image_image]
+    rfl
+  rw [heq, ← hr] at h2
+  change (G.incidentSubnetwork S).graphicMatroid.Indep I ↔
+    (H.incidentSubnetwork T).graphicMatroid.Indep (g '' I)
+  rw [← h1, ← h2, Matroid.mapEquiv_indep_iff]
+  simp
+
+#print axioms incidentSubnetwork_matroid_equiv
+
+end LocalMatroidTransport
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+open Theorie.Matroides
+
+section BlockDecompositionUniqueness
+
+variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
+
+theorem whitney_graphicBlock_eq_of_common_edge
+    (G : Network V E) (A B : Finset E)
+    (hA : G.IsGraphicBlock A) (hB : G.IsGraphicBlock B)
+    (e : E) (heA : e ∈ A) (heB : e ∈ B) : A = B := by
+  classical
+  obtain ⟨a, ha⟩ := (G.isGraphicBlock_iff_componentSupport A).mp hA
+  obtain ⟨b, hb⟩ := (G.isGraphicBlock_iff_componentSupport B).mp hB
+  let x : G.graphicMatroid.E := ⟨e, by rw [G.graphicMatroid_ground]; exact Set.mem_univ e⟩
+  have hxA : x.val ∈ matroidComponentSupport G.graphicMatroid a := by
+    rw [← ha]
+    exact heA
+  have hxB : x.val ∈ matroidComponentSupport G.graphicMatroid b := by
+    rw [← hb]
+    exact heB
+  rcases matroidComponent_eq_or_disjoint G.graphicMatroid a b with hab | hab
+  · have hs : matroidComponentSupport G.graphicMatroid a =
+        matroidComponentSupport G.graphicMatroid b := by
+      unfold matroidComponentSupport
+      rw [hab]
+    ext y
+    change y ∈ (A : Set E) ↔ y ∈ (B : Set E)
+    rw [ha, hb, hs]
+  · have hxa := (mem_matroidComponentSupport_iff G.graphicMatroid a x).mp hxA
+    have hxb := (mem_matroidComponentSupport_iff G.graphicMatroid b x).mp hxB
+    exact False.elim ((Set.disjoint_left.mp hab) hxa hxb)
+
+#print axioms whitney_graphicBlock_eq_of_common_edge
+end BlockDecompositionUniqueness
+
+end Theorie.Reseaux

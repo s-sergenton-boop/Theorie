@@ -1,68 +1,68 @@
 {
  "abbrev": {
-  "direct": 44,
-  "non retrouvé": 162,
-  "référence transitive": 78
+  "direct": 45,
+  "non retrouvé": 173,
+  "référence transitive": 84
  },
  "candidats publics localisés": {
-  "direct": 4409,
-  "non retrouvé": 689,
-  "référence transitive": 306
+  "direct": 4830,
+  "non retrouvé": 692,
+  "référence transitive": 307
  },
  "constructor": {
   "direct": 0,
-  "non retrouvé": 7,
-  "référence transitive": 33
+  "non retrouvé": 11,
+  "référence transitive": 37
  },
  "def": {
-  "direct": 703,
+  "direct": 743,
   "non retrouvé": 216,
   "référence transitive": 59
  },
  "ensemble": {
-  "direct": 4409,
-  "non retrouvé": 1737,
-  "référence transitive": 1797
+  "direct": 4830,
+  "non retrouvé": 1788,
+  "référence transitive": 1967
  },
  "génération certain": {
   "direct": 0,
-  "non retrouvé": 20,
-  "référence transitive": 42
+  "non retrouvé": 26,
+  "référence transitive": 48
  },
  "génération indéterminé": {
-  "direct": 4409,
-  "non retrouvé": 760,
-  "référence transitive": 330
+  "direct": 4830,
+  "non retrouvé": 763,
+  "référence transitive": 331
  },
  "génération possible": {
   "direct": 0,
-  "non retrouvé": 957,
-  "référence transitive": 1425
+  "non retrouvé": 999,
+  "référence transitive": 1588
  },
  "inductive": {
-  "direct": 2,
-  "non retrouvé": 1,
+  "direct": 4,
+  "non retrouvé": 3,
   "référence transitive": 1
  },
  "instance": {
-  "direct": 2,
+  "direct": 3,
   "non retrouvé": 22,
   "référence transitive": 4
  },
  "privé": {
   "direct": 0,
-  "non retrouvé": 205,
+  "non retrouvé": 220,
   "référence transitive": 32
  },
  "public": {
-  "direct": 4409,
-  "non retrouvé": 1532,
-  "référence transitive": 1765
+  "direct": 4830,
+  "non retrouvé": 1568,
+  "référence transitive": 1935
  },
  "recursor": {
   "direct": 0,
-  "non retrouvé": 13,
-  "référence transitive": 9
+  "non retrouvé": 15,
+  "référence transitive": 11
  },
  "structure": {
   "direct": 14,
@@ -70,8 +70,8 @@
   "référence transitive": 4
  },
  "theorem": {
-  "direct": 3644,
-  "non retrouvé": 1316,
-  "référence transitive": 1609
+  "direct": 4021,
+  "non retrouvé": 1348,
+  "référence transitive": 1767
  }
 }

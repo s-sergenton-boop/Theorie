@@ -241,3 +241,7 @@ IX.L.1 : A1–A6 et B1–B7 ; certificat I1. Les 14 objectifs sont intégrés et
 ## Mission024 — Intégration partielle d’IX.L.2 et certificat I2
 
 Lot 196 en préparation, 23 décembre 2026. C1–C6, D1–D2 et I2 : 9/9 objectifs intégrés et compilés. Couverture cumulée d’IX.L : 23/60, dont 13/13 pour IX.L.1, 8/14 pour IX.L.2 et 2/5 certificats. Sens direct de la 2-isomorphie de Whitney, caractérisation des cocircuits non séparants et reconstruction d’incidence sous les hypothèses établies. D3–D8, IX.L.3–4 et les autres certificats restent différés. Certification officielle réussie le 23 décembre 2026 ; P3 approuvée et publication autorisée le 23 décembre 2026. Aucun lancement de mission suivante ni autorisation de publication implicite.
+
+## Mission025 — Achèvement de l’intégration d’IX.L.2
+
+25 décembre 2026. D3–D8 : six objectifs intégrés et certifiés. Théorème général de 2-isomorphie de Whitney et spécialisation unilatérale aux réseaux 3-connexes dans leurs périmètres respectifs. Couverture locale cumulée : 29/60, dont 13/13 pour IX.L.1, 14/14 pour IX.L.2 et 2/5 certificats. Certification officielle réussie le 25 décembre 2026 ; approbation P3 obtenue le 25 décembre 2026. Programme scientifique approuvé inchangé. IX.L.3–4 et les trois autres certificats restent différés. Aucune mission suivante engagée. Publication du lot 197 explicitement autorisée le 25 décembre 2026.

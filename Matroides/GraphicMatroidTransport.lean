@@ -1,5 +1,6 @@
 import Matroides.MatroidTransport
 import Matroides.GraphicMatroid
+import Matroides.MatroidSeparations
 
 /-! # Graphic matroid transport, duality and minors -/
 
@@ -304,4 +305,125 @@ theorem Network.graphicMatroid_contractEdge [DecidableEq V] (G : Network V E) (e
 #print axioms Network.graphicMatroid_contractEdge
 
 
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+section LocalEdgeEquivalence
+
+variable {E F : Type*}
+
+def whitneyLocalEdgeEquiv (f : E ≃ F) (S : Finset E) :
+    ↥S ≃ ↥(S.map f.toEmbedding) where
+  toFun e := ⟨f e.val, Finset.mem_map.mpr ⟨e.val, e.property, rfl⟩⟩
+  invFun x := ⟨f.symm x.val, by
+    obtain ⟨e, he, hex⟩ := Finset.mem_map.mp x.property
+    change f e = x.val at hex
+    rw [← hex, Equiv.symm_apply_apply]
+    exact he⟩
+  left_inv e := Subtype.ext (f.symm_apply_apply e.val)
+  right_inv x := Subtype.ext (f.apply_symm_apply x.val)
+
+@[simp] theorem whitneyLocalEdgeEquiv_val
+    (f : E ≃ F) (S : Finset E) (e : ↥S) :
+    (whitneyLocalEdgeEquiv f S e).val = f e.val := rfl
+
+@[simp] theorem whitneyLocalEdgeEquiv_symm_val
+    (f : E ≃ F) (S : Finset E) (x : ↥(S.map f.toEmbedding)) :
+    ((whitneyLocalEdgeEquiv f S).symm x).val = f.symm x.val := rfl
+
+#print axioms whitneyLocalEdgeEquiv
+#print axioms whitneyLocalEdgeEquiv_val
+#print axioms whitneyLocalEdgeEquiv_symm_val
+
+end LocalEdgeEquivalence
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+open Theorie.Matroides
+section WhitneyLambdaTransport
+variable {V E W F : Type*} [Fintype V] [Fintype E] [DecidableEq E] [Fintype W] [Fintype F] [DecidableEq F]
+
+theorem whitney_lambda_image_eq
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid)
+    (X : Set E) :
+    matroidLambda G.graphicMatroid X = matroidLambda H.graphicMatroid (f '' X) := by
+  classical
+  have hr := (G.graphicMatroid_map_eq_iff_rank H f).mp hm
+  have hc : f '' Xᶜ = (f '' X)ᶜ := by
+    ext y
+    simp
+  have hu : f '' (Set.univ : Set E) = (Set.univ : Set F) := by simp
+  unfold matroidLambda matroidNatRank
+  rw [G.graphicMatroid_ground, H.graphicMatroid_ground]
+  have hsE : (Set.univ : Set E) \ X = Xᶜ := by
+    ext x
+    simp
+  have hsF : (Set.univ : Set F) \ (f '' X) = (f '' X)ᶜ := by
+    ext x
+    simp
+  rw [hsE, hsF]
+  rw [hr X, hr Xᶜ, hr Set.univ, hc, hu]
+
+#print axioms whitney_lambda_image_eq
+end WhitneyLambdaTransport
+end Theorie.Reseaux
+namespace Theorie.Reseaux
+open Theorie.Matroides
+section WhitneySeparationTransport
+variable {V E W F : Type*} [Fintype V] [Fintype E] [DecidableEq E] [Fintype W] [Fintype F] [DecidableEq F]
+
+theorem whitney_exactTwoSeparation_image
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid) (X : Set E)
+    (hs : MatroidExactKSeparation G.graphicMatroid 2 X) :
+    MatroidExactKSeparation H.graphicMatroid 2 (f '' X) := by
+  classical
+  obtain ⟨_, h1, h2, hl⟩ := (matroid_exactTwoSeparation_iff G.graphicMatroid X).mp hs
+  have hc : f '' Xᶜ = (f '' X)ᶜ := by
+    ext y
+    simp
+  have hn (S : Set E) : (f '' S).ncard = S.ncard :=
+    Set.ncard_image_of_injective S f.injective
+  apply (matroid_exactTwoSeparation_iff H.graphicMatroid _).mpr
+  refine ⟨by simp, ?_, ?_, ?_⟩
+  · rw [hn]
+    exact h1
+  · have hG : G.graphicMatroid.E \ X = Xᶜ := by
+      ext e
+      simp
+    have hH : H.graphicMatroid.E \ (f '' X) = (f '' X)ᶜ := by
+      ext e
+      simp
+    rw [hG] at h2
+    rw [hH, ← hc, hn]
+    exact h2
+  · rw [← whitney_lambda_image_eq G H f hm X]
+    exact hl
+
+#print axioms whitney_exactTwoSeparation_image
+end WhitneySeparationTransport
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+section WhitneyPartitionInductionStep
+open Theorie.Matroides
+universe u v
+variable {V W : Type u} {E F : Type v}
+variable [Fintype V] [Fintype W] [Fintype E] [Fintype F]
+open Classical
+
+omit [Fintype E] [Fintype F] [Fintype W] in
+theorem whitney_graphicMatroid_decEq_congr
+    (G : Network V E) (i j : DecidableEq E) :
+    @Network.graphicMatroid V E _ i G = @Network.graphicMatroid V E _ j G := by
+  have h : i = j := Subsingleton.elim _ _
+  cases h
+  rfl
+
+#print axioms whitney_graphicMatroid_decEq_congr
+
+end WhitneyPartitionInductionStep
 end Theorie.Reseaux

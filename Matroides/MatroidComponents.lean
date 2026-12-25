@@ -819,3 +819,378 @@ theorem matroid_mapEmbedding_connected_iff (M : Matroid α)
 end EmbeddingConnectedness
 
 end Theorie.Matroides
+
+namespace Theorie.Matroides
+
+section ComponentTransport
+
+variable {α β : Type*}
+
+theorem sameMatroidComponent_iff_of_circuit_equiv
+    (M : Matroid α) (N : Matroid β) (f : α ≃ β)
+    (hc : ∀ C : Set α, M.IsCircuit C ↔ N.IsCircuit (f '' C))
+    (a b : M.E) (x y : N.E)
+    (hx : f a.val = x.val) (hy : f b.val = y.val) :
+    SameMatroidComponent M a b ↔ SameMatroidComponent N x y := by
+  constructor
+  · rintro (hab | ⟨C, hC, ha, hb⟩)
+    · exact Or.inl (Subtype.ext (hx.symm.trans ((congrArg (fun z : M.E => f z.val) hab).trans hy)))
+    · exact Or.inr ⟨f '' C, (hc C).mp hC, ⟨a.val, ha, hx⟩, ⟨b.val, hb, hy⟩⟩
+  · rintro (hxy | ⟨D, hD, hxD, hyD⟩)
+    · exact Or.inl (Subtype.ext (f.injective (hx.trans ((congrArg Subtype.val hxy).trans hy.symm))))
+    · let C : Set α := f ⁻¹' D
+      have heq : f '' C = D := Set.image_preimage_eq _ f.surjective
+      have hC : M.IsCircuit C := (hc C).mpr (heq.symm ▸ hD)
+      exact Or.inr ⟨C, hC, by simpa [C, hx] using hxD, by simpa [C, hy] using hyD⟩
+
+#print axioms sameMatroidComponent_iff_of_circuit_equiv
+
+end ComponentTransport
+
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+
+variable {α β : Type*}
+
+theorem matroidComponentSupport_image_eq_of_circuit_equiv
+    (M : Matroid α) (N : Matroid β) (f : α ≃ β)
+    (hg : f '' M.E = N.E)
+    (hc : ∀ C : Set α, M.IsCircuit C ↔ N.IsCircuit (f '' C))
+    (a : M.E) (x : N.E) (hx : f a.val = x.val) :
+    f '' matroidComponentSupport M a = matroidComponentSupport N x := by
+  ext z
+  constructor
+  · rintro ⟨b, hb, rfl⟩
+    have hbE := matroidComponentSupport_subset_ground M a hb
+    let u : M.E := ⟨b, hbE⟩
+    have hfE : f b ∈ N.E := by
+      rw [← hg]
+      exact ⟨b, hbE, rfl⟩
+    let v : N.E := ⟨f b, hfE⟩
+    apply (mem_matroidComponentSupport_iff N x v).mpr
+    apply (sameMatroidComponent_iff_of_circuit_equiv M N f hc a u x v hx rfl).mp
+    exact (mem_matroidComponentSupport_iff M a u).mp hb
+  · intro hz
+    have hzE := matroidComponentSupport_subset_ground N x hz
+    rw [← hg] at hzE
+    obtain ⟨b, hbE, hbz⟩ := hzE
+    let u : M.E := ⟨b, hbE⟩
+    let v : N.E := ⟨z, matroidComponentSupport_subset_ground N x hz⟩
+    refine ⟨b, ?_, hbz⟩
+    apply (mem_matroidComponentSupport_iff M a u).mpr
+    apply (sameMatroidComponent_iff_of_circuit_equiv M N f hc a u x v hx hbz).mpr
+    exact (mem_matroidComponentSupport_iff N x v).mp hz
+
+#print axioms matroidComponentSupport_image_eq_of_circuit_equiv
+
+end Theorie.Matroides
+namespace Theorie.Matroides
+
+open scoped Matroid
+
+section MatroidComponentConfinement
+
+variable {α : Type*}
+
+theorem whitney_componentSupport_confined_of_circuits
+    (M : Matroid α) (S : Set α)
+    (hc : ∀ C : Set α, M.IsCircuit C → C ⊆ S ∨ C ⊆ Sᶜ)
+    (e : M.E) (he : e.val ∈ S) :
+    matroidComponentSupport M e ⊆ S := by
+  rintro x ⟨f, hf, rfl⟩
+  change SameMatroidComponent M e f at hf
+  rcases hf with hef | ⟨C, hC, heC, hfC⟩
+  · simpa only [← hef] using he
+  · rcases hc C hC with hleft | hright
+    · exact hleft hfC
+    · exact False.elim ((hright heC) he)
+
+theorem whitney_componentSupport_partition_of_circuits
+    (M : Matroid α) (S : Set α)
+    (hc : ∀ C : Set α, M.IsCircuit C → C ⊆ S ∨ C ⊆ Sᶜ)
+    (e : M.E) :
+    matroidComponentSupport M e ⊆ S ∨
+      matroidComponentSupport M e ⊆ Sᶜ := by
+  classical
+  by_cases he : e.val ∈ S
+  · exact Or.inl (whitney_componentSupport_confined_of_circuits M S hc e he)
+  · right
+    apply whitney_componentSupport_confined_of_circuits M Sᶜ _ e he
+    intro C hC
+    simpa only [compl_compl] using (hc C hC).symm
+
+#print axioms whitney_componentSupport_confined_of_circuits
+#print axioms whitney_componentSupport_partition_of_circuits
+
+end MatroidComponentConfinement
+
+end Theorie.Matroides
+namespace Theorie.Matroides
+
+open scoped Matroid
+
+section SeparatingRestrictionComponents
+
+variable {α : Type*}
+
+theorem whitney_componentSupport_restrict_eq_of_circuits
+    (M : Matroid α) (S : Set α) (hS : S ⊆ M.E)
+    (hc : ∀ C : Set α, M.IsCircuit C → C ⊆ S ∨ C ⊆ Sᶜ)
+    (e : M.E) (he : e.val ∈ S) :
+    matroidComponentSupport (M ↾ S) ⟨e.val, by simpa using he⟩ =
+      matroidComponentSupport M e := by
+  classical
+  let a : (M ↾ S).E := ⟨e.val, by simpa using he⟩
+  change matroidComponentSupport (M ↾ S) a = matroidComponentSupport M e
+  apply Set.Subset.antisymm
+  · rintro x ⟨f, hf, rfl⟩
+    have hfS : f.val ∈ S := by simpa using f.property
+    let g : M.E := ⟨f.val, hS hfS⟩
+    apply (mem_matroidComponentSupport_iff M e g).mpr
+    change SameMatroidComponent (M ↾ S) a f at hf
+    rcases hf with hef | ⟨C, hC, haC, hfC⟩
+    · exact Or.inl (Subtype.ext (congrArg (fun z : (M ↾ S).E => z.val) hef))
+    · exact Or.inr ⟨C, ((Matroid.restrict_isCircuit_iff hS).mp hC).1, haC, hfC⟩
+  · rintro x ⟨f, hf, rfl⟩
+    have hfS : f.val ∈ S :=
+      whitney_componentSupport_confined_of_circuits M S hc e he ⟨f, hf, rfl⟩
+    let g : (M ↾ S).E := ⟨f.val, by simpa using hfS⟩
+    apply (mem_matroidComponentSupport_iff (M ↾ S) a g).mpr
+    change SameMatroidComponent M e f at hf
+    rcases hf with hef | ⟨C, hC, heC, hfC⟩
+    · exact Or.inl (Subtype.ext (congrArg (fun z : M.E => z.val) hef))
+    · have hCS : C ⊆ S := by
+        rcases hc C hC with hleft | hright
+        · exact hleft
+        · exact False.elim ((hright heC) he)
+      exact Or.inr ⟨C, (Matroid.restrict_isCircuit_iff hS).mpr ⟨hC, hCS⟩, heC, hfC⟩
+
+#print axioms whitney_componentSupport_restrict_eq_of_circuits
+
+end SeparatingRestrictionComponents
+
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+
+open scoped Matroid
+
+section SeparatingRestrictionMaximality
+
+variable {α : Type*}
+
+theorem whitney_maximalConnectedRestriction_restrict_iff
+    (M : Matroid α) [M.Finite] (S A : Set α)
+    (hS : S ⊆ M.E) (hA : A ⊆ S)
+    (hc : ∀ C : Set α, M.IsCircuit C → C ⊆ S ∨ C ⊆ Sᶜ) :
+    IsMaximalConnectedRestriction (M ↾ S) A ↔
+      IsMaximalConnectedRestriction M A := by
+  classical
+  let : (M ↾ S).Finite := Matroid.restrict_finite (M.ground_finite.subset hS)
+  rw [isMaximalConnectedRestriction_iff_componentSupport,
+    isMaximalConnectedRestriction_iff_componentSupport]
+  constructor
+  · rintro ⟨e, he⟩
+    have heS : e.val ∈ S := by simpa using e.property
+    let f : M.E := ⟨e.val, hS heS⟩
+    have hEq : matroidComponentSupport (M ↾ S) e =
+        matroidComponentSupport M f :=
+      whitney_componentSupport_restrict_eq_of_circuits M S hS hc f heS
+    exact ⟨f, he.trans hEq⟩
+  · rintro ⟨e, he⟩
+    have hem : e.val ∈ matroidComponentSupport M e :=
+      (mem_matroidComponentSupport_iff M e e).mpr (Or.inl rfl)
+    have heS : e.val ∈ S := hA (he.symm ▸ hem)
+    let f : (M ↾ S).E := ⟨e.val, by simpa using heS⟩
+    have hEq : matroidComponentSupport (M ↾ S) f =
+        matroidComponentSupport M e :=
+      whitney_componentSupport_restrict_eq_of_circuits M S hS hc e heS
+    exact ⟨f, he.trans hEq.symm⟩
+
+#print axioms whitney_maximalConnectedRestriction_restrict_iff
+
+end SeparatingRestrictionMaximality
+
+end Theorie.Matroides
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyMaximalConnectedRestrictionTransport
+variable {α β : Type*}
+theorem whitney_maximalConnectedRestriction_mapEquiv
+    (M : Matroid α) (f : α ≃ β) (S : Set α)
+    (hS : IsMaximalConnectedRestriction M S) :
+    IsMaximalConnectedRestriction (M.mapEquiv f) (Set.image f S) := by
+  classical
+  obtain ⟨hne, hsub, hc, hmax⟩ := hS
+  refine ⟨hne.image f, ?_, ?_, ?_⟩
+  · rw [Matroid.mapEquiv_ground_eq]
+    exact Set.image_mono hsub
+  · rw [← matroid_mapEquiv_restrict_eq]
+    exact (matroid_mapEmbedding_connected_iff _ f.toEmbedding).mpr hc
+  · intro T hST hTE hTc
+    let U : Set α := Set.preimage f T
+    have hSU : S ⊆ U := by
+      intro x hx
+      exact hST ⟨x, hx, rfl⟩
+    have hUE : U ⊆ M.E := by
+      intro x hx
+      have hy := hTE hx
+      rw [Matroid.mapEquiv_ground_eq] at hy
+      obtain ⟨z, hz, heq⟩ := hy
+      exact (f.injective heq) ▸ hz
+    have hUT : Set.image f U = T := by
+      ext y
+      constructor
+      · rintro ⟨x, hx, rfl⟩
+        exact hx
+      · intro hy
+        exact ⟨f.symm y, by simpa [U] using hy, f.apply_symm_apply y⟩
+    have hUc : MatroidCircuitConnected (M ↾ U) := by
+      apply (matroid_mapEmbedding_connected_iff _ f.toEmbedding).mp
+      change MatroidCircuitConnected ((M ↾ U).mapEquiv f)
+      rw [matroid_mapEquiv_restrict_eq, hUT]
+      exact hTc
+    have hUS := hmax U hSU hUE hUc
+    rw [← hUT, hUS]
+
+#print axioms whitney_maximalConnectedRestriction_mapEquiv
+end WhitneyMaximalConnectedRestrictionTransport
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyMaximalConnectedRestrictionEquivalence
+variable {α β : Type*}
+theorem whitney_maximalConnectedRestriction_mapEquiv_iff
+    (M : Matroid α) (f : α ≃ β) (S : Set α) :
+    IsMaximalConnectedRestriction M S ↔
+      IsMaximalConnectedRestriction (M.mapEquiv f) (Set.image f S) := by
+  constructor
+  · exact whitney_maximalConnectedRestriction_mapEquiv M f S
+  · intro h
+    have hr := whitney_maximalConnectedRestriction_mapEquiv
+      (M.mapEquiv f) f.symm (Set.image f S) h
+    rw [Theorie.Reseaux.whitney_mapEquiv_symm_eq M (M.mapEquiv f) f rfl] at hr
+    simpa using hr
+
+#print axioms whitney_maximalConnectedRestriction_mapEquiv_iff
+end WhitneyMaximalConnectedRestrictionEquivalence
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentReferenceChange
+variable {α : Type*}
+theorem whitney_distinct_maximalConnectedRestriction_disjoint
+    (M : Matroid α) [M.Finite] (P Q : Set α)
+    (hP : IsMaximalConnectedRestriction M P)
+    (hQ : IsMaximalConnectedRestriction M Q) (hne : P ≠ Q) :
+    Disjoint P Q := by
+  obtain ⟨e, he⟩ := (isMaximalConnectedRestriction_iff_componentSupport M P).mp hP
+  obtain ⟨f, hf⟩ := (isMaximalConnectedRestriction_iff_componentSupport M Q).mp hQ
+  rcases matroidComponent_eq_or_disjoint M e f with h | h
+  · exfalso
+    apply hne
+    rw [he, hf]
+    unfold matroidComponentSupport
+    rw [h]
+  · rw [he, hf]
+    apply Set.disjoint_left.mpr
+    rintro x ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
+    have heq : b = a := Subtype.ext hab
+    exact Set.disjoint_left.mp h ha (heq ▸ hb)
+
+#print axioms whitney_distinct_maximalConnectedRestriction_disjoint
+end WhitneyComponentReferenceChange
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneySingletonComponents
+variable {α : Type*}
+
+theorem whitney_indep_ground_of_singleton_components
+    (M : Matroid α)
+    (hl : ∀ e : M.E, ¬ M.IsLoop e.val)
+    (hs : ∀ e : M.E, matroidComponentSupport M e = {e.val}) :
+    M.Indep M.E := by
+  classical
+  apply (Matroid.indep_iff_forall_subset_not_isCircuit (M := M) (Set.Subset.rfl)).mpr
+  intro C hCE hC
+  obtain ⟨x, hx⟩ := hC.nonempty
+  let e : M.E := ⟨x, hCE hx⟩
+  have hsub : C ⊆ matroidComponentSupport M e := by
+    intro y hy
+    let g : M.E := ⟨y, hCE hy⟩
+    exact (mem_matroidComponentSupport_iff M e g).mpr (Or.inr ⟨C, hC, hx, hy⟩)
+  rw [hs e] at hsub
+  have hEq : C = ({x} : Set α) := by
+    apply Set.Subset.antisymm hsub
+    intro y hy
+    have hyx : y = x := Set.mem_singleton_iff.mp hy
+    simpa only [hyx] using hx
+  rw [hEq, Matroid.singleton_isCircuit] at hC
+  exact hl e hC
+
+#print axioms whitney_indep_ground_of_singleton_components
+end WhitneySingletonComponents
+end Theorie.Matroides
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyUniqueCircuit
+variable {α : Type*}
+
+theorem whitney_ground_isCircuit_of_unique_circuit
+    (M : Matroid α) (hc : MatroidCircuitConnected M)
+    (C : Set α) (hC : M.IsCircuit C)
+    (hu : ∀ D : Set α, M.IsCircuit D → D = C) :
+    M.IsCircuit M.E := by
+  obtain ⟨x, hx⟩ := hC.nonempty
+  let e : M.E := ⟨x, hC.subset_ground hx⟩
+  have heq : M.E = C := by
+    apply Set.Subset.antisymm _ hC.subset_ground
+    intro y hy
+    let g : M.E := ⟨y, hy⟩
+    rcases hc e g with heg | ⟨D, hD, _, hyD⟩
+    · have hxy : x = y := congrArg Subtype.val heg
+      exact hxy ▸ hx
+    · rw [hu D hD] at hyD
+      exact hyD
+  rw [heq]
+  exact hC
+
+#print axioms whitney_ground_isCircuit_of_unique_circuit
+end WhitneyUniqueCircuit
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyCorankOne
+variable {α : Type*}
+
+theorem whitney_ground_isCircuit_of_dual_rank_one
+    (M : Matroid α) (hc : MatroidCircuitConnected M)
+    (hr : M✶.eRank = 1) :
+    M.IsCircuit M.E := by
+  classical
+  obtain ⟨B, hB⟩ := M.exists_isBase
+  have hn : (M.E \ B).encard = 1 := hB.encard_compl_eq.trans hr
+  obtain ⟨e, he⟩ := Set.encard_eq_one.mp hn
+  have hem : e ∈ M.E \ B := by rw [he]; simp
+  have hcl : e ∈ M.closure B := by rw [hB.closure_eq]; exact hem.1
+  have hC := hB.indep.fundCircuit_isCircuit hcl hem.2
+  apply whitney_ground_isCircuit_of_unique_circuit M hc (M.fundCircuit e B) hC
+  intro D hD
+  apply hD.eq_fundCircuit_of_subset hB.indep
+  intro x hx
+  have hxE := hD.subset_ground hx
+  by_cases hxB : x ∈ B
+  · exact Set.mem_insert_of_mem e hxB
+  · have hxd : x ∈ M.E \ B := ⟨hxE, hxB⟩
+    rw [he] at hxd
+    exact Set.mem_insert_iff.mpr (Or.inl (Set.mem_singleton_iff.mp hxd))
+
+#print axioms whitney_ground_isCircuit_of_dual_rank_one
+end WhitneyCorankOne
+end Theorie.Matroides

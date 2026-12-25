@@ -106,7 +106,15 @@ Pour les réseaux finis sans boucle dont le support simple est 3-connexe, les co
 
 Le certificat I2 utilise deux copies d’un cycle à cinq sommets muni d’une corde. Les recollements direct et croisé sont 2-isomorphes au sens de la relation générale, mais leurs supports simples ne sont pas isomorphes : leurs degrés maximaux valent respectivement six et cinq.
 
-Périmètre acquis : C1–C6, D1–D2 et I2. La réciproque générale du théorème de 2-isomorphie et les objectifs D3–D8 ne sont pas établis dans ce lot.
+La réciproque générale est établie par réduction aux blocs graphiques (D3), décomposition des blocs non 3-connexes et cycles généralisés de blocs (D4), transport de leur structure par isomorphisme matroïdal (D5), augmentation des pièces par des arêtes virtuelles (D6), recomposition et induction forte sur le nombre d’arêtes (D7).
+
+Le théorème `whitney_twoIsomorphism_theorem` (D8) établit, pour deux réseaux finis sans sommets isolés et une équivalence prescrite des arêtes, l’équivalence entre isomorphisme des matroïdes graphiques et 2-isomorphie de Whitney. Les boucles et arêtes parallèles sont admises. La relation graphique demeure définie indépendamment de l’égalité matroïdale.
+
+La spécialisation `whitney_threeConnected_unilateral_specialization` établit l’équivalence avec un isomorphisme graphique non orienté lorsque le réseau source est sans boucle et son support simple 3-connexe, et que le réseau cible est sans sommet isolé. La 3-connexité du réseau cible et son absence de boucles ne sont pas des hypothèses supplémentaires. Les interfaces terminales admettent quatre univers indépendants.
+
+La preuve générale est existentielle au sens mathématique ; elle ne fournit pas un algorithme certifié de recherche des transformations. La reconstruction géométrique et les théorèmes métriques de Torelli restent distincts.
+
+Périmètre intégré et certifié : C1–C6, D1–D8 et I2. Certification consolidée de D3–D8 réussie le 25 décembre 2026.
 
 ## 7. Réseaux pondérés et mineurs quelconques
 

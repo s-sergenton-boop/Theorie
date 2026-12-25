@@ -69,23 +69,5 @@ end WhitneyCocircuitTransport
 
 #print axioms whitney_mapEquiv_image_isCocircuit_iff
 #print axioms whitney_mapEquiv_nonseparatingCocircuit_iff
-section WhitneyInverseTransport
-
-variable {α β : Type*}
-
-theorem whitney_mapEquiv_symm_eq (M : Matroid α) (N : Matroid β)
-    (f : α ≃ β) (hm : M.mapEquiv f = N) :
-    N.mapEquiv f.symm = M := by
-  rw [← hm]
-  apply Matroid.ext_indep
-  · simp only [Matroid.mapEquiv_ground_eq]
-    simp
-  · intro I _
-    simp only [Matroid.mapEquiv_indep_iff, Equiv.symm_symm]
-    simp
-
-end WhitneyInverseTransport
-
-#print axioms whitney_mapEquiv_symm_eq
 
 end Theorie.Reseaux

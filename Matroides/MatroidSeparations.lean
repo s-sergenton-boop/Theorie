@@ -405,3 +405,331 @@ theorem matroid_twoSeparation_exact_of_connected
 end MatroidSeparations
 
 end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyLambdaDeletion
+variable {α : Type*}
+theorem whitney_natRank_restrict_eq (M : Matroid α) [M.RankFinite] (R X : Set α)
+    (hX : X ⊆ R) :
+    matroidNatRank (M ↾ R) X = matroidNatRank M X := by
+  unfold matroidNatRank
+  rw [Matroid.restrict_eRk_eq M hX]
+
+theorem whitney_lambda_delete_of_equal_lambda
+    (M : Matroid α) [M.Finite] (A P : Set α)
+    (hA : A ⊆ M.E) (hP : P ⊆ A)
+    (heq : matroidLambda M P = matroidLambda M A)
+    (hz : matroidLambda (M ↾ A) P = 0) :
+    matroidLambda (M ↾ (M.E \ P)) (A \ P) = 0 := by
+  classical
+  have hPE := hP.trans hA
+  have hAP : A \ P ⊆ M.E \ P := by
+    intro x hx
+    exact ⟨hA hx.1, hx.2⟩
+  have hBP : M.E \ A ⊆ M.E \ P := by
+    intro x hx
+    exact ⟨hx.1, fun hp => hx.2 (hP hp)⟩
+  have hdiff : (M.E \ P) \ (A \ P) = M.E \ A := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨hx.1.1, fun ha => hx.2 ⟨ha, hx.1.2⟩⟩
+    · intro hx
+      exact ⟨hBP hx, fun ha => hx.2 ha.1⟩
+  have h1 := matroidLambda_add_rank M A hA
+  have h2 := matroidLambda_add_rank M P hPE
+  have h3 := matroidLambda_add_rank (M ↾ A) P (by simpa only [Matroid.restrict_ground_eq] using hP)
+  rw [hz, Matroid.restrict_ground_eq,
+    whitney_natRank_restrict_eq M A A Set.Subset.rfl,
+    whitney_natRank_restrict_eq M A P hP,
+    whitney_natRank_restrict_eq M A (A \ P) Set.sdiff_subset] at h3
+  have h4 := matroidLambda_add_rank (M ↾ (M.E \ P)) (A \ P)
+    (by simpa only [Matroid.restrict_ground_eq] using hAP)
+  rw [Matroid.restrict_ground_eq, hdiff,
+    whitney_natRank_restrict_eq M (M.E \ P) (M.E \ P) Set.Subset.rfl,
+    whitney_natRank_restrict_eq M (M.E \ P) (A \ P) hAP,
+    whitney_natRank_restrict_eq M (M.E \ P) (M.E \ A) hBP] at h4
+  omega
+
+#print axioms whitney_natRank_restrict_eq
+#print axioms whitney_lambda_delete_of_equal_lambda
+end WhitneyLambdaDeletion
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentLambda
+variable {α : Type*}
+theorem whitney_lambda_zero_of_maximalConnectedRestriction
+    (M : Matroid α) [M.Finite] (P : Set α)
+    (hP : IsMaximalConnectedRestriction M P) :
+    matroidLambda M P = 0 := by
+  classical
+  apply (matroidLambda_zero_iff_circuit_confined M P hP.2.1).mpr
+  obtain ⟨e, he⟩ := (isMaximalConnectedRestriction_iff_componentSupport M P).mp hP
+  intro C hC
+  by_cases h : C ⊆ M.E \ P
+  · exact Or.inr h
+  · left
+    obtain ⟨x, hxC, hx⟩ := Set.not_subset.mp h
+    have hxE : x ∈ M.E := hC.subset_ground hxC
+    have hxP : x ∈ P := by
+      by_contra hn
+      exact hx ⟨hxE, hn⟩
+    let a : M.E := ⟨x, hxE⟩
+    have hea : SameMatroidComponent M e a :=
+      (mem_matroidComponentSupport_iff M e a).mp (he ▸ hxP)
+    intro y hy
+    let b : M.E := ⟨y, hC.subset_ground hy⟩
+    have hab : SameMatroidComponent M a b := Or.inr ⟨C, hC, hxC, hy⟩
+    rw [he]
+    exact (mem_matroidComponentSupport_iff M e b).mpr (sameMatroidComponent_trans M hea hab)
+
+#print axioms whitney_lambda_zero_of_maximalConnectedRestriction
+end WhitneyComponentLambda
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentDeletion
+variable {α : Type*}
+theorem whitney_componentDeletion_circuit_confinement
+    (M : Matroid α) [M.Finite] (A P : Set α)
+    (hA : A ⊆ M.E)
+    (hP : IsMaximalConnectedRestriction (M ↾ A) P)
+    (heq : matroidLambda M P = matroidLambda M A)
+    (C : Set α) (hC : (M ↾ (M.E \ P)).IsCircuit C) :
+    C ⊆ A \ P ∨ C ⊆ M.E \ A := by
+  have hp : P ⊆ A := by
+    simpa only [Matroid.restrict_ground_eq] using hP.2.1
+  let : (M ↾ A).Finite := M.restrict_finite (M.ground_finite.subset hA)
+  let : (M ↾ (M.E \ P)).Finite := M.restrict_finite (M.ground_finite.subset Set.sdiff_subset)
+  have hz := whitney_lambda_zero_of_maximalConnectedRestriction (M ↾ A) P hP
+  have hl := whitney_lambda_delete_of_equal_lambda M A P hA hp heq hz
+  have hs : A \ P ⊆ (M ↾ (M.E \ P)).E := by
+    rw [Matroid.restrict_ground_eq]
+    intro x hx
+    exact ⟨hA hx.1, hx.2⟩
+  have hd : (M ↾ (M.E \ P)).E \ (A \ P) = M.E \ A := by
+    rw [Matroid.restrict_ground_eq]
+    ext x
+    constructor
+    · intro hx
+      exact ⟨hx.1.1, fun ha => hx.2 ⟨ha, hx.1.2⟩⟩
+    · intro hx
+      exact ⟨⟨hx.1, fun h => hx.2 (hp h)⟩, fun h => hx.2 h.1⟩
+  have hc := (matroidLambda_zero_iff_circuit_confined (M ↾ (M.E \ P)) (A \ P) hs).mp hl C hC
+  rw [hd] at hc
+  exact hc
+
+#print axioms whitney_componentDeletion_circuit_confinement
+end WhitneyComponentDeletion
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentDeletionMaximality
+variable {α : Type*}
+theorem whitney_componentDeletion_maximality_outside
+    (M : Matroid α) [M.Finite] (A P Q : Set α)
+    (hA : A ⊆ M.E)
+    (hP : IsMaximalConnectedRestriction (M ↾ A) P)
+    (heq : matroidLambda M P = matroidLambda M A)
+    (hQ : Q ⊆ M.E \ A) :
+    IsMaximalConnectedRestriction (M ↾ (M.E \ A)) Q ↔
+      IsMaximalConnectedRestriction (M ↾ (M.E \ P)) Q := by
+  have hp : P ⊆ A := by simpa only [Matroid.restrict_ground_eq] using hP.2.1
+  let : (M ↾ (M.E \ P)).Finite := M.restrict_finite (M.ground_finite.subset Set.sdiff_subset)
+  have hs : M.E \ A ⊆ M.E \ P := by
+    intro x hx
+    exact ⟨hx.1, fun h => hx.2 (hp h)⟩
+  have hc : ∀ C : Set α, (M ↾ (M.E \ P)).IsCircuit C →
+      C ⊆ M.E \ A ∨ C ⊆ (M.E \ A)ᶜ := by
+    intro C hC
+    rcases whitney_componentDeletion_circuit_confinement M A P hA hP heq C hC with h | h
+    · right
+      intro x hx hn
+      exact hn.2 (h hx).1
+    · exact Or.inl h
+  have h := whitney_maximalConnectedRestriction_restrict_iff
+    (M ↾ (M.E \ P)) (M.E \ A) Q (by simpa only [Matroid.restrict_ground_eq] using hs) hQ hc
+  rw [Matroid.restrict_restrict_eq _ hs] at h
+  exact h
+
+theorem whitney_componentDeletion_maximality_inside
+    (M : Matroid α) [M.Finite] (A P Q : Set α)
+    (hA : A ⊆ M.E)
+    (hP : IsMaximalConnectedRestriction (M ↾ A) P)
+    (heq : matroidLambda M P = matroidLambda M A)
+    (hQ : Q ⊆ A \ P) :
+    IsMaximalConnectedRestriction (M ↾ A) Q ↔
+      IsMaximalConnectedRestriction (M ↾ (M.E \ P)) Q := by
+  let : (M ↾ A).Finite := M.restrict_finite (M.ground_finite.subset hA)
+  let : (M ↾ (M.E \ P)).Finite := M.restrict_finite (M.ground_finite.subset Set.sdiff_subset)
+  have hs : A \ P ⊆ M.E \ P := by
+    intro x hx
+    exact ⟨hA hx.1, hx.2⟩
+  have hz := whitney_lambda_zero_of_maximalConnectedRestriction (M ↾ A) P hP
+  have hp := (matroidLambda_zero_iff_circuit_confined (M ↾ A) P hP.2.1).mp hz
+  have hcA : ∀ C : Set α, (M ↾ A).IsCircuit C →
+      C ⊆ A \ P ∨ C ⊆ (A \ P)ᶜ := by
+    intro C hC
+    rcases hp C hC with h | h
+    · right
+      intro x hx hn
+      exact hn.2 (h hx)
+    · left
+      simpa only [Matroid.restrict_ground_eq] using h
+  have hcD : ∀ C : Set α, (M ↾ (M.E \ P)).IsCircuit C →
+      C ⊆ A \ P ∨ C ⊆ (A \ P)ᶜ := by
+    intro C hC
+    rcases whitney_componentDeletion_circuit_confinement M A P hA hP heq C hC with h | h
+    · exact Or.inl h
+    · right
+      intro x hx hn
+      exact (h hx).2 hn.1
+  have h1 := whitney_maximalConnectedRestriction_restrict_iff
+    (M ↾ A) (A \ P) Q (by simpa only [Matroid.restrict_ground_eq] using (Set.sdiff_subset : A \ P ⊆ A)) hQ hcA
+  have h2 := whitney_maximalConnectedRestriction_restrict_iff
+    (M ↾ (M.E \ P)) (A \ P) Q (by simpa only [Matroid.restrict_ground_eq] using hs) hQ hcD
+  rw [Matroid.restrict_restrict_eq _ Set.sdiff_subset] at h1
+  rw [Matroid.restrict_restrict_eq _ hs] at h2
+  exact h1.symm.trans h2
+
+#print axioms whitney_componentDeletion_maximality_outside
+#print axioms whitney_componentDeletion_maximality_inside
+end WhitneyComponentDeletionMaximality
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentDeletionExhaustive
+variable {α : Type*}
+theorem whitney_componentDeletion_maximality_iff
+    (M : Matroid α) [M.Finite] (A P Q : Set α)
+    (hA : A ⊆ M.E)
+    (hP : IsMaximalConnectedRestriction (M ↾ A) P)
+    (heq : matroidLambda M P = matroidLambda M A) :
+    IsMaximalConnectedRestriction (M ↾ (M.E \ P)) Q ↔
+      (Q ⊆ A \ P ∧ IsMaximalConnectedRestriction (M ↾ A) Q) ∨
+      IsMaximalConnectedRestriction (M ↾ (M.E \ A)) Q := by
+  classical
+  let : (M ↾ (M.E \ P)).Finite := M.restrict_finite (M.ground_finite.subset Set.sdiff_subset)
+  have hc : ∀ C : Set α, (M ↾ (M.E \ P)).IsCircuit C →
+      C ⊆ A \ P ∨ C ⊆ (A \ P)ᶜ := by
+    intro C hC
+    rcases whitney_componentDeletion_circuit_confinement M A P hA hP heq C hC with h | h
+    · exact Or.inl h
+    · right
+      intro x hx hn
+      exact (h hx).2 hn.1
+  constructor
+  · intro hQ
+    obtain ⟨e, he⟩ := (isMaximalConnectedRestriction_iff_componentSupport (M ↾ (M.E \ P)) Q).mp hQ
+    have hs := whitney_componentSupport_partition_of_circuits (M ↾ (M.E \ P)) (A \ P) hc e
+    rw [← he] at hs
+    rcases hs with hL | hR
+    · exact Or.inl ⟨hL, (whitney_componentDeletion_maximality_inside M A P Q hA hP heq hL).mpr hQ⟩
+    · have hsub : Q ⊆ M.E \ A := by
+        intro x hx
+        have hg := hQ.2.1 hx
+        change x ∈ M.E \ P at hg
+        exact ⟨hg.1, fun ha => hR hx ⟨ha, hg.2⟩⟩
+      exact Or.inr ((whitney_componentDeletion_maximality_outside M A P Q hA hP heq hsub).mpr hQ)
+  · rintro (⟨hs, hQ⟩ | hQ)
+    · exact (whitney_componentDeletion_maximality_inside M A P Q hA hP heq hs).mp hQ
+    · have hs : Q ⊆ M.E \ A := by
+        simpa only [Matroid.restrict_ground_eq] using hQ.2.1
+      exact (whitney_componentDeletion_maximality_outside M A P Q hA hP heq hs).mp hQ
+
+#print axioms whitney_componentDeletion_maximality_iff
+end WhitneyComponentDeletionExhaustive
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyComponentReferenceChange
+variable {α : Type*}
+theorem whitney_componentReferenceChange_iff
+    (M : Matroid α) [M.Finite] (A P Q : Set α)
+    (hA : A ⊆ M.E)
+    (hP : IsMaximalConnectedRestriction (M ↾ A) P)
+    (heq : matroidLambda M P = matroidLambda M A) :
+    (IsMaximalConnectedRestriction (M ↾ A) Q ∨
+      IsMaximalConnectedRestriction (M ↾ (M.E \ A)) Q) ↔
+    (Q = P ∨ IsMaximalConnectedRestriction (M ↾ (M.E \ P)) Q) := by
+  classical
+  let : (M ↾ A).Finite := M.restrict_finite (M.ground_finite.subset hA)
+  have h := whitney_componentDeletion_maximality_iff M A P Q hA hP heq
+  constructor
+  · rintro (hQ | hQ)
+    · by_cases he : Q = P
+      · exact Or.inl he
+      · right
+        apply h.mpr
+        left
+        have hd := whitney_distinct_maximalConnectedRestriction_disjoint (M ↾ A) Q P hQ hP he
+        refine ⟨?_, hQ⟩
+        intro x hx
+        have hxA := hQ.2.1 hx
+        exact ⟨hxA, fun hp => Set.disjoint_left.mp hd hx hp⟩
+    · exact Or.inr (h.mpr (Or.inr hQ))
+  · rintro (rfl | hQ)
+    · exact Or.inl hP
+    · rcases h.mp hQ with ⟨_, hm⟩ | hm
+      · exact Or.inl hm
+      · exact Or.inr hm
+
+#print axioms whitney_componentReferenceChange_iff
+end WhitneyComponentReferenceChange
+end Theorie.Matroides
+
+namespace Theorie.Matroides
+open scoped Matroid
+section WhitneyIndependentPartitionCircuit
+variable {α : Type*}
+
+theorem whitney_ground_isCircuit_of_natRank_defect_one
+    (M : Matroid α) [M.RankFinite]
+    (hf : M.E.Finite) (hc : MatroidCircuitConnected M)
+    (hr : matroidNatRank M M.E + 1 = M.E.ncard) :
+    M.IsCircuit M.E := by
+  have hn := matroid_eRk_ne_top_of_rankFinite M M.E
+  have he := congrArg (fun n : ℕ => (n : ℕ∞)) hr
+  change ((M.eRk M.E).toNat : ℕ∞) + 1 = (M.E.encard.toNat : ℕ∞) at he
+  rw [ENat.natCast_toNat hn, ENat.natCast_toNat (Set.encard_ne_top_iff.mpr hf)] at he
+  rw [← Matroid.eRank_def] at he
+  have hd := M.eRank_add_eRank_dual
+  have hfin : M✶.eRank ≠ ⊤ := by
+    intro ht
+    rw [ht, add_top] at hd
+    exact (Set.encard_ne_top_iff.mpr hf) hd.symm
+  have hrfin : M.eRank ≠ ⊤ := by simpa only [Matroid.eRank_def] using hn
+  have hdN := congrArg ENat.toNat hd
+  have heN := congrArg ENat.toNat he
+  rw [ENat.toNat_add hrfin hfin] at hdN
+  rw [ENat.toNat_add hrfin (by simp)] at heN
+  have hOne : M✶.eRank.toNat = 1 := by simp at heN; omega
+  apply whitney_ground_isCircuit_of_dual_rank_one M hc
+  have hcast := congrArg (fun n : ℕ => (n : ℕ∞)) hOne
+  simpa only [ENat.natCast_toNat hfin, Nat.cast_one] using hcast
+
+theorem whitney_ground_isCircuit_of_independent_partition
+    (M : Matroid α) [M.RankFinite]
+    (hf : M.E.Finite) (hc : MatroidCircuitConnected M)
+    (X : Set α) (hX : X ⊆ M.E)
+    (hiX : M.Indep X) (hiY : M.Indep (M.E \ X))
+    (hl : matroidLambda M X = 1) :
+    M.IsCircuit M.E := by
+  have h := matroidLambda_add_rank M X hX
+  rw [hl, (matroid_indep_iff_natRank_eq_ncard M X (hf.subset hX)).mp hiX,
+    (matroid_indep_iff_natRank_eq_ncard M (M.E \ X) (hf.subset Set.sdiff_subset)).mp hiY] at h
+  have hn := Set.ncard_sdiff_add_ncard_of_subset hX hf
+  apply whitney_ground_isCircuit_of_natRank_defect_one M hf hc
+  omega
+
+#print axioms whitney_ground_isCircuit_of_natRank_defect_one
+#print axioms whitney_ground_isCircuit_of_independent_partition
+end WhitneyIndependentPartitionCircuit
+end Theorie.Matroides

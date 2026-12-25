@@ -86,6 +86,10 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - Un cocircuit non séparant est un cocircuit dont la suppression laisse un matroïde connexe au sens de la connexité par circuits. Une étoile de sommet est l’ensemble des arêtes indexées incidentes à ce sommet.
 - La reconstruction d’incidence non orientée est distinguée de la reconstruction d’une orientation de référence et de la reconstruction géométrique.
 
+- Les cycles généralisés de blocs organisent des pièces connexes par leurs contacts ; ils ne se confondent ni avec les circuits ordinaires ni avec les composantes connexes de sommets.
+- Les arêtes virtuelles augmentent temporairement les pièces entre leurs sommets de contact. Leur suppression et leur substitution interviennent dans la recomposition ; elles ne constituent pas de nouvelles arêtes du réseau initial.
+- La spécialisation unilatérale de Whitney distingue la 3-connexité du support simple du réseau source des propriétés déduites pour le réseau cible. Le théorème général conserve la correspondance prescrite des arêtes.
+
 ## Réseaux duaux et discriminants
 
 - Le réseau dual intrinsèque est défini dans l’espace réel engendré par le réseau entier, et non dans tout l’espace ambiant.

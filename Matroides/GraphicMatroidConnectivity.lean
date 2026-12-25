@@ -758,3 +758,24 @@ theorem Network.univ_independent_of_reaches_card_sub_one
 end Theorie.Reseaux
 
 #print axioms Theorie.Reseaux.Network.univ_independent_of_reaches_card_sub_one
+
+namespace Theorie.Reseaux
+open Theorie.Matroides
+open scoped Matroid
+section WhitneyContactReachabilityTransport
+variable {V W E F : Type*} [Fintype V] [Fintype W] [Fintype E] [Fintype F] [DecidableEq E] [dF : DecidableEq F]
+theorem whitney_edgeRank_map_eq
+    (G : Network V E) (H : Network W F) (f : E ≃ F)
+    (hm : G.graphicMatroid.mapEquiv f = H.graphicMatroid) (S : Finset E) :
+    G.edgeRank S = H.edgeRank (S.map f.toEmbedding) := by
+  rw [← G.graphicMatroid_natRank, ← H.graphicMatroid_natRank]
+  unfold matroidNatRank
+  have h := (G.graphicMatroid_map_eq_iff_rank H f).mp hm (S : Set E)
+  rw [Finset.coe_map]
+  exact congrArg ENat.toNat h
+
+
+#print axioms whitney_edgeRank_map_eq
+
+end WhitneyContactReachabilityTransport
+end Theorie.Reseaux

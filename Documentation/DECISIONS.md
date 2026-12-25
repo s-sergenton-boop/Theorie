@@ -380,3 +380,21 @@ P3 acquise. Phase 5 clôturée. Publication du lot scientifique 195 autorisée s
 ## 23 décembre 2026 — Mission024, lot 196
 
 P3 explicitement approuvée par l’utilisateur pour C1–C6, D1–D2 et I2. Publication du lot 196 explicitement autorisée. Aucune autorisation de lancement d’une mission suivante.
+
+## Mission025 — Arbitrages scientifiques et architecturaux du 25 décembre 2026
+
+Approbations directes de l’utilisateur au cours de la phase 5 : répartition des déclarations expérimentales selon leurs fonctions scientifiques, corrections des affectations après examen des dépendances, transfert de whitney_mapEquiv_symm_eq vers MatroidTransport avec conservation du nom qualifié, de la signature et de la preuve. Les corrections de répartition concernent notamment les cycles de blocs, leur transport, les restrictions incidentes et les résultats de rang graphique.
+
+R3 : factorisation des quatre conversions incidence-extrémités par whitney_endpoints_of_incidence. R4 : intégration des trois résultats matroïdaux généraux dans MatroidTransport et MatroidComponents. R5 : conservation des auxiliaires nécessaires, deux substitutions par des résultats patrimoniaux et sept contrôles individuels complémentaires. Généralisation approuvée des quatre interfaces terminales à quatre univers indépendants ; induction interne maintenue dans son cadre commun, transport par représentants finis pour le théorème général.
+
+Arbitrages A-T1 et A-T2 explicitement approuvés : conservation de Matroides.MatroidTransport dans GraphicMatroidTransport pour ses dépendances scientifiques directes ; suppression de Matroides.GraphicMatroidWhitney dans WhitneyBlockDecomposition après test isolé réussi. Revalidation terminale réussie, sans modification des preuves lors de cet arbitrage. Programme scientifique et méthodologie inchangés. Ces accords ne constituent ni une approbation P3 ni une autorisation de publication.
+
+Arbitrage C-T1 explicitement approuvé le 25 décembre 2026 : qualification absolue de cinq instructions de contrôle axiomatique dans MatroidTransport, après identification d’une ambiguïté de sélection dans le dispositif officiel. Huit contrôles conservés, identité stricte des sources hors qualifications, compilation ciblée réussie. Aucun changement de déclaration, de signature, de preuve, d’architecture ou d’outil officiel. Recherche préventive des ambiguïtés analogues achevée sans autre correction nécessaire.
+
+## Mission025 — Certification consolidée du 25 décembre 2026
+
+Contrôle officiel 134b réussi à 08:51:11 UTC : 454 modules, 8651 jobs Lake, 4830 déclarations sélectionnées et 8585 constantes distinctes inspectées. Conservation patrimoniale exhaustive : 7943/7943 constantes, 642 ajouts, aucune suppression ni modification de signature, type, corps, nature ou axiomes détectée. Deux changements de module correspondent au transfert approuvé de whitney_mapEquiv_symm_eq et de son auxiliaire généré. Aucun avertissement, axiome non usuel, anomalie ou divergence.
+
+Qualification technique O-T1 : nouvelle occurrence multiple de Network.edgePartBoundary.eq_1, équation auxiliaire générée, types et corps identiques, aucun axiome. Qualification A-T3 : conservation de l’import historique MatroidSeparations dans GraphicMatroidConnectivity, justifié par des utilisations scientifiques directes, malgré sa redondance transitive nouvelle. A-T1 maintenu. Aucune modification scientifique supplémentaire. Les huit pièces Audit sont actualisées à l’identique du rapport officiel. Actualisation documentaire factuelle post-certificative distincte de l’état scientifique certifié. Approbation humaine P3 et autorisation de publication encore attendues.
+
+Décision humaine du 25 décembre 2026 : approbation explicite de P3 et autorisation explicite distincte de publication de la Mission025 comme lot 197. Phase 5 clôturée. Phase 6 autorisée. Vérification terminale réussie : 422/422 déclarations expérimentales couvertes, 7943/7943 constantes historiques conservées, 32 fichiers dans le périmètre Git. Publication effective soumise à vérification du commit distant. Aucune mission suivante engagée.

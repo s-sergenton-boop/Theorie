@@ -22,7 +22,7 @@ theorem matroid_eq_iff_eRk_of_rankFinite (M N : Matroid α)
     intro I _
     rw [M.indep_iff_eRk_eq_encard, N.indep_iff_eRk_eq_encard, hr I]
 
-#print axioms matroid_eq_iff_eRk_of_rankFinite
+#print axioms _root_.Theorie.Matroides.matroid_eq_iff_eRk_of_rankFinite
 
 end Theorie.Matroides
 
@@ -72,8 +72,8 @@ theorem matroid_mapEmbedding_image_isCircuit_iff (M : Matroid α)
     have hh := congrArg (fun Y : Set α => Set.image f Y) he
     simpa only [Set.image_preimage_eq_iff.mpr hXR] using hh
 
-#print axioms matroid_mapEmbedding_image_indep_iff
-#print axioms matroid_mapEmbedding_image_isCircuit_iff
+#print axioms _root_.Theorie.Matroides.matroid_mapEmbedding_image_indep_iff
+#print axioms _root_.Theorie.Matroides.matroid_mapEmbedding_image_isCircuit_iff
 
 end EmbeddingCircuits
 
@@ -131,3 +131,54 @@ theorem mapEquiv_isMinor_iff (L M : Matroid α) (f : α ≃ β) :
 #print axioms _root_.Matroid.mapEquiv_isMinor_iff
 
 end Matroid
+
+namespace Theorie.Reseaux
+
+section WhitneyInverseTransport
+
+variable {α β : Type*}
+
+theorem whitney_mapEquiv_symm_eq (M : Matroid α) (N : Matroid β)
+    (f : α ≃ β) (hm : M.mapEquiv f = N) :
+    N.mapEquiv f.symm = M := by
+  rw [← hm]
+  apply Matroid.ext_indep
+  · simp only [Matroid.mapEquiv_ground_eq]
+    simp
+  · intro I _
+    simp only [Matroid.mapEquiv_indep_iff, Equiv.symm_symm]
+    simp
+
+end WhitneyInverseTransport
+
+#print axioms _root_.Theorie.Reseaux.whitney_mapEquiv_symm_eq
+
+end Theorie.Reseaux
+
+namespace Theorie.Matroides
+
+open scoped Matroid
+
+variable {α β : Type*}
+
+/-- Transport by an equivalence commutes with matroid restriction. -/
+theorem matroid_mapEquiv_restrict_eq
+    (M : Matroid α) (f : α ≃ β) (S : Set α) :
+    (M ↾ S).mapEquiv f = (M.mapEquiv f) ↾ (f '' S) := by
+  apply Matroid.ext_indep
+  · simp only [Matroid.mapEquiv_ground_eq, Matroid.restrict_ground_eq]
+  intro I hI
+  rw [Matroid.mapEquiv_ground_eq, Matroid.restrict_ground_eq] at hI
+  rw [Matroid.mapEquiv_indep_iff, Matroid.restrict_indep_iff,
+    Matroid.restrict_indep_iff, Matroid.mapEquiv_indep_iff]
+  have hs : f.symm '' I ⊆ S := by
+    rintro a ⟨b, hb, rfl⟩
+    obtain ⟨c, hc, hcb⟩ := hI hb
+    have heq : f.symm b = c := by
+      rw [← hcb, Equiv.symm_apply_apply]
+    exact heq.symm ▸ hc
+  rw [and_iff_left hs, and_iff_left hI]
+
+#print axioms _root_.Theorie.Matroides.matroid_mapEquiv_restrict_eq
+
+end Theorie.Matroides

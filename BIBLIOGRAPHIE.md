@@ -403,3 +403,7 @@ Mission022 : Jacobien intrinsèque, accouplement de monodromie de Shokrieh, expr
 ## Lot documentaire 195 — IX.L, lectures ciblées
 
 [Étude 195](Documentation/ETUDES/ETUDE-195-IX-L.md). Whitney (1933), *2-Isomorphic Graphs*, DOI 10.2307/2371127 : notice et revue historique, texte original non obtenu. B25 Oxley (2011), §§4.1–4.3, introduction §5.1, §5.3 pp. 145–150 (th. 5.3.1, lemmes et passages de preuve). B27, version acceptée des auteurs, propositions 5–6, §7 et lemme 5. Su–Wagner, arXiv:0908.4071, th. 1, cor. 2, lemme 13, cor. 15, passages §§2–4. Caporaso–Viviani, arXiv:0901.1389v3, §§2.3, 3.1–3.3, 4.1–4.2 (th. 3.1.1 et 4.1.10, ensembles C1, Delaunay, reconstruction des longueurs). Références, limites des lectures, ressources Mathlib verrouillée, preuves à établir et 60 objectifs approuvés dans l'étude. Pas de nouvelle numérotation B ni revendication de lecture intégrale. Acquis validés au lot 194 distincts des résultats attendus.
+
+## Mission025 — Théorème général de Whitney
+
+Intégration de D3–D8 dans le cadre des lectures ciblées de l’étude 195 : B25, Oxley, §5.3, théorème 5.3.1 et lemme 5.3.2, stratégie de décomposition et de recomposition exposée dans cette section. La formalisation utilise les structures natives de Mathlib et les acquis graphiques de Théorie. Aucune nouvelle lecture intégrale ni consultation du texte original de Whitney n’est revendiquée. Les échanges exploratoires avec Andrew Nelson ne donnent lieu à aucune contribution formelle établie ni dépendance externe.
