@@ -2101,9 +2101,44 @@ Theorie.Pavages.wideWidth_identityB	Constructions.WideRectangleArithmetic	theore
 Theorie.Pavages.wideWidth_pos	Constructions.WideRectangleArithmetic	theorem	direct
 Theorie.Pavages.wideWidth_ratio_lower	Constructions.WideRectangleArithmetic	theorem	direct
 Theorie.Pavages.wideWidth_sum	Constructions.WideRectangleSizes	theorem	direct
+Theorie.Reseaux.Albanese	Graphes.GraphicAlbanese	abbrev	non retrouvé
+Theorie.Reseaux.C1AggregatedLength	Graphes.GraphicAlbaneseReduction	def	non retrouvé
+Theorie.Reseaux.C1Class	Matroides.GraphicC1Classes	def	non retrouvé
+Theorie.Reseaux.C1ClassEdges	Graphes.GraphicAlbaneseReduction	def	non retrouvé
+Theorie.Reseaux.C1ClassMatroid	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1Class_eq_iff	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Class_eq_iff_bond	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Class_eq_iff_cut	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Class_eq_iff_disconnection	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Class_eq_iff_reachability_loss	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Class_surjective	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Classes	Matroides.GraphicC1Classes	abbrev	non retrouvé
+Theorie.Reseaux.C1ClassesFintype	Graphes.GraphicAlbaneseReduction	instance	non retrouvé
+Theorie.Reseaux.C1ContractedEdges	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1Edge	Matroides.GraphicC1Classes	abbrev	non retrouvé
+Theorie.Reseaux.C1Edge_not_coloop	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1ReducedMatroid	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1Rel	Matroides.GraphicC1Classes	def	non retrouvé
+Theorie.Reseaux.C1Rel_cocircuit	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_iff_cocircuit	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_matroid	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_not_dual_indep	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_of_bond	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_of_cocircuit	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_refl	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_symm	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1Rel_trans	Matroides.GraphicC1Classes	theorem	non retrouvé
+Theorie.Reseaux.C1RepresentativeImage	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1RepresentativeSystem	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1RetainedEdges	Matroides.GraphicC1Reduction	def	non retrouvé
+Theorie.Reseaux.C1Setoid	Matroides.GraphicC1Classes	def	non retrouvé
+Theorie.Reseaux.C1_coordinate_sq	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.C1_nontrivial_not_loop	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.ClearsDenominators	Reseaux.PotentialDenominators	def	direct
 Theorie.Reseaux.ClearsDenominators.of_dvd	Reseaux.PotentialDenominators	theorem	direct
 Theorie.Reseaux.CotreeIndex	Graphes.FundamentalIntegralBases	abbrev	non retrouvé
+Theorie.Reseaux.CycleEuclidean	Graphes.GraphicAlbanese	abbrev	non retrouvé
+Theorie.Reseaux.CycleIntegral	Graphes.GraphicAlbanese	abbrev	non retrouvé
 Theorie.Reseaux.D1_circuit_edge_reaches	Graphes.SignedCircuitsCocircuits	theorem	référence transitive
 Theorie.Reseaux.D1_circuit_erase_independent	Graphes.SignedCircuitsCocircuits	theorem	référence transitive
 Theorie.Reseaux.D1_circuit_nonempty	Graphes.SignedCircuitsCocircuits	theorem	référence transitive
@@ -2395,6 +2430,7 @@ Theorie.Reseaux.IntegerSmithCertificate.right_rightInv	Certification.IntegerSmit
 Theorie.Reseaux.IntrinsicDiscriminant	Graphes.IntegralLatticeDiscriminant	abbrev	non retrouvé
 Theorie.Reseaux.IsBipartite	Graphes.GraphicLatticeMetric	def	non retrouvé
 Theorie.Reseaux.IsBond	Graphes.SignedCircuitsCocircuits	def	référence transitive
+Theorie.Reseaux.IsBridge	Graphes.GraphicCycleContraction	def	non retrouvé
 Theorie.Reseaux.IsCircuit	Graphes.SignedCircuitsCocircuits	def	référence transitive
 Theorie.Reseaux.IsCutVertex	Graphes.GraphicLatticeIndecomposability	def	référence transitive
 Theorie.Reseaux.IsEdgeConnectivity	Graphes.GraphicLatticeMetric	def	non retrouvé
@@ -4106,7 +4142,35 @@ Theorie.Reseaux.RotationMap.walk_of_vertexOf_eq	Graphes.MapConnectivity	theorem	
 Theorie.Reseaux.RotationMap.walk_pow	Graphes.MapConnectivity	theorem	direct
 Theorie.Reseaux.RotationMap.walk_reverse	Graphes.MapConnectivity	theorem	direct
 Theorie.Reseaux.RotationMap.walk_rotation	Graphes.MapConnectivity	theorem	direct
+Theorie.Reseaux.TriangleAlbanese.albanese_coordinate	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.albanese_isometry	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_add	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_dist	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_lattice_iff	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_lattice_image	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_set_image	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_smul	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.coordinate_surjective	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.generator_inner_self	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.generator_mem	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.generator_ne_zero	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.generator_norm	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.generator_norm_sq	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.integralGenerator_generates	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.lattice_mem_iff	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.real_generates	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleAlbaneseAddEquiv	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleAlbaneseIsometry	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleCoordinate	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleCoordinateAddEquiv	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleCoordinateIsometry	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleGenerator	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangleIntegralGenerator	Certification.GraphicAlbaneseTriangle	def	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.triangle_albanese	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.voronoi_cell_eq	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
+Theorie.Reseaux.TriangleAlbanese.voronoi_smul_iff	Certification.GraphicAlbaneseTriangle	theorem	non retrouvé
 Theorie.Reseaux.TriangleDiscriminant.cycleVector	Certification.IncidenceLatticeDiscriminant	def	non retrouvé
+Theorie.Reseaux.TriangleDiscriminant.cycleVector_generates	Certification.IncidenceLatticeDiscriminant	theorem	non retrouvé
 Theorie.Reseaux.TriangleDiscriminant.cycleVector_inner_self	Certification.IncidenceLatticeDiscriminant	theorem	non retrouvé
 Theorie.Reseaux.TriangleDiscriminant.cycleVector_mem	Certification.IncidenceLatticeDiscriminant	theorem	non retrouvé
 Theorie.Reseaux.TriangleDiscriminant.polarUnit	Certification.IncidenceLatticeDiscriminant	def	non retrouvé
@@ -4128,6 +4192,8 @@ Theorie.Reseaux.TriangleDiscriminant.triangle_cycle_discriminant_finite	Certific
 Theorie.Reseaux.TriangleDiscriminant.triangle_pair_sum	Certification.IncidenceLatticeDiscriminant	theorem	non retrouvé
 Theorie.Reseaux.TriangleDiscriminant.triangle_polarClasses_correspond	Certification.IncidenceLatticeDiscriminant	theorem	non retrouvé
 Theorie.Reseaux.TriangleEdge	Certification.IncidenceLatticeMetric	abbrev	non retrouvé
+Theorie.Reseaux.WeightedAlbanese	Graphes.WeightedGraphicAlbanese	abbrev	non retrouvé
+Theorie.Reseaux.WeightedCycleIntegral	Graphes.WeightedGraphicAlbanese	abbrev	non retrouvé
 Theorie.Reseaux.WhitneyBlockChain	Matroides.WhitneyBlockCycles	inductive	direct
 Theorie.Reseaux.WhitneyBlockChain.casesOn	Matroides.WhitneyBlockCycles	abbrev	non retrouvé
 Theorie.Reseaux.WhitneyBlockChain.recOn	Matroides.WhitneyBlockCycles	abbrev	non retrouvé
@@ -4164,6 +4230,17 @@ Theorie.Reseaux.adj_alternative_of_sum_one	Reseaux.FourPoleIncidence	theorem	dir
 Theorie.Reseaux.adj_both_of_sum_two	Reseaux.FourPoleIncidence	theorem	direct
 Theorie.Reseaux.adj_neither_of_sum_zero	Reseaux.FourPoleIncidence	theorem	direct
 Theorie.Reseaux.adj_pole_of_three_interior	Reseaux.ThreeInterior	theorem	direct
+Theorie.Reseaux.aggregatedLength_pos	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.albaneseProjection	Graphes.GraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.albaneseProjection_covering	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albaneseProjection_dist	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albaneseProjection_norm	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albaneseProjection_surjective	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albanese_compact	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albanese_exists_linear_isometric_lift	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albanese_exists_quotient_isometry	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albanese_isometry_iff_cycle_lattice_isometry	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.albanese_isometry_iff_intrinsic_lattice_isometry	Graphes.GraphicAlbanese	theorem	non retrouvé
 Theorie.Reseaux.algebraicCovolume	Graphes.IncidenceLatticeCovolume	def	non retrouvé
 Theorie.Reseaux.algebraicCovolume_basis_independent	Graphes.IncidenceLatticeCovolume	theorem	non retrouvé
 Theorie.Reseaux.algebraicCovolume_eq_geometricCovolume	Graphes.IncidenceLatticeCovolume	theorem	non retrouvé
@@ -4176,6 +4253,16 @@ Theorie.Reseaux.augmentedMinorSign_product	Fondations.SignedComplementaryMinors	
 Theorie.Reseaux.augmentedMinorSign_truncate	Fondations.SignedComplementaryMinors	theorem	direct
 Theorie.Reseaux.block_response_eq_schur	Reseaux.BlockResponse	theorem	direct
 Theorie.Reseaux.boundary_eq_pair_of_card_le_two	Graphes.BoundaryExtrema	theorem	direct
+Theorie.Reseaux.bridgeIntrinsicEquiv	Graphes.GraphicCycleContraction	def	non retrouvé
+Theorie.Reseaux.bridgeIntrinsicEquiv_inner	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_contraction_albanese	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_contraction_energy	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.bridge_contraction_inner	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_contraction_real	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_contraction_weighted_albanese	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.bridge_cycle_zero	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_iff_coloop	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.bridge_not_loop	Graphes.GraphicCycleContraction	theorem	non retrouvé
 Theorie.Reseaux.chaikenCommonRootNetwork	Certification.ChaikenCommonRoot	def	direct
 Theorie.Reseaux.chaikenCommonRoot_deletedMinor	Certification.ChaikenCommonRoot	theorem	direct
 Theorie.Reseaux.chaikenCommonRoot_deletedPositionSign	Certification.ChaikenCommonRoot	theorem	direct
@@ -4235,12 +4322,20 @@ Theorie.Reseaux.chaikenSingleEdge_laplacian_offDiagonal	Certification.ChaikenSin
 Theorie.Reseaux.chaikenSingleEdge_matchingSign	Certification.ChaikenSingleEdge	theorem	direct
 Theorie.Reseaux.chaikenSingleEdge_signedForestSum	Certification.ChaikenSingleEdge	theorem	direct
 Theorie.Reseaux.chaikenSingleEdge_unsignedForestSum	Certification.ChaikenSingleEdge	theorem	direct
+Theorie.Reseaux.chooseC1Representatives	Matroides.GraphicC1Reduction	def	non retrouvé
 Theorie.Reseaux.choose_le_two_pow	Reseaux.DeterminantBounds	theorem	direct
+Theorie.Reseaux.circuit_meets_retained	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.circuit_subset_iff_classes	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.circuits_confined_of_stable_projection	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
+Theorie.Reseaux.classMatroid_ground	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.classMatroid_indep_iff	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.classMatroid_representative_independent	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.class_energy	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.clearsDenominators_iff_exists_vector	Reseaux.PotentialDenominators	theorem	direct
 Theorie.Reseaux.clearsDenominators_zero	Reseaux.PotentialDenominators	theorem	direct
 Theorie.Reseaux.coe_cutNonLoopEdges	Matroides.CographicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.coe_cycleNonColoopEdges	Matroides.GraphicLatticeMetric	theorem	non retrouvé
+Theorie.Reseaux.coloops_contracted	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.componentCutSaturation	Graphes.EuclideanIncidenceLattices	theorem	référence transitive
 Theorie.Reseaux.componentVertices	Graphes.VertexSeparators	def	direct
 Theorie.Reseaux.componentVertices_connected	Graphes.InducedComponents	theorem	direct
@@ -4248,7 +4343,26 @@ Theorie.Reseaux.componentVertices_disjoint	Graphes.VertexSeparators	theorem	dire
 Theorie.Reseaux.componentVertices_nonempty	Graphes.VertexSeparators	theorem	direct
 Theorie.Reseaux.componentVertices_subset	Graphes.VertexSeparators	theorem	direct
 Theorie.Reseaux.connected_incident_of_nonempty_edges	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
+Theorie.Reseaux.connected_partial_reduction	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.continuous_unitClamp	Graphes.HorizontalContraction	theorem	direct
+Theorie.Reseaux.contractCycleBackward	Graphes.GraphicCycleContraction	def	non retrouvé
+Theorie.Reseaux.contractCycleBackward_forward	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contractCycleEquiv	Graphes.GraphicCycleContraction	def	non retrouvé
+Theorie.Reseaux.contractCycleEquiv_apply	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contractCycleForward	Graphes.GraphicCycleContraction	def	non retrouvé
+Theorie.Reseaux.contractCycleForward_apply	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contractCycleForward_backward	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contractCycleForward_injective	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_all_coloops	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.contract_balance_merged	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_balance_other	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_connected	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.contract_incidence_loop_zero	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_incidence_merged	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_incidence_other	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contract_remaining	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.contract_update_balance	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.contracted_independent	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.convex_cycleCubeSection	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.correctionCycleSpan	Graphes.EuclideanIncidenceLattices	theorem	référence transitive
 Theorie.Reseaux.correctionLocalLifts	Graphes.EuclideanIncidenceLattices	theorem	référence transitive
@@ -4302,7 +4416,9 @@ Theorie.Reseaux.cutSignedBond_transport_iff	Graphes.CographicLatticeReconstructi
 Theorie.Reseaux.cutVertex_exists_partition	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
 Theorie.Reseaux.cutVoronoiCell	Graphes.GraphicLatticeVoronoi	def	non retrouvé
 Theorie.Reseaux.cut_decomposable_of_cycle_stable_partition	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
+Theorie.Reseaux.cut_disconnection_iff	Matroides.GraphicC1Classes	theorem	non retrouvé
 Theorie.Reseaux.cut_exists_unit_parity_representative	Graphes.CographicLatticeReconstruction	theorem	non retrouvé
+Theorie.Reseaux.cut_reachability_loss_iff	Matroides.GraphicC1Classes	theorem	non retrouvé
 Theorie.Reseaux.cut_relevant_iff_realized_signedBond	Graphes.GraphicLatticeVoronoi	theorem	non retrouvé
 Theorie.Reseaux.cut_relevant_iff_signedBond	Graphes.GraphicLatticeVoronoi	theorem	non retrouvé
 Theorie.Reseaux.cut_supportedFactor_ne_bot_of_stable	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
@@ -4353,6 +4469,8 @@ Theorie.Reseaux.cycleDelaunayHyperplanes_subset_generatingHyperplanes	Graphes.Gr
 Theorie.Reseaux.cycleGeneratingHyperplane_contains_zero_iff	Graphes.GraphicLatticeReconstruction	theorem	non retrouvé
 Theorie.Reseaux.cycleGeneratingHyperplanes_subset_delaunayHyperplanes	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.cycleGeneratingHyperplanes_transport_image	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
+Theorie.Reseaux.cycleIntegralClosed	Graphes.GraphicAlbanese	instance	non retrouvé
+Theorie.Reseaux.cycleIntegralDiscrete	Graphes.GraphicAlbanese	instance	non retrouvé
 Theorie.Reseaux.cycleIntrinsicCoordinate	Graphes.GraphicLatticeDelaunay	def	non retrouvé
 Theorie.Reseaux.cycleIntrinsicCoordinateHyperplane	Graphes.GraphicLatticeDelaunay	def	non retrouvé
 Theorie.Reseaux.cycleIntrinsicCoordinateHyperplane_exists_affineSubspace	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
@@ -4372,11 +4490,17 @@ Theorie.Reseaux.cycleIntrinsicCoordinate_transport_eq_or_eq_neg_of_character_eq	
 Theorie.Reseaux.cycleIntrinsicCoordinate_transport_exists_eq_or_eq_neg	Graphes.GraphicLatticeReconstruction	theorem	non retrouvé
 Theorie.Reseaux.cycleIntrinsicCoordinate_transport_exists_eq_or_eq_neg_reverse	Graphes.GraphicLatticeReconstruction	theorem	non retrouvé
 Theorie.Reseaux.cycleIntrinsicDelaunayCell_iff_exposed_cubeSection	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
+Theorie.Reseaux.cycleIntrinsicEquiv	Graphes.GraphicAlbaneseReduction	def	non retrouvé
+Theorie.Reseaux.cycleIntrinsicEquiv_inner	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.cycleIntrinsicEquiv_norm	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.cycleIntrinsicGeneratingHyperplanes	Graphes.GraphicLatticeDelaunay	def	non retrouvé
 Theorie.Reseaux.cycleIntrinsicHyperplane_exists_generic_cubePoint	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.cycleIntrinsicLattice_reconstruction	Graphes.GraphicLatticeReconstruction	theorem	non retrouvé
+Theorie.Reseaux.cycleLattice_canonical_inner	Graphes.GraphicAlbanese	theorem	non retrouvé
 Theorie.Reseaux.cycleLattice_cubeCenter_norm_sq_eq_iff	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.cycleLattice_cubeCenter_norm_sq_ge	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
+Theorie.Reseaux.cycleLattice_exists_real_isometric_extension	Graphes.GraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.cycleLattice_extension_preserves_inner	Graphes.GraphicAlbanese	theorem	non retrouvé
 Theorie.Reseaux.cycleLattice_faceCenter_norm_sq_eq_iff	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.cycleLattice_faceCenter_norm_sq_ge	Graphes.GraphicLatticeDelaunay	theorem	non retrouvé
 Theorie.Reseaux.cycleLattice_isometry_iff_reducedMatroid_iso	Matroides.GraphicLatticeMetric	theorem	non retrouvé
@@ -4426,6 +4550,8 @@ Theorie.Reseaux.cycle_exists_integral_half_cube_active	Graphes.GraphicLatticeRec
 Theorie.Reseaux.cycle_exists_unit_parity_representative	Graphes.GraphicLatticeReconstruction	theorem	non retrouvé
 Theorie.Reseaux.cycle_factors_conformal	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
 Theorie.Reseaux.cycle_factors_disjoint_coordinates	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
+Theorie.Reseaux.cycle_lift_mem	Graphes.GraphicCycleContraction	theorem	non retrouvé
+Theorie.Reseaux.cycle_mem_contractNetwork	Graphes.GraphicCycleContraction	theorem	non retrouvé
 Theorie.Reseaux.cycle_pole_incidences	Reseaux.FourPoleIncidence	theorem	direct
 Theorie.Reseaux.cycle_relevant_iff_realized_signedCircuit	Graphes.GraphicLatticeVoronoi	theorem	non retrouvé
 Theorie.Reseaux.cycle_relevant_iff_signedCircuit	Graphes.GraphicLatticeVoronoi	theorem	non retrouvé
@@ -4514,6 +4640,7 @@ Theorie.Reseaux.edgeSetWeight_nonneg	Fondations.FiniteEdgeWeights	theorem	direct
 Theorie.Reseaux.edgeSetWeight_one	Fondations.FiniteEdgeWeights	theorem	direct
 Theorie.Reseaux.edgeSetWeight_pos	Fondations.FiniteEdgeWeights	theorem	direct
 Theorie.Reseaux.edgeSetWeight_pos_iff	Fondations.FiniteEdgeWeights	theorem	direct
+Theorie.Reseaux.energy_nonColoop	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.euclideanCutLattice	Graphes.EuclideanIncidenceLattices	def	référence transitive
 Theorie.Reseaux.euclideanCutSpan	Graphes.EuclideanIncidenceLattices	def	référence transitive
 Theorie.Reseaux.euclideanCutSpan_eq_historical	Graphes.EuclideanIncidenceLattices	theorem	référence transitive
@@ -4528,6 +4655,7 @@ Theorie.Reseaux.euclideanSpans_orthogonal	Graphes.EuclideanIncidenceLattices	the
 Theorie.Reseaux.exists_boundary_extrema	Graphes.BoundaryExtrema	theorem	direct
 Theorie.Reseaux.exists_circuit_of_degree_except_one	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
 Theorie.Reseaux.exists_circuit_subset_of_not_forest	Graphes.SignedCircuitsCocircuits	theorem	référence transitive
+Theorie.Reseaux.exists_class_edge_equiv	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.exists_distinct_induced_components	Graphes.InducedComponents	theorem	direct
 Theorie.Reseaux.exists_doubleSwap_iso	Reseaux.DoubleSwap	theorem	direct
 Theorie.Reseaux.exists_first_nonedge	Graphes.FourShapes	theorem	direct
@@ -4538,6 +4666,8 @@ Theorie.Reseaux.exists_positive_principal_multiple	Reseaux.GroupesCritiques.Mono
 Theorie.Reseaux.exists_prime_dvd_three_of_gcd_affine_gt_one	Reseaux.ReductionPerfectionArithmetic	theorem	direct
 Theorie.Reseaux.exists_rationalGeneralizedInverse	Reseaux.GroupesCritiques.MonodromyPairing	theorem	non retrouvé
 Theorie.Reseaux.exists_retainedEdgeEmbedding_map	Fondations.RetainedEdgeTransport	theorem	direct
+Theorie.Reseaux.exists_weighted_linear_isometry	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.exists_weighted_linear_isometry_compatible	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.exteriorArc	Graphes.ExteriorPolarArc	def	direct
 Theorie.Reseaux.exteriorArc_continuous	Graphes.ExteriorPolarArc	theorem	direct
 Theorie.Reseaux.exteriorArc_first	Graphes.ExteriorPolarArc	theorem	direct
@@ -4567,6 +4697,7 @@ Theorie.Reseaux.forestSeparationVector_isolates	Graphes.GraphicLatticeDelaunay	t
 Theorie.Reseaux.four_interior_edge_sum	Reseaux.FourInterior	theorem	direct
 Theorie.Reseaux.four_interior_shapes	Graphes.FourShapes	theorem	direct
 Theorie.Reseaux.four_pole_counts	Reseaux.FourPoleIncidence	theorem	direct
+Theorie.Reseaux.full_reduction_cycles	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.fundamentalCutBasis	Graphes.FundamentalIntegralBases	def	non retrouvé
 Theorie.Reseaux.fundamentalCutBasis_apply	Graphes.FundamentalIntegralBases	theorem	non retrouvé
 Theorie.Reseaux.fundamentalCutBasis_change_det_sq	Graphes.FundamentalIntegralBases	theorem	non retrouvé
@@ -4627,6 +4758,7 @@ Theorie.Reseaux.geometricCycleCovolume_eq_sqrt_spanningTrees	Graphes.IncidenceLa
 Theorie.Reseaux.geometricCycleCovolume_sq_eq_spanningTrees	Graphes.IncidenceLatticeCovolume	theorem	non retrouvé
 Theorie.Reseaux.geometricCycleCutCovolume_eq	Graphes.IncidenceLatticeCovolume	theorem	non retrouvé
 Theorie.Reseaux.girth_exists	Graphes.GraphicLatticeMetric	theorem	non retrouvé
+Theorie.Reseaux.global_energy	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.gramCokernelEquiv	Fondations.IncidenceCokernel	def	direct
 Theorie.Reseaux.gramCokernelEquiv_class	Reseaux.GroupesCritiques.CriticalEdgeClasses	theorem	direct
 Theorie.Reseaux.gram_cokernel_ker	Fondations.IncidenceCokernel	theorem	direct
@@ -4648,6 +4780,20 @@ Theorie.Reseaux.graphicMatroidStarFour_tree	Certification.GraphicMatroidNonUniqu
 Theorie.Reseaux.graphicMatroid_iso_implies_cutLattice_isometry	Matroides.CographicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.graphicMatroid_iso_implies_cycleLattice_isometry	Matroides.GraphicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.graphicMatroid_nonUniqueness_witness	Certification.GraphicMatroidNonUniqueness	theorem	direct
+Theorie.Reseaux.graphic_contraction_step	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_full_reduction_cycles	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_metric_reduction	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_next_nonloop	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_partial_reduction	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_partial_reduction_cycles	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_no_bridge	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_no_coloop	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_no_pair_cocircuit	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_pair_connected	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_pair_preserves_reaches	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_reduction_preserves_reaches_le_two	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.graphic_remaining_range	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.groundIndexEquiv	Graphes.FundamentalIntegralBases	def	non retrouvé
 Theorie.Reseaux.groundIndex_card	Graphes.FundamentalIntegralBases	theorem	non retrouvé
 Theorie.Reseaux.groundedClassMap	Reseaux.GroupesCritiques.Jacobian	def	non retrouvé
@@ -4765,6 +4911,7 @@ Theorie.Reseaux.integralLatticeBilin	Graphes.IncidenceLatticeGram	def	non retrou
 Theorie.Reseaux.integralLatticeBilin_apply	Graphes.IncidenceLatticeGram	theorem	non retrouvé
 Theorie.Reseaux.integral_coordinates_of_pairing_zero	Fondations.RationalModInteger	theorem	non retrouvé
 Theorie.Reseaux.integral_system_multiple_iff	Reseaux.GroundedIntegerSystems	theorem	direct
+Theorie.Reseaux.integral_weighted_norm_sq	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.intervalTruncation_sq_le	Reseaux.PotentialBounds	theorem	direct
 Theorie.Reseaux.intrinsicBasisInLattice	Graphes.IntegralLatticeDiscriminant	def	non retrouvé
 Theorie.Reseaux.intrinsicCoordinateMatrix	Graphes.IncidenceLatticeCovolume	def	non retrouvé
@@ -4924,6 +5071,11 @@ Theorie.Reseaux.leadingColumnIndex	Fondations.SignedComplementaryMinors	def	dire
 Theorie.Reseaux.leadingColumnIndex_ne_last	Fondations.SignedComplementaryMinors	theorem	direct
 Theorie.Reseaux.leadingColumnIndex_strictMono	Fondations.SignedComplementaryMinors	theorem	direct
 Theorie.Reseaux.lowerTruncation_diff_bounds	Reseaux.PotentialBounds	theorem	direct
+Theorie.Reseaux.mapEmbedding_circuit	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.mapEmbedding_cocircuit	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.mapEmbedding_comp	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.mapEmbedding_contract_indep	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.mapEmbedding_image_indep_iff	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.markedQuotientEquiv	Fondations.MarkedIntegerQuotients	def	direct
 Theorie.Reseaux.markedQuotientEquivZMod	Certification.PolarQuotientCyclic	def	direct
 Theorie.Reseaux.matrix_det_rankOne	Fondations.RankOneUpdates	theorem	direct
@@ -4935,6 +5087,7 @@ Theorie.Reseaux.matrix_mulVec_injective_of_map	Reseaux.Rational	theorem	direct
 Theorie.Reseaux.matrix_mulVec_surjective_of_map	Reseaux.Rational	theorem	direct
 Theorie.Reseaux.matrix_vecMulVec_mulVec_field	Fondations.RankOneUpdates	theorem	direct
 Theorie.Reseaux.mem_activeInterior	Reseaux.InteriorCount	theorem	direct
+Theorie.Reseaux.mem_classEdges	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.mem_componentVertices_iff	Graphes.VertexSeparators	theorem	direct
 Theorie.Reseaux.mem_cutNonLoopEdges_iff	Matroides.CographicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.mem_cycleNonColoopEdges_iff	Matroides.GraphicLatticeMetric	theorem	non retrouvé
@@ -4994,6 +5147,7 @@ Theorie.Reseaux.metricTriangle_isConnected	Certification.IncidenceLatticeMetric	
 Theorie.Reseaux.metricTriangle_isIncidenceDual	Certification.IncidenceLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.metricTriangle_reaches	Certification.IncidenceLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.metricTriangle_tree_count	Certification.IncidenceLatticeMetric	theorem	non retrouvé
+Theorie.Reseaux.metric_reduction	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.minDegree_of_connected_noPendant	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
 Theorie.Reseaux.minimumNonemptyCutCard_exists	Graphes.GraphicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.minimum_cut_is_bond	Graphes.GraphicLatticeMetric	theorem	non retrouvé
@@ -5056,6 +5210,7 @@ Theorie.Reseaux.network_reaches_iff_of_vertexEmbedding	Matroides.GraphicMatroidB
 Theorie.Reseaux.network_reaches_mem_of_stable	Matroides.GraphicMatroidConnectivity	theorem	direct
 Theorie.Reseaux.network_reaches_restrict_filter_of_stable	Matroides.GraphicMatroidConnectivity	theorem	direct
 Theorie.Reseaux.noCircuitSeparatingPartition_of_isEmpty	Graphes.GraphicLatticeIndecomposability	theorem	non retrouvé
+Theorie.Reseaux.no_singleton_cut	Matroides.GraphicC1Classes	theorem	non retrouvé
 Theorie.Reseaux.nonempty_edges_of_cutVertex	Graphes.GraphicLatticeIndecomposability	theorem	référence transitive
 Theorie.Reseaux.normalizedPotential	Reseaux.ReducedLaplacian	def	non retrouvé
 Theorie.Reseaux.not_adj_componentVertices	Graphes.InducedComponents	theorem	direct
@@ -5078,6 +5233,7 @@ Theorie.Reseaux.pairSource_eq_iff_endpoints	Reseaux.ImperfectionReorientation	th
 Theorie.Reseaux.pairSource_reverse	Reseaux.TransferCoefficients	theorem	direct
 Theorie.Reseaux.pairSource_self	Reseaux.TransferCoefficients	theorem	direct
 Theorie.Reseaux.pair_four_bits	Reseaux.NineEdges	theorem	direct
+Theorie.Reseaux.partial_reduction_cycles	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.pathFour_starFour_graphicMatroid_iso	Certification.GraphicMatroidNonUniqueness	theorem	direct
 Theorie.Reseaux.pathFour_starFour_no_adjacency_equiv	Certification.GraphicMatroidNonUniqueness	theorem	direct
 Theorie.Reseaux.pathFour_starFour_no_graphIso	Certification.GraphicMatroidNonUniqueness	theorem	direct
@@ -5117,6 +5273,7 @@ Theorie.Reseaux.rationalModInteger_zero_iff	Fondations.RationalModInteger	theore
 Theorie.Reseaux.rationalPotential	Reseaux.GroupesCritiques.MonodromyPairing	def	non retrouvé
 Theorie.Reseaux.rationalToRealCircle	Fondations.RationalModInteger	def	non retrouvé
 Theorie.Reseaux.rationalToRealCircle_ker	Fondations.RationalModInteger	theorem	non retrouvé
+Theorie.Reseaux.reaches_preserves_cut_side	Matroides.GraphicC1Classes	theorem	non retrouvé
 Theorie.Reseaux.realEdgeCoordinates	Graphes.EuclideanIncidenceLattices	def	référence transitive
 Theorie.Reseaux.realEdgeCoordinates_integralEmbedding	Graphes.EuclideanIncidenceLattices	theorem	référence transitive
 Theorie.Reseaux.reducedCutBasis	Graphes.ReducedCutBasis	def	non retrouvé
@@ -5127,18 +5284,36 @@ Theorie.Reseaux.reducedCutEquiv	Graphes.ReducedCutBasis	def	non retrouvé
 Theorie.Reseaux.reducedCutMap	Graphes.ReducedCutBasis	def	non retrouvé
 Theorie.Reseaux.reducedCutMap_injective	Graphes.ReducedCutBasis	theorem	non retrouvé
 Theorie.Reseaux.reducedCutMap_surjective	Graphes.ReducedCutBasis	theorem	non retrouvé
+Theorie.Reseaux.reducedEdgeLength	Graphes.GraphicAlbaneseReduction	def	non retrouvé
+Theorie.Reseaux.reducedEdgeLength_apply	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.reducedEdgeLength_pos	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.reducedLaplacian_det_eq_cutGram_det	Graphes.IncidenceLatticeGram	theorem	non retrouvé
 Theorie.Reseaux.reducedLaplacian_eq_tree_cutGram	Graphes.IncidenceLatticeGram	theorem	non retrouvé
 Theorie.Reseaux.reducedLaplacian_tree_cotree_gram	Graphes.IncidenceLatticeGram	theorem	non retrouvé
+Theorie.Reseaux.reduced_cycle_energy	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.reduced_ground	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.reduced_indep_classes_iff	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.reduced_no_coloop	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.reduced_no_pair_cocircuit	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.reduced_no_singleton_cocircuit	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.reindexEdgesCutEquiv	Graphes.EuclideanIncidenceLattices	def	non retrouvé
 Theorie.Reseaux.reindexEdgesCutEquiv_inner	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
 Theorie.Reseaux.reindexEdgesCycleEquiv	Graphes.EuclideanIncidenceLattices	def	non retrouvé
 Theorie.Reseaux.reindexEdgesCycleEquiv_inner	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
+Theorie.Reseaux.remaining_contracted_nonloop	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.rename_edgeSetWeight	Fondations.EdgeSetMonomialTransport	theorem	direct
 Theorie.Reseaux.reorientCutEquiv	Graphes.EuclideanIncidenceLattices	def	non retrouvé
 Theorie.Reseaux.reorientCutEquiv_inner	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
 Theorie.Reseaux.reorientCycleEquiv	Graphes.EuclideanIncidenceLattices	def	non retrouvé
 Theorie.Reseaux.reorientCycleEquiv_inner	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
+Theorie.Reseaux.representativeImage_mem_iff	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representativeImage_subset	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representative_circuit_mem_iff	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representative_indep_invariant	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representative_injective	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representative_mem_classEdges	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.representative_retained	Matroides.GraphicC1Reduction	theorem	non retrouvé
+Theorie.Reseaux.representative_val_injective	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.restrictEdges_graphicCircuit_iff	Matroides.GraphicLatticeMetric	theorem	non retrouvé
 Theorie.Reseaux.restrictIntegralEquiv	Graphes.EuclideanIncidenceLattices	def	non retrouvé
 Theorie.Reseaux.restrictIntegralEquiv_apply	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
@@ -5151,6 +5326,7 @@ Theorie.Reseaux.restrictedDegree_full_eq_indexedDegree	Graphes.GraphicLatticeMet
 Theorie.Reseaux.retainedEdgeEmbedding	Fondations.RetainedEdgeTransport	def	direct
 Theorie.Reseaux.retainedEdgeEmbedding_map_notMem	Fondations.RetainedEdgeTransport	theorem	direct
 Theorie.Reseaux.retainedEdgeEmbedding_map_subset	Fondations.RetainedEdgeTransport	theorem	direct
+Theorie.Reseaux.retained_not_coloop	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.rootComplement_card_add	Fondations.RootComplementSigns	theorem	direct
 Theorie.Reseaux.rootComplement_card_eq	Fondations.RootComplementSigns	theorem	direct
 Theorie.Reseaux.rootComplement_card_fin	Fondations.RootComplementSigns	theorem	direct
@@ -5237,6 +5413,7 @@ Theorie.Reseaux.sum_rootPositions_truncate	Fondations.SignedComplementaryMinors	
 Theorie.Reseaux.support_cases_three	Reseaux.ThreeInterior	theorem	direct
 Theorie.Reseaux.swap_adj_of_twins	Reseaux.TwinSymmetry	theorem	direct
 Theorie.Reseaux.threeConnected_noColoops	Matroides.GraphicLatticeMetric	theorem	non retrouvé
+Theorie.Reseaux.three_edge_connected_reduction	Matroides.GraphicC1Reduction	theorem	non retrouvé
 Theorie.Reseaux.three_mul_card_le_degree_sum	Reseaux.InteriorCount	theorem	direct
 Theorie.Reseaux.thresholdIndicator	Reseaux.PolarThresholdCounting	def	direct
 Theorie.Reseaux.thresholdIndicator_mul_of_gradient_eq	Reseaux.PolarThresholdCounting	theorem	direct
@@ -5311,6 +5488,7 @@ Theorie.Reseaux.unitClamp_mono	Graphes.HorizontalContraction	theorem	direct
 Theorie.Reseaux.unitClamp_nonneg	Graphes.HorizontalContraction	theorem	direct
 Theorie.Reseaux.unitColumns_submatrix_truncate	Fondations.SignedComplementaryMinors	theorem	direct
 Theorie.Reseaux.unitEntry_truncateRootEnumeration	Fondations.SignedComplementaryMinors	theorem	direct
+Theorie.Reseaux.update_balance	Graphes.GraphicCycleContraction	theorem	non retrouvé
 Theorie.Reseaux.upperTruncation_diff_bounds	Reseaux.PotentialBounds	theorem	direct
 Theorie.Reseaux.vertexBoundary	Graphes.VertexSeparators	def	direct
 Theorie.Reseaux.vertexBoundary_componentVertices_subset	Graphes.VertexSeparators	theorem	direct
@@ -5323,11 +5501,44 @@ Theorie.Reseaux.vertexRelabel_euclideanCut_eq	Graphes.EuclideanIncidenceLattices
 Theorie.Reseaux.vertexRelabel_euclideanCycle_eq	Graphes.EuclideanIncidenceLattices	theorem	non retrouvé
 Theorie.Reseaux.vertexUnitColumns	Fondations.AugmentedColumns	def	direct
 Theorie.Reseaux.vertexUnitColumns_submatrix_perm	Fondations.AugmentedColumns	theorem	direct
+Theorie.Reseaux.weightedAlbaneseProjection	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedAlbaneseProjection_dist	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedAlbaneseProjection_surjective	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedAlbanese_compact	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedAlbanese_exists_linear_isometric_lift	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedAlbanese_exists_quotient_isometry	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedCycleEquiv	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedCycleIntegralClosed	Graphes.WeightedGraphicAlbanese	instance	non retrouvé
+Theorie.Reseaux.weightedCycleIntegralDiscrete	Graphes.WeightedGraphicAlbanese	instance	non retrouvé
+Theorie.Reseaux.weightedCycleSpan	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedCycleSpan_mem_iff	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedCycle_dist_sq	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedCycle_extension_preserves_inner	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
+Theorie.Reseaux.weightedCycle_inner	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedCycle_norm_sq	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedDiagonal	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedDiagonalEquiv	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedDiagonal_apply	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedDiagonal_injective	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedDiagonal_norm_sq	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
 Theorie.Reseaux.weightedFlowEnergy	Reseaux.WeightedEnergy	def	direct
 Theorie.Reseaux.weightedFlowEnergy_eq_zero_iff	Reseaux.WeightedEnergy	theorem	direct
 Theorie.Reseaux.weightedFlowEnergy_nonneg	Reseaux.WeightedEnergy	theorem	direct
 Theorie.Reseaux.weightedFlowEnergy_one	Reseaux.WeightedEnergy	theorem	direct
 Theorie.Reseaux.weightedFlowEnergy_reorient	Reseaux.WeightedEnergy	theorem	direct
+Theorie.Reseaux.weightedIntegralDiscrete	Graphes.WeightedGraphicAlbanese	instance	non retrouvé
+Theorie.Reseaux.weightedIntegralEquiv	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedIntegralEquiv_apply	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedIntegralIsZLattice	Graphes.WeightedGraphicAlbanese	instance	non retrouvé
+Theorie.Reseaux.weightedIntegralLattice	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedIntegral_eq_comap	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedIntegral_mem_iff	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedLattice_exists_real_isometric_extension	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedPairing	Graphes.WeightedGraphicAlbanese	def	non retrouvé
+Theorie.Reseaux.weightedPairing_self_pos	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedPairing_symm	Graphes.WeightedGraphicAlbanese	theorem	non retrouvé
+Theorie.Reseaux.weightedReductionEquiv	Graphes.GraphicAlbaneseReduction	def	non retrouvé
+Theorie.Reseaux.weightedReductionEquiv_inner	Graphes.GraphicAlbaneseReduction	theorem	non retrouvé
 Theorie.Reseaux.whitneyAugmentedEdgeEmbedding	Matroides.WhitneyVirtualEdges	def	direct
 Theorie.Reseaux.whitneyAugmentedRestrictionEquiv	Matroides.WhitneyVirtualEdges	def	direct
 Theorie.Reseaux.whitneyAugmentedRestrictionEquiv_val	Matroides.WhitneyVirtualEdges	theorem	direct
@@ -6019,6 +6230,7 @@ Theorie.det_add_diagonal_eq_sum_principalMinors	Fondations.DiagonalDeterminant	t
 Theorie.det_one_add_diagonal_mul_eq_sum_principalMinors	Fondations.PrincipalMinors	theorem	direct
 Theorie.det_sub_diagonal_indicator_eq_sum_complementaryMinors	Fondations.MixedPrincipalMinors	theorem	direct
 Theorie.det_transferPolynomial_eq_sum_monomial	Fondations.PrincipalMinorPolynomial	theorem	direct
+Theorie.discreteSubgroup_exists_separation	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
 Theorie.euclideanLattice	Fondations.EuclideanIntegralLattices	def	référence transitive
 Theorie.euclideanLatticeEquiv	Fondations.EuclideanIntegralLattices	def	non retrouvé
 Theorie.euclideanLattice_discrete	Fondations.EuclideanIntegralLattices	instance	non retrouvé
@@ -6067,6 +6279,10 @@ Theorie.integralForm_eq_smul_of_lattice_ker_le	Fondations.IntegralLatticeCoordin
 Theorie.integralIntrinsicEquiv	Fondations.EuclideanIntegralLattices	def	non retrouvé
 Theorie.integralIntrinsicEquiv_norm_sq	Fondations.IntegralLatticeParity	theorem	non retrouvé
 Theorie.integralIntrinsicEquiv_preserves_inner	Fondations.IntegralLatticeParity	theorem	non retrouvé
+Theorie.integralLattice_exists_isometric_extension	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.integralLattice_extension_preserves_inner	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.integralLattice_linearMap_ext	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.integralLattice_quotient_compact	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
 Theorie.integralParityCharacter_multiplicity_transport	Fondations.IntegralLatticeParity	theorem	non retrouvé
 Theorie.integralParityCharacter_normalized_sum	Fondations.IntegralLatticeParity	theorem	non retrouvé
 Theorie.integralParity_intrinsicMinimum	Fondations.IntegralLatticeParity	theorem	non retrouvé
@@ -6162,6 +6378,18 @@ Theorie.quadraticNorm_even_smul	Fondations.IntegralLatticeMetric	theorem	non ret
 Theorie.quadraticNorm_smul	Fondations.IntegralLatticeMetric	theorem	non retrouvé
 Theorie.quadraticNorm_sub_sum_even	Fondations.IntegralLatticeMetric	theorem	non retrouvé
 Theorie.quadraticNorm_unitCoefficients	Fondations.IntegralLatticeMetric	theorem	non retrouvé
+Theorie.quotient_existsUnique_lift	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_exists_isometric_lift	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_exists_lift_inverse	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_exists_linear_isometric_lift	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_exists_quotient_isometry	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_lift_compact_dist	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_lift_dist_le	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_lift_local_dist	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_norm_eq_of_separation	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_projection_covering	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_projection_dist	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
+Theorie.quotient_projection_local_dist	Fondations.IntegralLatticeQuotient	theorem	non retrouvé
 Theorie.realLatticeExtensionOfBasis	Fondations.IntegralLatticeVoronoiTransport	def	non retrouvé
 Theorie.realLatticeExtensionOfBasis_apply_basis	Fondations.IntegralLatticeVoronoiTransport	theorem	non retrouvé
 Theorie.realLatticeExtensionOfBasis_apply_lattice	Fondations.IntegralLatticeVoronoiTransport	theorem	non retrouvé

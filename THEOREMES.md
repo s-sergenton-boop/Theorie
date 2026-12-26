@@ -182,7 +182,31 @@ F7 : équivalence duale pour les réseaux entiers de coupures après suppression
 
 Modules : `Fondations.IntegralLatticeDelaunay`, `Fondations.IntegralLatticeCoordinateGeometry`, `Fondations.IntegralLatticeParity`, `Graphes.GraphicLatticeDelaunay`, `Graphes.GraphicLatticeReconstruction`, `Graphes.CographicLatticeReconstruction`, `Matroides.GraphicLatticeMetric`, `Matroides.CographicLatticeMetric`.
 
-IX.L.3 intégralement certifiée (14/14). IX.L.4 et I4–I5 restent différés.
+IX.L.3 intégralement certifiée (14/14). La première partie d’IX.L.4 (G1–G7 et I4) est intégralement certifiée ; H1–H7 et I5 restent différés.
+
+### Tores d’Albanese métriques et réductions C1
+
+Mission 028 — G1–G7 et I4 : intégration patrimoniale et compilations modulaires achevées ; certification officielle globale favorable ; P3 approuvée le 26 décembre 2026.
+
+G1 : construction du tore d’Albanese comme quotient métrique compact de l’espace euclidien intrinsèque des cycles par son réseau entier. La projection est surjective et constitue un revêtement ; les formules de norme et de distance quotient sont établies.
+
+G2 : équivalence entre existence d’une isométrie des tores fixant l’origine et existence d’une isométrie entière des réseaux intrinsèques de cycles. Les relèvements linéaires isométriques, les extensions réelles et les descentes au quotient utilisent des fondations mutualisées.
+
+G3 : construction pondérée pour des longueurs d’arêtes strictement positives, par réalisation diagonale utilisant leurs racines carrées. Les formules métriques, la compacité, les relèvements et les transports isométriques sont établis dans ce cadre.
+
+G4 : les classes C1 des arêtes non séparantes sont caractérisées par leur appartenance simultanée aux circuits. Pour deux arêtes distinctes non séparantes, les caractérisations par cocircuit de cardinal deux, coupure minimale et perte d’accessibilité sont établies sous les hypothèses correspondantes.
+
+G5 : la contraction d’une arête non boucle induit une équivalence entière des réseaux de cycles avec correspondance explicite des coordonnées conservées. Pour un pont, la coordonnée supprimée est nulle sur tout cycle ; la contraction préserve la métrique unitaire et le tore d’Albanese.
+
+G6 : contraction des ponts et des arêtes non représentantes des classes C1, avec témoin graphique explicite, équivalence entière des cycles et correspondance matroïdale. Le réseau réduit est sans pont ; supprimer au plus deux de ses arêtes préserve les relations d’accessibilité entre sommets, sans hypothèse de connexité globale. La connexité initiale, lorsqu’elle est supposée, est conservée. Le matroïde réduit transporté sur les classes C1 est indépendant du choix des représentants.
+
+G7 : sur un même témoin graphique satisfaisant les garanties de G6, les arêtes réduites correspondent bijectivement aux classes C1 et leurs longueurs sont les sommes des longueurs initiales correspondantes. L’équivalence entière conserve l’énergie pondérée ; son transport réel isométrique induit une isométrie des tores pondérés fixant l’origine et compatible avec les projections. La contraction d’un pont préserve également le tore pondéré avec les longueurs conservées.
+
+I4 : pour le triangle unitaire historique, le réseau intrinsèque des cycles est engendré par un vecteur g de norme √3. Sa cellule de Voronoï est le segment fermé de −g/2 à g/2. Le tore d’Albanese est isométrique au cercle métrique ℝ/(√3 ℤ), avec fixation de l’origine.
+
+Portée : les boucles sont conservées, les arêtes parallèles restent indexées et les cas dégénérés sont admis selon les hypothèses des énoncés. La réduction concerne la connexité par arêtes, non par sommets. L’indépendance matroïdale ne constitue pas une unicité à isomorphisme graphique près. Les théorèmes de Torelli H1–H7, I5 et les extensions aux courbes tropicales générales restent hors du périmètre de cette intégration.
+
+Modules : `Fondations.IntegralLatticeQuotient`, `Graphes.GraphicAlbanese`, `Graphes.WeightedGraphicAlbanese`, `Matroides.GraphicC1Classes`, `Graphes.GraphicCycleContraction`, `Matroides.GraphicC1Reduction`, `Graphes.GraphicAlbaneseReduction`, `Certification.GraphicAlbaneseTriangle` ; réemplois dans `Fondations.IntegralLatticeVoronoiTransport` et `Certification.IncidenceLatticeDiscriminant`.
 
 ### Réseaux duaux et groupes discriminants
 

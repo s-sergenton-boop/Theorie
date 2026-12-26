@@ -414,3 +414,15 @@ Décision humaine du 26 décembre 2026 : « J’approuve P3 et la publication. �
 ## Mission027 — Approbation P3 du 26 décembre 2026
 
 Intégration définitive F3–F7 approuvée par l’utilisateur. IX.L.3 clôturée à 14/14 ; couverture IX.L : 44/60. Certification officielle favorable et conservation patrimoniale 8825/8825. Publication du lot 199 demandée ; push soumis à autorisation explicite distincte. Programme scientifique inchangé. Aucune mission suivante engagée.
+
+## Mission028 — Arbitrages scientifiques du 26 décembre 2026
+
+Arbitrages approuvés par l’utilisateur : formulation de la 3-connexité par arêtes composante par composante ; témoin graphique commun aux réductions G6 et G7, avec correspondances explicites entre classes C1, représentants et arêtes réduites, et agrégation des longueurs ; mutualisation des relèvements et transports isométriques pondérés nécessaires aux interfaces scientifiques. Maintien du périmètre G1–G7 et I4, sans anticipation des théorèmes de Torelli H1–H7 ni du certificat I5.
+
+Certification officielle 134b favorable : 474 modules, 8771 jobs Lake, 9481 constantes distinctes, conservation intégrale des 9166 constantes historiques et 315 ajouts. Aucun avertissement à examiner, axiome non usuel, anomalie, divergence ou nouveau signalement d’origine. Couverture individuelle 211/211. Écarts méthodologiques E1 et E2 et limite L1 consignés dans REPRISE.md ; appréciation humaine attendue. Ces constats ne constituent ni une approbation P3 ni une autorisation de publication.
+
+## Mission028 — Approbation P3 et autorisation de publication du lot 200
+
+Décision humaine du 26 décembre 2026 : « J’approuve P3 et autorise la publication. Publie en le moins de commandes possible tout en respectant la méthodologie et le protocole. »
+
+P3 approuvée sur la base du bilan final présenté, incluant E1, E2 et L1. Phase 5 clôturée ; phase 6 autorisée. Push soumis à autorisation explicite distincte. Aucune mission suivante engagée.
