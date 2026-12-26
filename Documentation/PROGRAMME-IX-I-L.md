@@ -249,3 +249,7 @@ Lot 196 en préparation, 23 décembre 2026. C1–C6, D1–D2 et I2 : 9/9 objecti
 ## Mission026 — Intégration partielle d’IX.L.3 et certificat I3
 
 26 décembre 2026. E1–E7, F1–F2 et I3 : dix objectifs intégrés et certifiés. Quatre nouveaux modules et deux modules historiques enrichis ; 194/194 correspondances nominatives uniques. Couverture locale cumulée : 39/60, dont 13/13 IX.L.1, 14/14 IX.L.2, 9/14 IX.L.3, 0/14 IX.L.4 et 3/5 certificats. Certification officielle favorable ; P3 approuvée le 26 décembre 2026. F3–F7, IX.L.4 et I4–I5 différés. Programme approuvé inchangé ; aucune mission suivante engagée ; publication du lot 198 explicitement autorisée.
+
+## Mission027 — Achèvement de l’intégration d’IX.L.3
+
+26 décembre 2026. F3–F7 : cinq objectifs intégrés et certifiés. Huit nouveaux modules, aucune modification des sources historiques ; 240/240 déclarations expérimentales couvertes, dont deux substitutions patrimoniales, et une nouvelle mutualisation. Couverture locale cumulée : 44/60, dont 13/13 IX.L.1, 14/14 IX.L.2, 14/14 IX.L.3, 0/14 IX.L.4 et 3/5 certificats. Certification officielle favorable : 466 modules, 8699 jobs Lake, 9166 constantes distinctes inspectées, conservation des 8825 constantes historiques. IX.L.3 intégralement certifiée. Programme scientifique approuvé inchangé ; IX.L.4 et I4–I5 restent différés. P3 approuvée le 26 décembre 2026 ; publication demandée, push soumis à autorisation distincte. Aucune mission suivante engagée.

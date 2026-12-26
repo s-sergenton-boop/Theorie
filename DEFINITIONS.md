@@ -98,6 +98,14 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - Les dimensions, intérieurs et facettes sont considérés dans l’espace intrinsèque approprié. Au rang nul, la cellule est réduite à zéro et aucun vecteur pertinent n’existe.
 - Une isométrie entière préservant le produit scalaire est distinguée de son extension linéaire isométrique réelle. Les isométries des réseaux de cycles et de coupures ne constituent pas à elles seules une reconstruction graphique.
 
+## Géométrie de Delaunay et reconstruction métrique
+
+- Une cellule de Delaunay est l’enveloppe convexe des points du réseau les plus proches d’un centre donné dans son espace euclidien intrinsèque.
+- Les hyperplans de coordonnées entières sont considérés dans l’espace engendré par le réseau. Les coordonnées identiquement nulles sont omises et les hyperplans coïncidents ne sont pas comptés plusieurs fois.
+- Une classe de formes coordonnées primitives est considérée au signe près ; sa multiplicité conserve le nombre de coordonnées correspondantes.
+- Le minimum métrique d’une classe de parité est intrinsèque au réseau et ne suppose pas de correspondance préalable des arêtes.
+- Distinguer la contraction des coloops pour les réseaux de cycles et la suppression des boucles pour les réseaux de coupures. Les reconstructions graphiques exigent les hypothèses appropriées de réduction et de connexité.
+
 ## Réseaux duaux et discriminants
 
 - Le réseau dual intrinsèque est défini dans l’espace réel engendré par le réseau entier, et non dans tout l’espace ambiant.

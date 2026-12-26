@@ -411,3 +411,7 @@ Intégration de D3–D8 dans le cadre des lectures ciblées de l’étude 195 : 
 ## Mission026 — Géométrie de Voronoï des réseaux graphiques
 
 B27, Bacher–de la Harpe–Nagnibeda (1997), [DOI 10.24033/bsmf.2303](https://doi.org/10.24033/bsmf.2303) : exploitation formelle des propositions 5 et 6 et du lemme 5 du §7, suivant les lectures ciblées de la version acceptée consignées dans [l’étude 195](Documentation/ETUDES/ETUDE-195-IX-L.md). Cellules intrinsèques, pertinence, circuits et cocircuits signés, transport isométrique et conséquences directes de Whitney. Les preuves formelles s’appuient sur les acquis de Théorie et Mathlib verrouillée. Aucune nouvelle lecture intégrale ni consultation indépendante de Conway–Sloane revendiquée. Les réciproques métriques et les résultats de Torelli restent différés.
+
+## Mission027 — Géométrie de Delaunay et réciproques métriques
+
+Exploitation formelle des lectures ciblées de Caporaso–Viviani (arXiv:0901.1389v3) et de Su–Wagner (arXiv:0908.4071) consignées dans [l’étude 195](Documentation/ETUDES/ETUDE-195-IX-L.md), en continuité avec B27 et les acquis relatifs à Whitney. Cellules de Delaunay, récupération des coordonnées et de leurs multiplicités, réciproques métriques graphiques et cographiques. Les preuves utilisent les acquis de Théorie et Mathlib verrouillée. Aucune nouvelle lecture intégrale ni formalisation générale des matroïdes réguliers n’est revendiquée.

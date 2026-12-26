@@ -317,7 +317,7 @@
    "Matroides.WhitneyCircuitPermutations",
    "Matroides.WhitneyVirtualEdges"
   ],
-  "owner": "Matroides.WhitneyCircuitPermutations",
+  "owner": "Matroides.WhitneyVirtualEdges",
   "types": [
    true,
    true

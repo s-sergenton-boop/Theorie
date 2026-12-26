@@ -162,11 +162,27 @@ E5–E6 : les vecteurs pertinents des réseaux intrinsèques de cycles et de cou
 
 E7 : extension réelle des isométries entières préservant le produit scalaire et transport des cellules, des vecteurs pertinents et des facettes par isométrie linéaire réelle.
 
-F1–F2 : la 2-isomorphie de Whitney implique l’existence conjointe d’isométries des réseaux entiers de cycles et de coupures. Les preuves utilisent les transformations élémentaires, l’orthogonalité et la saturation appropriées. Aucune classification des isométries ni réciproque métrique générale n’est affirmée.
+F1–F2 : la 2-isomorphie de Whitney implique l’existence conjointe d’isométries des réseaux entiers de cycles et de coupures. Les preuves utilisent les transformations élémentaires, l’orthogonalité et la saturation appropriées.
 
 I3 : à partir du réseau à un sommet sans arête, l’ajout d’un pont donne les rangs respectifs cycles/coupures (0,1), tandis que l’ajout d’une boucle donne (1,0). Ce certificat établit un contraste explicite, non une classification universelle des modifications graphiques.
 
-Modules : `Fondations.IntegralLatticeVoronoi`, `Fondations.IntegralLatticeVoronoiTransport`, `Graphes.GraphicLatticeVoronoi`, `Graphes.WhitneyLatticeMetric`, compléments dans `Fondations.IntegralLatticeMetric` et `Certification.GraphicLatticeExamples`. F3–F7, IX.L.4 et I4–I5 restent différés.
+Modules : `Fondations.IntegralLatticeVoronoi`, `Fondations.IntegralLatticeVoronoiTransport`, `Graphes.GraphicLatticeVoronoi`, `Graphes.WhitneyLatticeMetric`, compléments dans `Fondations.IntegralLatticeMetric` et `Certification.GraphicLatticeExamples`.
+
+### Cellules de Delaunay et réciproques métriques
+
+F3 : cellules de Delaunay définies par enveloppes convexes des ensembles de points du réseau les plus proches ; transport par isométrie intrinsèque.
+
+F4 : décomposition de Delaunay du réseau entier de cycles par les hyperplans de coordonnées entières. Intégralité des sections cubiques pertinentes, omission des coordonnées nulles et identification des hyperplans coïncidents.
+
+F5 : récupération intrinsèque des classes de formes coordonnées primitives non nulles, au signe près, de leurs multiplicités et des supports de circuits. Les minima métriques des classes de parité et les caractères associés permettent la reconstruction sans correspondance préalable des arêtes.
+
+F6 : équivalence entre isométrie des réseaux entiers de cycles et isomorphisme des matroïdes graphiques après contraction des coloops. Reconstruction graphique sous les hypothèses établies de réduction et de 3-connexité.
+
+F7 : équivalence duale pour les réseaux entiers de coupures après suppression des boucles, avec reconstruction graphique sous les hypothèses établies.
+
+Modules : `Fondations.IntegralLatticeDelaunay`, `Fondations.IntegralLatticeCoordinateGeometry`, `Fondations.IntegralLatticeParity`, `Graphes.GraphicLatticeDelaunay`, `Graphes.GraphicLatticeReconstruction`, `Graphes.CographicLatticeReconstruction`, `Matroides.GraphicLatticeMetric`, `Matroides.CographicLatticeMetric`.
+
+IX.L.3 intégralement certifiée (14/14). IX.L.4 et I4–I5 restent différés.
 
 ### Réseaux duaux et groupes discriminants
 
