@@ -213,4 +213,67 @@ theorem quadraticNorm_even_finset_sum {I : Type*} (s : Finset I)
 
 end EvenGeneration
 
+
+section IntegralVoronoiArithmetic
+
+theorem unit_coordinate_gap_nonneg (a b : ℤ)
+    (ha : a = -1 ∨ a = 0 ∨ a = 1) :
+    0 ≤ b * (b - a) := by
+  rcases ha with rfl | rfl | rfl
+  · by_cases hb : 0 ≤ b
+    · exact mul_nonneg hb (by omega)
+    · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+  · rw [sub_zero]
+    exact mul_self_nonneg b
+  · by_cases hb : 0 < b
+    · exact mul_nonneg (by omega) (by omega)
+    · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+
+theorem unit_coordinate_gap_eq_zero_iff (a b : ℤ) :
+    b * (b - a) = 0 ↔ b = 0 ∨ b = a := by
+  rw [mul_eq_zero, sub_eq_zero]
+
+theorem conformal_unit_coordinate_gap_nonneg (a b : ℤ)
+    (ha : a = -1 ∨ a = 0 ∨ a = 1)
+    (hp : 0 < a → 0 < b) (hn : a < 0 → b < 0) :
+    0 ≤ a * (b - a) := by
+  rcases ha with rfl | rfl | rfl
+  · have hb := hn (by omega)
+    exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+  · simp
+  · have hb := hp (by omega)
+    exact mul_nonneg (by omega) (by omega)
+
+variable {E : Type*} [Fintype E]
+
+open scoped BigOperators
+
+theorem unit_integral_gap_nonneg (v w : E → ℤ)
+    (hv : Theorie.UnitCoefficients v) :
+    0 ≤ ∑ e, w e * (w e - v e) := by
+  exact Finset.sum_nonneg fun e _ => unit_coordinate_gap_nonneg (v e) (w e) (hv e)
+
+theorem unit_integral_gap_eq_zero_iff (v w : E → ℤ)
+    (hv : Theorie.UnitCoefficients v) :
+    (∑ e, w e * (w e - v e)) = 0 ↔ ∀ e, w e = 0 ∨ w e = v e := by
+  constructor
+  · intro h e
+    have he : w e * (w e - v e) ≤ ∑ f, w f * (w f - v f) :=
+      Finset.single_le_sum (fun f _ => unit_coordinate_gap_nonneg (v f) (w f) (hv f)) (Finset.mem_univ e)
+    rw [h] at he
+    exact (unit_coordinate_gap_eq_zero_iff (v e) (w e)).mp
+      (le_antisymm he (unit_coordinate_gap_nonneg (v e) (w e) (hv e)))
+  · intro h
+    apply Finset.sum_eq_zero
+    intro e _
+    exact (unit_coordinate_gap_eq_zero_iff (v e) (w e)).mpr (h e)
+
+theorem conformal_unit_integral_gap_nonneg (v w : E → ℤ)
+    (hw : Theorie.UnitCoefficients w) (hc : Theorie.Conformal w v) :
+    0 ≤ ∑ e, w e * (v e - w e) := by
+  exact Finset.sum_nonneg fun e _ =>
+    conformal_unit_coordinate_gap_nonneg (w e) (v e) (hw e) (hc e).1 (hc e).2
+
+end IntegralVoronoiArithmetic
+
 end Theorie

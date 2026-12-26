@@ -26,6 +26,8 @@ The general drawing-to-map correspondence, unrestricted reconstruction, classifi
 
 ## Latest scientific developments
 
+The intrinsic Voronoi cells of integral Euclidean lattices are studied through finite halfspace descriptions, convexity, central symmetry, boundedness and facets. Relevant vectors are characterized by the unique pair of opposite shortest representatives in their parity class. For graphic cycle and cut lattices, they correspond exactly to signed circuits and signed bonds, respectively. Integral lattice isometries extend to real linear isometries transporting the cells, relevant vectors and facets. Whitney two-isomorphism induces isometries of both integral graphic lattices. A formal example distinguishes their sensitivity to adding a bridge or a loop. The metric converses and Torelli reconstruction remain open within the project.
+
 The graphic matroid of an indexed network is constructed using the native Mathlib matroid interface. The development establishes correspondences for independence, bases, ranks, circuits, cocircuits, isomorphisms, duality and minors. It also treats matroid components, connected restrictions, graphic blocks and connectivity separations, with explicit finiteness hypotheses. A four-vertex path and a four-vertex star certify that isomorphic graphic matroids need not determine isomorphic graphs.
 
 Elementary Whitney transformations preserve graphic matroids. Whitney two-isomorphism is formalized with an explicit edge correspondence, and its matroid invariance is established. For finite loopless networks with 3-connected simple support, nonseparating cocircuits characterize vertex stars, enabling reconstruction of vertex incidence from a graphic matroid isomorphism. An explicit Whitney twist produces nonisomorphic simple supports with isomorphic graphic matroids. The full Whitney two-isomorphism theorem is established for finite networks without isolated vertices, with a prescribed edge equivalence and independent vertex and edge universes. Its proof uses graphic block decomposition, generalized block cycles, virtual edge augmentation, recomposition and strong induction on the number of edges. When the source is loopless and its simple support is 3-connected, graphic matroid equivalence is equivalent to unoriented graphical isomorphism with any finite target without isolated vertices.
@@ -52,7 +54,7 @@ The intrinsic graph Jacobian is defined through degree-zero divisors modulo prin
 
 ## Formal verification
 
-The latest consolidated scientific verification, dated December 25, 2026, covers 454 Lean modules, 4,830 selected declarations and 8,585 distinct inspected constants. All 7,943 constants from the preceding certified reference are preserved. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
+The latest consolidated scientific verification, dated December 26, 2026, covers 458 Lean modules, 4,830 selected declarations and 8,825 distinct inspected constants. All 8,585 constants from the preceding certified reference are preserved, with 240 additional constants. No anomalies, discrepancies or nonstandard axioms were reported. Formal verification is distinguished from conceptual and mathematical validation.
 
 The [current reference](REPRISE.md) identifies the corresponding report and scientific revision.
 

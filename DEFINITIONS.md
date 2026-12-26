@@ -90,6 +90,14 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 - Les arêtes virtuelles augmentent temporairement les pièces entre leurs sommets de contact. Leur suppression et leur substitution interviennent dans la recomposition ; elles ne constituent pas de nouvelles arêtes du réseau initial.
 - La spécialisation unilatérale de Whitney distingue la 3-connexité du support simple du réseau source des propriétés déduites pour le réseau cible. Le théorème général conserve la correspondance prescrite des arêtes.
 
+## Géométrie intrinsèque de Voronoï
+
+- La cellule de Voronoï du réseau L est l’ensemble des points x tels que ‖x‖ ≤ ‖x − v‖ pour tout v de L. Sa réalisation intrinsèque se situe dans l’espace réel engendré par L.
+- Les demi-espaces associés s’écrivent 2⟨x,v⟩ ≤ ‖v‖². Les bisecteurs correspondent aux égalités ; les faces associées sont leurs intersections avec la cellule.
+- Un vecteur pertinent est un vecteur non nul du réseau déterminant une face de codimension un. Sa caractérisation arithmétique distingue la paire opposée des représentants minimaux dans sa classe modulo 2L.
+- Les dimensions, intérieurs et facettes sont considérés dans l’espace intrinsèque approprié. Au rang nul, la cellule est réduite à zéro et aucun vecteur pertinent n’existe.
+- Une isométrie entière préservant le produit scalaire est distinguée de son extension linéaire isométrique réelle. Les isométries des réseaux de cycles et de coupures ne constituent pas à elles seules une reconstruction graphique.
+
 ## Réseaux duaux et discriminants
 
 - Le réseau dual intrinsèque est défini dans l’espace réel engendré par le réseau entier, et non dans tout l’espace ambiant.

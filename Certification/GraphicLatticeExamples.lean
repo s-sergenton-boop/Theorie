@@ -1,3 +1,4 @@
+import Graphes.GraphicDeletion
 import Graphes.GraphicLatticeIndecomposability
 
 open Theorie Theorie.Reseaux
@@ -309,5 +310,139 @@ theorem M4_sharedVertexTriangles_hasCircuitSeparatingPartition :
   intro hm
   exact M4_sharedVertexTriangles_separable ((F6_noCircuitSeparatingPartition_iff_nonseparable M4_sharedVertexTriangles M4_sharedVertexTriangles_loopless M4_sharedVertexTriangles_connected M4_sharedVertexTriangles_noPendant).mp hm)
 
+
+
+section BridgeLoopSensitivity
+
+noncomputable section
+
+/-- Initial network: one vertex and no edges. -/
+def I3_initial : Network (Fin 1) (Fin 0) where
+  tail e := Fin.elim0 e
+  head e := Fin.elim0 e
+
+/-- Adjoining a new vertex and a single bridge. -/
+def I3_bridge : Network (Fin 2) (Fin 1) where
+  tail _ := 0
+  head _ := 1
+
+/-- Adjoining a loop at the original vertex. -/
+def I3_loop : Network (Fin 1) (Fin 1) where
+  tail _ := 0
+  head _ := 0
+
+theorem I3_initial_cycle : I3_initial.intCycleLattice = ⊥ := by
+  apply le_antisymm _ bot_le
+  intro x hx
+  change x = 0
+  funext e
+  exact Fin.elim0 e
+
+theorem I3_initial_cut : I3_initial.intCutLattice = ⊥ :=
+  singleVertex_intCutLattice_eq_bot I3_initial
+
+theorem I3_bridge_cycle : I3_bridge.intCycleLattice = ⊥ := by
+  apply le_antisymm _ bot_le
+  intro x hx
+  change I3_bridge.incidence ℤ *ᵥ x = 0 at hx
+  have h := congrFun hx (0 : Fin 2)
+  rw [Network.incidence_mulVec] at h
+  have hz : x 0 = 0 := by
+    simpa [I3_bridge, Fin.sum_univ_one] using h
+  change x = 0
+  funext e
+  fin_cases e
+  exact hz
+
+theorem I3_bridge_cut : I3_bridge.intCutLattice = ⊤ := by
+  apply le_antisymm le_top
+  intro x hx
+  refine ⟨fun v : Fin 2 => if v = 0 then x 0 else 0, ?_⟩
+  change (I3_bridge.incidence ℤ)ᵀ *ᵥ (fun v : Fin 2 => if v = 0 then x 0 else 0) = x
+  funext e
+  rw [Network.transpose_incidence_mulVec]
+  fin_cases e
+  simp [I3_bridge]
+
+theorem I3_loop_cycle : I3_loop.intCycleLattice = ⊤ :=
+  singleVertex_intCycleLattice_eq_top I3_loop
+
+theorem I3_loop_cut : I3_loop.intCutLattice = ⊥ :=
+  singleVertex_intCutLattice_eq_bot I3_loop
+
+
+theorem I3_top_finrank_one :
+    Module.finrank ℤ (⊤ : Submodule ℤ (Fin 1 → ℤ)) = 1 := by
+  rw [finrank_top, Module.finrank_pi]
+  simp
+
+theorem I3_initial_ranks :
+    Module.finrank ℤ I3_initial.intCycleLattice = 0 ∧
+    Module.finrank ℤ I3_initial.intCutLattice = 0 := by
+  rw [I3_initial_cycle, I3_initial_cut]
+  exact ⟨zeroIntegralLattice_finrank, zeroIntegralLattice_finrank⟩
+
+theorem I3_bridge_ranks :
+    Module.finrank ℤ I3_bridge.intCycleLattice = 0 ∧
+    Module.finrank ℤ I3_bridge.intCutLattice = 1 := by
+  rw [I3_bridge_cycle, I3_bridge_cut]
+  exact ⟨zeroIntegralLattice_finrank, I3_top_finrank_one⟩
+
+theorem I3_loop_ranks :
+    Module.finrank ℤ I3_loop.intCycleLattice = 1 ∧
+    Module.finrank ℤ I3_loop.intCutLattice = 0 := by
+  rw [I3_loop_cycle, I3_loop_cut]
+  exact ⟨I3_top_finrank_one, zeroIntegralLattice_finrank⟩
+
+theorem I3_bridge_loop_rank_sensitivity :
+    Module.finrank ℤ I3_bridge.intCycleLattice =
+      Module.finrank ℤ I3_initial.intCycleLattice ∧
+    Module.finrank ℤ I3_bridge.intCutLattice =
+      Module.finrank ℤ I3_initial.intCutLattice + 1 ∧
+    Module.finrank ℤ I3_loop.intCycleLattice =
+      Module.finrank ℤ I3_initial.intCycleLattice + 1 ∧
+    Module.finrank ℤ I3_loop.intCutLattice =
+      Module.finrank ℤ I3_initial.intCutLattice := by
+  rw [I3_initial_ranks.1, I3_initial_ranks.2, I3_bridge_ranks.1,
+    I3_bridge_ranks.2, I3_loop_ranks.1, I3_loop_ranks.2]
+  decide
+
+
+theorem I3_bridge_endpoints_reachable :
+    I3_bridge.Reaches (I3_bridge.tail 0) (I3_bridge.head 0) := by
+  apply Relation.ReflTransGen.single
+  exact Or.inl ⟨0, rfl, rfl⟩
+
+theorem I3_bridge_deletion_disconnects :
+    ¬ (I3_bridge.deleteEdge 0).Reaches (I3_bridge.tail 0) (I3_bridge.head 0) := by
+  have he : (Finset.univ.erase (0 : Fin 1) : Finset (Fin 1)) = ∅ := by decide
+  unfold Network.deleteEdge
+  rw [he, Network.reaches_empty_iff]
+  change (0 : Fin 2) ≠ 1
+  decide
+
+theorem I3_loop_endpoints_eq :
+    I3_loop.tail 0 = I3_loop.head 0 := rfl
+
+/-- Explicit bridge and loop adjunctions have opposite effects on integral lattice ranks. -/
+theorem I3_bridge_loop_sensitivity :
+    I3_bridge.Reaches (I3_bridge.tail 0) (I3_bridge.head 0) ∧
+    ¬ (I3_bridge.deleteEdge 0).Reaches (I3_bridge.tail 0) (I3_bridge.head 0) ∧
+    I3_loop.tail 0 = I3_loop.head 0 ∧
+    Module.finrank ℤ I3_bridge.intCycleLattice =
+      Module.finrank ℤ I3_initial.intCycleLattice ∧
+    Module.finrank ℤ I3_bridge.intCutLattice =
+      Module.finrank ℤ I3_initial.intCutLattice + 1 ∧
+    Module.finrank ℤ I3_loop.intCycleLattice =
+      Module.finrank ℤ I3_initial.intCycleLattice + 1 ∧
+    Module.finrank ℤ I3_loop.intCutLattice =
+      Module.finrank ℤ I3_initial.intCutLattice := by
+  exact ⟨I3_bridge_endpoints_reachable, I3_bridge_deletion_disconnects,
+    I3_loop_endpoints_eq, I3_bridge_loop_rank_sensitivity⟩
+
+
+end
+
+end BridgeLoopSensitivity
 
 end Theorie.Reseaux

@@ -407,3 +407,7 @@ Mission022 : Jacobien intrinsèque, accouplement de monodromie de Shokrieh, expr
 ## Mission025 — Théorème général de Whitney
 
 Intégration de D3–D8 dans le cadre des lectures ciblées de l’étude 195 : B25, Oxley, §5.3, théorème 5.3.1 et lemme 5.3.2, stratégie de décomposition et de recomposition exposée dans cette section. La formalisation utilise les structures natives de Mathlib et les acquis graphiques de Théorie. Aucune nouvelle lecture intégrale ni consultation du texte original de Whitney n’est revendiquée. Les échanges exploratoires avec Andrew Nelson ne donnent lieu à aucune contribution formelle établie ni dépendance externe.
+
+## Mission026 — Géométrie de Voronoï des réseaux graphiques
+
+B27, Bacher–de la Harpe–Nagnibeda (1997), [DOI 10.24033/bsmf.2303](https://doi.org/10.24033/bsmf.2303) : exploitation formelle des propositions 5 et 6 et du lemme 5 du §7, suivant les lectures ciblées de la version acceptée consignées dans [l’étude 195](Documentation/ETUDES/ETUDE-195-IX-L.md). Cellules intrinsèques, pertinence, circuits et cocircuits signés, transport isométrique et conséquences directes de Whitney. Les preuves formelles s’appuient sur les acquis de Théorie et Mathlib verrouillée. Aucune nouvelle lecture intégrale ni consultation indépendante de Conway–Sloane revendiquée. Les réciproques métriques et les résultats de Torelli restent différés.

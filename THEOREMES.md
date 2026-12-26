@@ -152,6 +152,22 @@ Le minimum des coupures non vides et la connectivité par arêtes sont distincts
 
 Le réseau nul est orthogonalement indécomposable selon la définition retenue, mais ne constitue pas un facteur non nul. Pour un réseau connexe sans boucle, la non-séparabilité équivaut à l’indécomposabilité du réseau entier des coupures (F4). Avec absence supplémentaire de sommets pendants, elle équivaut aussi à celle du réseau entier des cycles (F5) et à l’absence de partition séparatrice de circuits (F6). L’identification avec la connexité du matroïde graphique est désormais établie. L’absence de sommets pendants ne suffit pas à exclure les ponts.
 
+### Cellules de Voronoï et isométries des réseaux graphiques
+
+E1–E3 : construction intrinsèque des cellules de Voronoï, description par demi-espaces, convexité, symétrie centrale, bornitude et réduction à une famille finie de contraintes sous les hypothèses de discrétion et de réseau plein dans l’espace considéré. Le rang nul est traité explicitement.
+
+E4 : caractérisation des vecteurs pertinents par les représentants de norme minimale modulo deux fois le réseau ; la paire opposée est exactement l’ensemble des minima dans la classe pertinente. Les facettes sont caractérisées par les faces associées aux vecteurs pertinents.
+
+E5–E6 : les vecteurs pertinents des réseaux intrinsèques de cycles et de coupures correspondent exactement aux circuits et cocircuits signés respectifs. Les preuves utilisent les décompositions conformes et les propriétés arithmétiques des réseaux entiers graphiques.
+
+E7 : extension réelle des isométries entières préservant le produit scalaire et transport des cellules, des vecteurs pertinents et des facettes par isométrie linéaire réelle.
+
+F1–F2 : la 2-isomorphie de Whitney implique l’existence conjointe d’isométries des réseaux entiers de cycles et de coupures. Les preuves utilisent les transformations élémentaires, l’orthogonalité et la saturation appropriées. Aucune classification des isométries ni réciproque métrique générale n’est affirmée.
+
+I3 : à partir du réseau à un sommet sans arête, l’ajout d’un pont donne les rangs respectifs cycles/coupures (0,1), tandis que l’ajout d’une boucle donne (1,0). Ce certificat établit un contraste explicite, non une classification universelle des modifications graphiques.
+
+Modules : `Fondations.IntegralLatticeVoronoi`, `Fondations.IntegralLatticeVoronoiTransport`, `Graphes.GraphicLatticeVoronoi`, `Graphes.WhitneyLatticeMetric`, compléments dans `Fondations.IntegralLatticeMetric` et `Certification.GraphicLatticeExamples`. F3–F7, IX.L.4 et I4–I5 restent différés.
+
 ### Réseaux duaux et groupes discriminants
 
 La bidualité intrinsèque, la représentation rationnelle des éléments du dual et l’identification du discriminant au conoyau entier de Gram sont établies. Le discriminant est fini, de cardinal égal au déterminant positif de Gram, y compris au rang nul.
