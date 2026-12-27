@@ -109,13 +109,17 @@ Les formulations Lean font foi pour les représentations formelles ; les publica
 ## Tores d’Albanese métriques et réductions C1
 
 - Le tore d’Albanese métrique est le quotient de l’espace euclidien intrinsèque réel des cycles par son réseau entier intrinsèque, muni de la distance quotient. Il est distinct du Jacobien fini des diviseurs.
-- Distinguer une isométrie du quotient fixant l’origine, son relèvement linéaire isométrique réel et l’isométrie entière du réseau. La fixation de l’origine est une hypothèse des correspondances considérées.
+- Distinguer une isométrie du quotient fixant l’origine, son relèvement linéaire isométrique réel et l’isométrie entière du réseau. La fixation de l’origine est une hypothèse des correspondances de relèvement ; toute isométrie du tore peut être normalisée par translation.
 - Dans le cadre pondéré, les longueurs strictement positives ℓ(e) pondèrent le produit scalaire des cycles par la somme des ℓ(e)x(e)y(e). Elles correspondent à des résistances dans l’interprétation électrique, non à des conductances. La réalisation euclidienne utilise les facteurs √ℓ(e).
 - Les classes C1 portent sur les arêtes non séparantes : deux indices appartiennent à la même classe lorsque tout circuit contient simultanément les deux ou aucun des deux. Les ponts sont exclus de ces classes.
 - La réduction C1 contracte les ponts puis toutes les arêtes sauf un représentant de chaque classe C1. Les boucles sont conservées et les arêtes parallèles restent indexées. La contraction d’une arête non boucle conserve le réseau entier des cycles à équivalence près ; la conservation métrique demande des conditions supplémentaires.
 - La longueur de l’arête réduite associée à une classe C1 est la somme des longueurs des arêtes de cette classe. Les correspondances entre classes, représentants et arêtes réduites sont explicites.
 - La 3-connexité par arêtes de la réduction est formulée composante par composante : supprimer au plus deux arêtes ne modifie pas les relations d’accessibilité entre sommets. Cette formulation admet les graphes non connexes, les sommets isolés et les graphes à un sommet ; elle ne constitue pas une condition de 3-connexité par sommets.
 - L’indépendance du choix des représentants concerne le matroïde réduit transporté sur les classes C1. Elle ne signifie pas unicité du graphe réduit à isomorphisme graphique près.
+- L’équivalence cyclique désigne une correspondance bijective des arêtes préservant les circuits, exprimée par un isomorphisme des matroïdes graphiques. Elle ne constitue pas nécessairement un isomorphisme des graphes.
+- Distinguer le transport linéaire de la décomposition de Delaunay sous pondération strictement positive et une isométrie métrique. Le premier ne garantit pas la seconde.
+- Dans le théorème métrique de Torelli, la correspondance des matroïdes réduits doit préserver les longueurs agrégées des classes C1, avec des témoins compatibles pour les réductions et les transports.
+- La reconstruction forte à isomorphisme graphique près exige des hypothèses supplémentaires de connexité sommitale et d’absence de boucles ; elle ne découle pas de la seule réduction C1.
 
 ## Réseaux duaux et discriminants
 

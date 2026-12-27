@@ -182,7 +182,7 @@ F7 : équivalence duale pour les réseaux entiers de coupures après suppression
 
 Modules : `Fondations.IntegralLatticeDelaunay`, `Fondations.IntegralLatticeCoordinateGeometry`, `Fondations.IntegralLatticeParity`, `Graphes.GraphicLatticeDelaunay`, `Graphes.GraphicLatticeReconstruction`, `Graphes.CographicLatticeReconstruction`, `Matroides.GraphicLatticeMetric`, `Matroides.CographicLatticeMetric`.
 
-IX.L.3 intégralement certifiée (14/14). La première partie d’IX.L.4 (G1–G7 et I4) est intégralement certifiée ; H1–H7 et I5 restent différés.
+IX.L.3 intégralement certifiée (14/14). La première partie d’IX.L.4 (G1–G7 et I4) est intégralement certifiée ; H1–H7 et I5 sont intégrés dans la Mission 029 ; voir ci-dessous.
 
 ### Tores d’Albanese métriques et réductions C1
 
@@ -204,9 +204,33 @@ G7 : sur un même témoin graphique satisfaisant les garanties de G6, les arête
 
 I4 : pour le triangle unitaire historique, le réseau intrinsèque des cycles est engendré par un vecteur g de norme √3. Sa cellule de Voronoï est le segment fermé de −g/2 à g/2. Le tore d’Albanese est isométrique au cercle métrique ℝ/(√3 ℤ), avec fixation de l’origine.
 
-Portée : les boucles sont conservées, les arêtes parallèles restent indexées et les cas dégénérés sont admis selon les hypothèses des énoncés. La réduction concerne la connexité par arêtes, non par sommets. L’indépendance matroïdale ne constitue pas une unicité à isomorphisme graphique près. Les théorèmes de Torelli H1–H7, I5 et les extensions aux courbes tropicales générales restent hors du périmètre de cette intégration.
+Portée : les boucles sont conservées, les arêtes parallèles restent indexées et les cas dégénérés sont admis selon les hypothèses des énoncés. La réduction concerne la connexité par arêtes, non par sommets. L’indépendance matroïdale ne constitue pas une unicité à isomorphisme graphique près. Les théorèmes de Torelli H1–H7 et I5 relèvent de la Mission 029 ; les extensions aux courbes tropicales générales restent hors périmètre.
 
 Modules : `Fondations.IntegralLatticeQuotient`, `Graphes.GraphicAlbanese`, `Graphes.WeightedGraphicAlbanese`, `Matroides.GraphicC1Classes`, `Graphes.GraphicCycleContraction`, `Matroides.GraphicC1Reduction`, `Graphes.GraphicAlbaneseReduction`, `Certification.GraphicAlbaneseTriangle` ; réemplois dans `Fondations.IntegralLatticeVoronoiTransport` et `Certification.IncidenceLatticeDiscriminant`.
+
+### Théorèmes de Torelli combinatoire et métrique
+
+Mission 029 — H1–H7 et I5 : intégration patrimoniale et compilations modulaires achevées ; certification officielle consolidée favorable ; P3 approuvée le 27 décembre 2026.
+
+H1 : une équivalence cyclique des graphes induit une isométrie des tores d’Albanese unitaires fixant l’origine.
+
+H2 : la contraction des ponts préserve le tore d’Albanese unitaire ; le matroïde obtenu correspond à la suppression des coloops.
+
+H3 : les tores d’Albanese unitaires sont isométriques si et seulement si les matroïdes graphiques après contraction des ponts sont isomorphes. Les formulations avec et sans fixation de l’origine sont équivalentes.
+
+H4 : une pondération strictement positive préserve la décomposition de Delaunay par transport linéaire diagonal. Cette invariance ne constitue pas une isométrie métrique.
+
+H5 : le produit scalaire pondéré de deux circuits signés ayant une seule arête commune et des signes concordants sur celle-ci restitue sa longueur. Les témoins nécessaires sont construits sous les hypothèses de connexité par arêtes appropriées ; les boucles sont traitées séparément.
+
+H6 : les tores d’Albanese pondérés sont isométriques si et seulement si leurs matroïdes réduits C1 sont isomorphes avec conservation des longueurs agrégées. Les correspondances des classes, représentants, arêtes réduites et longueurs utilisent des témoins compatibles. Les deux sens et les formulations pointée et non pointée sont établis.
+
+H7 : en absence de ponts et de coupures par paires, le matroïde graphique pondéré est reconstruit. Sous les hypothèses bilatérales d’absence de boucles et de 3-connexité sommitale des supports simples, le tore métrique caractérise le graphe pondéré à isomorphisme non orienté près.
+
+I5 : le triangle de longueurs 2, 3, 1 et le quadrilatère de longueurs 1, 1, 2, 2 ont des tores métriques isométriques à ℝ/(√6 ℤ). Leurs formes quadratiques entières valent 6k² ; leurs graphes ne sont pas isomorphes.
+
+Les résultats concernent les graphes finis à longueurs strictement positives. Ils ne constituent pas une formalisation générale des courbes tropicales.
+
+Modules : `Graphes.GraphicCombinatorialTorelli`, `Graphes.WeightedGraphicDelaunay`, `Graphes.ResidualCycleFlows`, `Graphes.GraphicMetricReconstruction`, `Graphes.GraphicCoordinateTransport`, `Graphes.GraphicMetricTorelli`, `Graphes.GraphicStrongMetricTorelli`, `Fondations.MetricIsometryNormalization`, `Fondations.RankOneMetricQuotient`, `Certification.MetricTorelliExample`.
 
 ### Réseaux duaux et groupes discriminants
 

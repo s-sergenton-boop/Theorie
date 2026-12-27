@@ -277,6 +277,44 @@ end Theorie
 
 namespace Theorie
 
+section DelaunaySubmoduleTransport
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- Nearest lattice points are preserved by the canonical inclusion of a containing subspace. -/
+theorem submodule_delaunayNearestPoints_image (S : Submodule ℝ H)
+    (L : Submodule ℤ H) (M : Submodule ℤ S)
+    (hS : ∀ x : H, x ∈ L → x ∈ S)
+    (hm : ∀ x : S, x ∈ M ↔ (x : H) ∈ L) (c : S) :
+    Set.image (fun v : S => (v : H)) (delaunayNearestPoints M c) =
+      delaunayNearestPoints L (c : H) := by
+  ext x
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    refine ⟨(hm v).mp hv.1, ?_⟩
+    intro w hw
+    let wS : S := ⟨w, hS w hw⟩
+    exact hv.2 wS ((hm wS).mpr hw)
+  · intro hx
+    let xS : S := ⟨x, hS x hx.1⟩
+    refine ⟨xS, ⟨(hm xS).mpr hx.1, ?_⟩, rfl⟩
+    intro w hw
+    exact hx.2 (w : H) ((hm w).mp hw)
+
+/-- Intrinsic Delaunay cells map onto their ambient realizations. -/
+theorem submodule_delaunayCell_image (S : Submodule ℝ H)
+    (L : Submodule ℤ H) (M : Submodule ℤ S)
+    (hS : ∀ x : H, x ∈ L → x ∈ S)
+    (hm : ∀ x : S, x ∈ M ↔ (x : H) ∈ L) (c : S) :
+    Set.image (fun v : S => (v : H)) (delaunayCell M c) =
+      delaunayCell L (c : H) := by
+  unfold delaunayCell
+  change Set.image S.subtype (convexHull ℝ (delaunayNearestPoints M c)) = _
+  rw [LinearMap.image_convexHull]
+  exact congrArg (convexHull ℝ) (submodule_delaunayNearestPoints_image S L M hS hm c)
+
+end DelaunaySubmoduleTransport
+
 section DelaunayIntrinsicTransport
 
 variable {E : Type*} [Fintype E]
@@ -287,21 +325,8 @@ theorem intrinsic_delaunayNearestPoints_image (L : Submodule ℤ (E → ℤ))
     Set.image (fun v : euclideanSpan L => (v : EuclideanSpace ℝ E))
       (delaunayNearestPoints (intrinsicLattice L) c) =
         delaunayNearestPoints (euclideanLattice L) (c : EuclideanSpace ℝ E) := by
-  ext x
-  constructor
-  · rintro ⟨v, hv, rfl⟩
-    have hvL : (v : EuclideanSpace ℝ E) ∈ euclideanLattice L := hv.1
-    refine ⟨hvL, ?_⟩
-    intro w hw
-    let wS : euclideanSpan L := ⟨w, Submodule.subset_span hw⟩
-    have hwS : wS ∈ intrinsicLattice L := hw
-    exact hv.2 wS hwS
-  · intro hx
-    let xS : euclideanSpan L := ⟨x, Submodule.subset_span hx.1⟩
-    refine ⟨xS, ⟨hx.1, ?_⟩, rfl⟩
-    intro w hw
-    have hwL : (w : EuclideanSpace ℝ E) ∈ euclideanLattice L := hw
-    exact hx.2 (w : EuclideanSpace ℝ E) hwL
+  exact submodule_delaunayNearestPoints_image (euclideanSpan L) (euclideanLattice L)
+    (intrinsicLattice L) (fun _ hx => Submodule.subset_span hx) (fun _ => Iff.rfl) c
 
 end DelaunayIntrinsicTransport
 
@@ -319,12 +344,8 @@ theorem intrinsic_delaunayCell_image (L : Submodule ℤ (E → ℤ))
     Set.image (fun v : euclideanSpan L => (v : EuclideanSpace ℝ E))
       (delaunayCell (intrinsicLattice L) c) =
         delaunayCell (euclideanLattice L) (c : EuclideanSpace ℝ E) := by
-  unfold delaunayCell
-  change Set.image (euclideanSpan L).subtype
-    (convexHull ℝ (delaunayNearestPoints (intrinsicLattice L) c)) =
-      convexHull ℝ (delaunayNearestPoints (euclideanLattice L) (c : EuclideanSpace ℝ E))
-  rw [LinearMap.image_convexHull]
-  exact congrArg (convexHull ℝ) (intrinsic_delaunayNearestPoints_image L c)
+  exact submodule_delaunayCell_image (euclideanSpan L) (euclideanLattice L)
+    (intrinsicLattice L) (fun _ hx => Submodule.subset_span hx) (fun _ => Iff.rfl) c
 
 end DelaunayIntrinsicCell
 
@@ -451,6 +472,64 @@ end Theorie
 
 namespace Theorie
 
+section LinearDelaunayHyperplaneTransport
+
+variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+
+theorem delaunayHyperplanes_linear_transport_subset
+    (L : Submodule ℤ H) (M : Submodule ℤ K) (T : H ≃ₗ[ℝ] K)
+    (hc : ∀ c : H, ∃ d : K, Set.image T (delaunayCell L c) = delaunayCell M d) :
+    Set.image (fun A : Set H => Set.image T A) (delaunayCodimensionOneHyperplanes L) ⊆
+      delaunayCodimensionOneHyperplanes M := by
+  rintro B ⟨A, hA, rfl⟩
+  obtain ⟨c, hdim, hAc⟩ := hA
+  obtain ⟨d, hd⟩ := hc c
+  let f : H →ᵃ[ℝ] K := T.toLinearMap.toAffineMap
+  have ha : (affineSpan ℝ (delaunayCell L c)).map f =
+      affineSpan ℝ (delaunayCell M d) := by
+    rw [AffineSubspace.map_span]
+    change affineSpan ℝ (Set.image T (delaunayCell L c)) = _
+    rw [hd]
+  have hdimEq : delaunayCellDim M d = delaunayCellDim L c := by
+    unfold delaunayCellDim
+    rw [← ha, AffineSubspace.map_direction]
+    exact T.finrank_map_eq _
+  refine ⟨d, ?_, ?_⟩
+  · rw [hdimEq, ← T.finrank_eq]
+    exact hdim
+  · rw [hAc, ← ha]
+    rfl
+
+theorem delaunayHyperplanes_linear_transport_image
+    (L : Submodule ℤ H) (M : Submodule ℤ K) (T : H ≃ₗ[ℝ] K)
+    (hc : ∀ A : Set H,
+      (∃ c : H, A = delaunayCell L c) ↔
+      (∃ d : K, Set.image T A = delaunayCell M d)) :
+    Set.image (fun A : Set H => Set.image T A) (delaunayCodimensionOneHyperplanes L) =
+      delaunayCodimensionOneHyperplanes M := by
+  have hf : ∀ c : H, ∃ d : K, Set.image T (delaunayCell L c) = delaunayCell M d :=
+    fun c => (hc (delaunayCell L c)).mp ⟨c, rfl⟩
+  have hinv (B : Set K) : Set.image T (Set.image T.symm B) = B := by
+    ext y
+    constructor
+    · rintro ⟨x, ⟨z, hz, rfl⟩, rfl⟩
+      simpa only [T.apply_symm_apply] using hz
+    · intro hy
+      exact ⟨T.symm y, ⟨y, hy, rfl⟩, T.apply_symm_apply y⟩
+  have hb : ∀ d : K, ∃ c : H, Set.image T.symm (delaunayCell M d) = delaunayCell L c := by
+    intro d
+    apply (hc (Set.image T.symm (delaunayCell M d))).mpr
+    exact ⟨d, hinv _⟩
+  apply Set.Subset.antisymm
+  · exact delaunayHyperplanes_linear_transport_subset L M T hf
+  · intro B hB
+    have hmem : Set.image T.symm B ∈ delaunayCodimensionOneHyperplanes L :=
+      delaunayHyperplanes_linear_transport_subset M L T.symm hb ⟨B, hB, rfl⟩
+    exact ⟨Set.image T.symm B, hmem, hinv B⟩
+
+end LinearDelaunayHyperplaneTransport
+
 section DelaunayHyperplaneTransport
 
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -465,18 +544,8 @@ theorem delaunayCodimensionOneHyperplanes_transport_subset
     (T : H ≃ₗᵢ[ℝ] K) (hm : ∀ z : H, T z ∈ M ↔ z ∈ L) :
     Set.image (fun A : Set H => Set.image T A) (delaunayCodimensionOneHyperplanes L) ⊆
       delaunayCodimensionOneHyperplanes M := by
-  rintro B ⟨A, hA, rfl⟩
-  obtain ⟨c, hc, hAc⟩ := hA
-  refine ⟨T c, ?_, ?_⟩
-  · rw [delaunayCellDim_transport L M T hm c]
-    rw [← T.toLinearEquiv.finrank_eq]
-    exact hc
-  · rw [hAc, ← delaunayCell_transport_image L M T hm c]
-    let f : H →ᵃ[ℝ] K := T.toLinearEquiv.toLinearMap.toAffineMap
-    change Set.image f (affineSpan ℝ (delaunayCell L c) : Set H) =
-      (affineSpan ℝ (Set.image f (delaunayCell L c)) : Set K)
-    rw [← AffineSubspace.map_span]
-    rfl
+  exact delaunayHyperplanes_linear_transport_subset L M T.toLinearEquiv
+    (fun c => ⟨T c, delaunayCell_transport_image L M T hm c⟩)
 
 end DelaunayHyperplaneTransport
 
@@ -500,12 +569,8 @@ theorem delaunayCodimensionOneHyperplanes_transport_image
   · exact delaunayCodimensionOneHyperplanes_transport_subset L M T hm
   · intro B hB
     have hinv : ∀ z : K, T.symm z ∈ L ↔ z ∈ M := by
-      intro z
-      have h := (hm (T.symm z)).symm
-      simpa only [T.apply_symm_apply] using h
-    have hmem : Set.image T.symm B ∈ delaunayCodimensionOneHyperplanes L :=
-      delaunayCodimensionOneHyperplanes_transport_subset M L T.symm hinv
-        ⟨B, hB, rfl⟩
+      simpa only [T.apply_symm_apply] using fun z => (hm (T.symm z)).symm
+    have hmem := delaunayCodimensionOneHyperplanes_transport_subset M L T.symm hinv ⟨B, hB, rfl⟩
     refine ⟨Set.image T.symm B, hmem, ?_⟩
     ext y
     constructor

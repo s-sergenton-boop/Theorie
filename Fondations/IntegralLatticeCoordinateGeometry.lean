@@ -157,19 +157,34 @@ section DelaunayConformalSum
 
 variable {E : Type*} [Fintype E]
 
+/-- Strict weighted exchange inequality for conformal unit vectors. -/
+theorem weighted_conformal_sum_mul_lt
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (d s : E → ℤ) (hu : UnitCoefficients s) (hc : Conformal s d)
+    (e : E) (hs : s e ≠ 0) (hd : 1 < |d e|) :
+    (∑ f : E, ell f * ((s f : ℝ) * (s f : ℝ))) <
+      ∑ f : E, ell f * ((d f : ℝ) * (s f : ℝ)) := by
+  classical
+  apply Finset.sum_lt_sum
+  · intro f _
+    apply mul_le_mul_of_nonneg_left _ (hell f).le
+    have hg := conformal_unit_coordinate_gap_nonneg (s f) (d f) (hu f) (hc f).1 (hc f).2
+    have hi : s f * s f ≤ d f * s f := by nlinarith only [hg]
+    exact_mod_cast hi
+  · refine ⟨e, Finset.mem_univ e, ?_⟩
+    apply mul_lt_mul_of_pos_left _ (hell e)
+    exact_mod_cast delaunay_conformal_coordinate_mul_lt d s hu hc e hs hd
+
 /-- A conformal unit vector has a strictly positive total gap if one of its nonzero coordinates
 meets a coordinate of magnitude greater than one. -/
 theorem delaunay_conformal_sum_mul_lt (d s : E → ℤ)
     (hu : UnitCoefficients s) (hc : Conformal s d)
     (e : E) (hs : s e ≠ 0) (hd : 1 < |d e|) :
     (∑ f : E, s f * s f) < ∑ f : E, d f * s f := by
-  classical
-  apply Finset.sum_lt_sum
-  · intro f _
-    have hg := conformal_unit_coordinate_gap_nonneg (s f) (d f) (hu f) (hc f).1 (hc f).2
-    nlinarith only [hg]
-  · exact ⟨e, Finset.mem_univ e,
-      delaunay_conformal_coordinate_mul_lt d s hu hc e hs hd⟩
+  have h := weighted_conformal_sum_mul_lt (fun _ : E => (1 : ℝ))
+    (fun _ => by norm_num) d s hu hc e hs hd
+  simp only [one_mul] at h
+  exact_mod_cast h
 
 end DelaunayConformalSum
 
@@ -322,6 +337,28 @@ theorem integralFaceCenter_norm_sq_ge (a u : E → ℤ) (p : EuclideanSpace ℝ 
     ((u e : ℝ) - integralFaceCenterCoordinate (a e) (p e)) ^ 2
   exact integralFaceCoordinateMinimum_le (a e) (u e) (p e)
 
+/-- Positive weights preserve the coordinatewise equality conditions. -/
+theorem weighted_sum_eq_iff
+    (ell b q : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (hle : ∀ e, b e ≤ q e) :
+    (∑ e : E, ell e * q e) = (∑ e : E, ell e * b e) ↔
+      ∀ e : E, q e = b e := by
+  classical
+  constructor
+  · intro h e
+    by_contra hn
+    have hs : b e < q e := lt_of_le_of_ne (hle e) (Ne.symm hn)
+    have ht : (∑ f : E, ell f * b f) < ∑ f : E, ell f * q f := by
+      apply Finset.sum_lt_sum
+      · intro f _
+        exact mul_le_mul_of_nonneg_left (hle f) (hell f).le
+      · exact ⟨e, Finset.mem_univ e, mul_lt_mul_of_pos_left hs (hell e)⟩
+    exact (ne_of_lt ht) h.symm
+  · intro h
+    apply Finset.sum_congr rfl
+    intro e _
+    rw [h e]
+
 /-- Integral vectors attain the adapted distance bound exactly when every coordinate satisfies
 its bounds and active constraints. -/
 theorem integralFaceCenter_norm_sq_eq_iff (a u : E → ℤ) (p : EuclideanSpace ℝ E) :
@@ -332,24 +369,14 @@ theorem integralFaceCenter_norm_sq_eq_iff (a u : E → ℤ) (p : EuclideanSpace 
   rw [EuclideanSpace.real_norm_sq_eq]
   change (∑ e : E, ((u e : ℝ) - integralFaceCenterCoordinate (a e) (p e)) ^ 2) =
     (∑ e : E, integralFaceCoordinateMinimum (a e) (p e)) ↔ _
-  constructor
-  · intro h
-    let d : E → ℝ := fun e =>
-      ((u e : ℝ) - integralFaceCenterCoordinate (a e) (p e)) ^ 2 -
-        integralFaceCoordinateMinimum (a e) (p e)
-    have hd : ∀ e : E, 0 ≤ d e := by
-      intro e
-      exact sub_nonneg.mpr (integralFaceCoordinateMinimum_le (a e) (u e) (p e))
-    have hs : (∑ e : E, d e) = 0 := by
-      dsimp [d]
-      rw [Finset.sum_sub_distrib, h, sub_self]
-    intro e
-    have hz := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hd i)).mp hs e (Finset.mem_univ e)
-    exact (integralFaceCoordinateMinimum_eq_iff (a e) (u e) (p e)).mp (sub_eq_zero.mp hz)
-  · intro h
-    apply Finset.sum_congr rfl
-    intro e _
-    exact (integralFaceCoordinateMinimum_eq_iff (a e) (u e) (p e)).mpr (h e)
+  have he := weighted_sum_eq_iff (fun _ : E => (1 : ℝ))
+    (fun e => integralFaceCoordinateMinimum (a e) (p e))
+    (fun e => ((u e : ℝ) - integralFaceCenterCoordinate (a e) (p e)) ^ 2)
+    (fun _ => by norm_num)
+    (fun e => integralFaceCoordinateMinimum_le (a e) (u e) (p e))
+  simp only [one_mul] at he
+  rw [he]
+  exact forall_congr' (fun e => integralFaceCoordinateMinimum_eq_iff (a e) (u e) (p e))
 
 end DelaunayFaceEuclideanMinimum
 

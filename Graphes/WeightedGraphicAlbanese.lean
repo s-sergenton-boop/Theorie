@@ -1,3 +1,4 @@
+import Fondations.RankOneMetricQuotient
 import Graphes.GraphicAlbanese
 
 /-! # Weighted metric Albanese of a finite-edge network -/
@@ -327,5 +328,107 @@ theorem weightedIntegralEquiv_apply (G : Network V E)
   rfl
 
 end WeightedIntegralTransport
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+open Theorie
+
+section RankOneWeightedQuotient
+
+variable {V E : Type*} [Fintype V] [Fintype E]
+
+def rankOneWeightedAlbaneseAddEquiv (G : Network V E)
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (g : weightedCycleSpan G ell hell)
+    {a : ℝ} (ha : 0 < a) (hg : inner ℝ g g = a)
+    (hgen : ∀ x : weightedCycleSpan G ell hell, ∃ t : ℝ, x = t • g)
+    (hL : ∀ x : weightedCycleSpan G ell hell,
+      x ∈ WeightedCycleIntegral G ell hell ↔ ∃ n : ℤ, x = n • g) :
+    WeightedAlbanese G ell hell ≃+ AddCircle (Real.sqrt a) :=
+  QuotientAddGroup.congr (WeightedCycleIntegral G ell hell)
+    (AddSubgroup.zmultiples (Real.sqrt a))
+    (rankOneCoordinateAddEquiv g ha hg hgen)
+    (rankOneCoordinate_lattice_image g ha hg hgen _ hL)
+
+omit [Fintype V] in theorem rankOneWeightedAlbanese_coordinate (G : Network V E)
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (g : weightedCycleSpan G ell hell)
+    {a : ℝ} (ha : 0 < a) (hg : inner ℝ g g = a)
+    (hgen : ∀ x : weightedCycleSpan G ell hell, ∃ t : ℝ, x = t • g)
+    (hL : ∀ x : weightedCycleSpan G ell hell,
+      x ∈ WeightedCycleIntegral G ell hell ↔ ∃ n : ℤ, x = n • g)
+    (x : weightedCycleSpan G ell hell) :
+    rankOneWeightedAlbaneseAddEquiv G ell hell g ha hg hgen hL
+      (weightedAlbaneseProjection G ell hell x) =
+        (rankOneCoordinate a g x : AddCircle (Real.sqrt a)) := rfl
+
+omit [Fintype V] in theorem rankOneWeightedAlbanese_isometry (G : Network V E)
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (g : weightedCycleSpan G ell hell)
+    {a : ℝ} (ha : 0 < a) (hg : inner ℝ g g = a)
+    (hgen : ∀ x : weightedCycleSpan G ell hell, ∃ t : ℝ, x = t • g)
+    (hL : ∀ x : weightedCycleSpan G ell hell,
+      x ∈ WeightedCycleIntegral G ell hell ↔ ∃ n : ℤ, x = n • g) :
+    Isometry (rankOneWeightedAlbaneseAddEquiv G ell hell g ha hg hgen hL) := by
+  apply Isometry.of_dist_eq
+  intro a b
+  obtain ⟨x, rfl⟩ := weightedAlbaneseProjection_surjective G ell hell a
+  obtain ⟨y, rfl⟩ := weightedAlbaneseProjection_surjective G ell hell b
+  rw [rankOneWeightedAlbanese_coordinate, rankOneWeightedAlbanese_coordinate,
+    weightedAlbaneseProjection_dist]
+  rw [dist_eq_norm, ← QuotientAddGroup.mk_sub, QuotientAddGroup.norm_mk]
+  have hs : rankOneCoordinate a g x - rankOneCoordinate a g y =
+      rankOneCoordinate a g (x - y) :=
+    (map_sub (rankOneCoordinateAddEquiv g ha hg hgen) x y).symm
+  rw [hs, ← rankOneCoordinate_set_image g ha hg hgen _ hL]
+  exact Metric.infDist_image (Isometry.of_dist_eq (rankOneCoordinate_dist g ha hg hgen))
+
+end RankOneWeightedQuotient
+
+
+
+section WeightedGeneratorTransport
+
+variable {V E : Type*} [Fintype V] [Fintype E]
+
+omit [Fintype V] in
+theorem weightedGenerator_real_generates (G : Network V E)
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (g : CycleEuclidean G)
+    (hgen : ∀ x : CycleEuclidean G, ∃ t : ℝ, x = t • g)
+    (x : weightedCycleSpan G ell hell) :
+    ∃ t : ℝ, x = t • weightedCycleEquiv G ell hell g := by
+  obtain ⟨y, rfl⟩ := (weightedCycleEquiv G ell hell).surjective x
+  obtain ⟨t, rfl⟩ := hgen y
+  exact ⟨t, map_smul (weightedCycleEquiv G ell hell) t g⟩
+
+omit [Fintype V] in
+theorem weightedGenerator_integral_generates (G : Network V E)
+    (ell : E → ℝ) (hell : ∀ e, 0 < ell e)
+    (g : CycleEuclidean G)
+    (hgen : ∀ x : CycleEuclidean G,
+      x ∈ CycleIntegral G ↔ ∃ n : ℤ, x = n • g)
+    (x : weightedCycleSpan G ell hell) :
+    x ∈ WeightedCycleIntegral G ell hell ↔
+      ∃ n : ℤ, x = n • weightedCycleEquiv G ell hell g := by
+  constructor
+  · intro hx
+    let a : weightedIntegralLattice G ell hell := ⟨x, hx⟩
+    obtain ⟨b, hb⟩ := (weightedIntegralEquiv G ell hell).surjective a
+    obtain ⟨n, hn⟩ := (hgen b.val).mp b.property
+    refine ⟨n, ?_⟩
+    have he := congrArg Subtype.val hb
+    rw [weightedIntegralEquiv_apply] at he
+    change weightedCycleEquiv G ell hell b.val = x at he
+    rw [← he, hn, map_zsmul]
+  · rintro ⟨n, rfl⟩
+    have hg : g ∈ CycleIntegral G := (hgen g).mpr ⟨1, by simp⟩
+    have hw : weightedCycleEquiv G ell hell g ∈ WeightedCycleIntegral G ell hell := by
+      exact (weightedIntegralEquiv G ell hell ⟨g, hg⟩).property
+    exact (WeightedCycleIntegral G ell hell).zsmul_mem hw n
+
+end WeightedGeneratorTransport
 
 end Theorie.Reseaux

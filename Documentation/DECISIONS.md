@@ -426,3 +426,7 @@ Certification officielle 134b favorable : 474 modules, 8771 jobs Lake, 9481 cons
 Décision humaine du 26 décembre 2026 : « J’approuve P3 et autorise la publication. Publie en le moins de commandes possible tout en respectant la méthodologie et le protocole. »
 
 P3 approuvée sur la base du bilan final présenté, incluant E1, E2 et L1. Phase 5 clôturée ; phase 6 autorisée. Push soumis à autorisation explicite distincte. Aucune mission suivante engagée.
+
+## 27 décembre 2026 — Mission029, lot 201
+
+L’utilisateur approuve explicitement P3 de la Mission029 et autorise la publication sur GitHub du lot 201. H1–H7 et I5 intégrés et certifiés ; couverture IX.L 60/60. Rapport consolidé favorable, avec dix suppressions d’auxiliaires techniques générés et huit modifications de corps historiques justifiées par les mutualisations. Push soumis à autorisation explicite distincte. Clôture du programme IX.I–IX.L après publication effective et vérification de concordance. Aucune nouvelle orientation scientifique autorisée.

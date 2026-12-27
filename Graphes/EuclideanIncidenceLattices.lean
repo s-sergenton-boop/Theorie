@@ -468,6 +468,12 @@ theorem signedEdgeEquiv_involutive (m : E → Bool) (x : E → ℤ) :
   simp only [signedEdgeEquiv_apply]
   cases h : m e <;> simp
 
+/-- A common coordinate sign change preserves the product of two coordinates. -/
+theorem signedEdgeEquiv_mul (m : E → Bool) (x y : E → ℤ) (e : E) :
+    signedEdgeEquiv m x e * signedEdgeEquiv m y e = x e * y e := by
+  simp only [signedEdgeEquiv_apply]
+  cases h : m e <;> simp
+
 theorem signedEdgeEquiv_inner [Fintype E] (m : E → Bool) (x y : E → ℤ) :
     inner ℝ (integralEmbedding (signedEdgeEquiv m x))
       (integralEmbedding (signedEdgeEquiv m y)) =
@@ -476,8 +482,7 @@ theorem signedEdgeEquiv_inner [Fintype E] (m : E → Bool) (x y : E → ℤ) :
   congr 1
   apply Finset.sum_congr rfl
   intro e _
-  simp only [signedEdgeEquiv_apply]
-  cases h : m e <;> simp
+  exact_mod_cast signedEdgeEquiv_mul m x y e
 
 end OrientationMetric
 
@@ -671,24 +676,27 @@ section MetricLatticeEquivalences
 open Theorie.Reseaux
 variable {V E F : Type*}
 
+/-- Restrict an integral linear equivalence to corresponding submodules. -/
+def restrictZLinearEquiv {X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
+    (L : Submodule ℤ X) (N : Submodule ℤ Y) (T : X ≃ₗ[ℤ] Y)
+    (h : ∀ x, T x ∈ N ↔ x ∈ L) : L ≃ₗ[ℤ] N where
+  toFun x := ⟨T x, (h x).mpr x.property⟩
+  invFun y := ⟨T.symm y, (h (T.symm y)).mp
+    (by simpa only [T.apply_symm_apply] using y.property)⟩
+  left_inv x := Subtype.ext (T.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (T.apply_symm_apply y.val)
+  map_add' := by
+    intro x y
+    exact Subtype.ext (T.map_add x.val y.val)
+  map_smul' := by
+    intro n x
+    exact Subtype.ext (T.map_smul n x.val)
+
 /-- Restrict an integral coordinate equivalence to corresponding submodules. -/
 def restrictIntegralEquiv (L : Submodule ℤ (E → ℤ))
     (N : Submodule ℤ (F → ℤ)) (T : (E → ℤ) ≃ₗ[ℤ] (F → ℤ))
-    (h : ∀ x, T x ∈ N ↔ x ∈ L) : L ≃ₗ[ℤ] N where
-  toFun x := ⟨T x, (h x).mpr x.property⟩
-  invFun y := ⟨T.symm y, (h (T.symm y)).mp (by simpa only [T.apply_symm_apply] using y.property)⟩
-  left_inv x := by
-    apply Subtype.ext
-    exact T.symm_apply_apply x
-  right_inv y := by
-    apply Subtype.ext
-    exact T.apply_symm_apply y
-  map_add' x y := by
-    apply Subtype.ext
-    exact T.map_add (x : E → ℤ) (y : E → ℤ)
-  map_smul' c x := by
-    apply Subtype.ext
-    exact T.map_smul c (x : E → ℤ)
+    (h : ∀ x, T x ∈ N ↔ x ∈ L) : L ≃ₗ[ℤ] N :=
+  restrictZLinearEquiv L N T h
 
 theorem restrictIntegralEquiv_apply (L : Submodule ℤ (E → ℤ))
     (N : Submodule ℤ (F → ℤ)) (T : (E → ℤ) ≃ₗ[ℤ] (F → ℤ))
