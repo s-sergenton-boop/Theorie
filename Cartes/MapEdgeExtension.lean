@@ -229,14 +229,14 @@ variable {E : Type u} [Finite E]
 variable (M : RotationMap E)
 
 def extendedComponentLabel (d : Dart (ExtendedEdge E)) : Component M ⊕ Unit :=
-  Theorie.RelationalSurgery.sumLabel (componentOf M) (fun _ : Bool => ()) (extendedDartEquiv d)
+  Sum.map (componentOf M) (fun _ : Bool => ()) (extendedDartEquiv d)
 
 theorem extendedComponentLabel_eq_iff (d f : Dart (ExtendedEdge E)) :
     extendedComponentLabel M d = extendedComponentLabel M f ↔ (extendedMap M).Walk d f := by
   obtain ⟨a, rfl⟩ := extendedDartEquiv.symm.surjective d
   obtain ⟨b, rfl⟩ := extendedDartEquiv.symm.surjective f
   unfold extendedComponentLabel
-  simp only [Equiv.apply_symm_apply, Theorie.RelationalSurgery.sumLabel_eq_iff]
+  simp only [Equiv.apply_symm_apply, Theorie.RelationalSurgery.sumMap_eq_iff]
   cases a with
   | inl a =>
     cases b with
@@ -261,9 +261,9 @@ def extendedComponentMap : Component (extendedMap M) → Component M ⊕ Unit :=
 theorem extendedComponentMap_bijective : Function.Bijective (extendedComponentMap M) := by
   apply Theorie.RelationalSurgery.quotientLabel_bijective
   · exact extendedComponentLabel_eq_iff M
-  · exact (Theorie.RelationalSurgery.sumLabel_surjective (componentOf M)
-      (fun _ : Bool => ()) (componentOf_surjective M)
-      (fun q => ⟨false, Subsingleton.elim _ q⟩)).comp extendedDartEquiv.surjective
+  · exact ((componentOf_surjective M).sumMap
+      (show Function.Surjective (fun _ : Bool => ()) from
+        fun q => ⟨false, Subsingleton.elim _ q⟩)).comp extendedDartEquiv.surjective
 
 noncomputable def extendedComponentEquiv : Component (extendedMap M) ≃ Component M ⊕ Unit :=
   Equiv.ofBijective (extendedComponentMap M) (extendedComponentMap_bijective M)

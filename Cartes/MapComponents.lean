@@ -285,8 +285,7 @@ theorem componentRotation_eq_fiberPerm (c : Component M) :
 noncomputable def componentVertexEquiv (c : Component M) :
     (componentMap M c).Vertex ≃ {q : M.Vertex // vertexComponent M q = c} := by
   have h := transportClasses (componentDartEquiv M c).symm (componentRotation M c)
-  have h2 := fiberOrbitEquiv M.rotation (componentOf M) (component_rotation_cycle M)
-    (componentOf_rotation M) c
+  have h2 := fiberOrbitEquiv M.rotation (componentOf M) (component_rotation_cycle M) c
   rw [← componentRotation_eq_fiberPerm M c] at h2
   exact h.symm.trans h2
 
@@ -315,8 +314,7 @@ theorem componentFacePerm_eq (c : Component M) :
 noncomputable def componentFaceEquiv (c : Component M) :
     (componentMap M c).Face ≃ {q : M.Face // faceComponent M q = c} := by
   have h := transportClasses (componentDartEquiv M c) (componentMap M c).facePerm
-  have h2 := fiberOrbitEquiv M.facePerm (componentOf M) (component_face_cycle M)
-    (componentOf_facePerm M) c
+  have h2 := fiberOrbitEquiv M.facePerm (componentOf M) (component_face_cycle M) c
   rw [componentFacePerm_eq M c] at h
   exact h.trans h2
 

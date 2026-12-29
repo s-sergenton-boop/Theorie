@@ -1489,6 +1489,7 @@ variable (c : Component M)
 variable [Fintype (ComponentEdge M c)]
 
 omit [DecidableEq E] in
+omit [Fintype (ComponentEdge M c)] in
 theorem component_vertexSupport_image (d : Dart (ComponentEdge M c)) :
     Set.image (componentDartInclusion M c)
       (vertexSupport (componentMap M c) ((componentMap M c).vertexOf d)) =

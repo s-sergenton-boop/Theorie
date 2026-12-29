@@ -98,11 +98,11 @@ private theorem attachmentVertices_subset_range (P : Set E) :
 
 noncomputable def outerVertexInclusion (P : Set E) :
     ↥(submapOuterVertices M P) → ↥(M.toNetwork.edgePartBoundary P) :=
-  Theorie.RelationalSurgery.restrictToPreimage (restrictedVertexInclusion M (fun e => e ∈ P)) (M.toNetwork.edgePartBoundary P)
+  (M.toNetwork.edgePartBoundary P).restrictPreimage (restrictedVertexInclusion M (fun e => e ∈ P))
 
 theorem outerVertexInclusion_injective (P : Set E) :
     Function.Injective (outerVertexInclusion M P) :=
-  Theorie.RelationalSurgery.restrictToPreimage_injective _ _ (restrictedVertexInclusion_injective M (fun e => e ∈ P))
+  Set.restrictPreimage_injective (M.toNetwork.edgePartBoundary P) (restrictedVertexInclusion_injective M (fun e => e ∈ P))
 
 theorem outerVertexInclusion_surjective (P : Set E) :
     Function.Surjective (outerVertexInclusion M P) :=

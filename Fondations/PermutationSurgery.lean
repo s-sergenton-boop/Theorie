@@ -1,5 +1,43 @@
 import Fondations.PermutationRestriction
 
+/-!
+# Chirurgie des permutations par échange de successeurs
+
+## Fusion et séparation
+
+`swapSuccessors s a b` échange les images de a et b. Pour deux points
+distincts d’une permutation finie, des orbites initialement distinctes
+fusionnent et une orbite initialement commune se sépare.
+
+`swapSuccessors_sameCycle_iff_not` caractérise cette alternative.
+`swapMerge_union_iff` décrit la réunion des orbites fusionnées et
+`swapSuccessors_split_sector_partition` identifie les secteurs issus
+d’une séparation. Les orbites non affectées sont conservées par
+`unaffectedOrbitEquiv`.
+
+## Dénombrement et restrictions
+
+`orbitCount` inclut les points fixes. Les résultats `orbitCount_swap_merge`
+et `orbitCount_swap_split` donnent la variation exacte du nombre d’orbites.
+`swapReturn_inducedPerm_eq` fournit un échange préservant la permutation
+induite par premier retour. `cyclicIndex_merge_add` calcule la longueur
+orientée d’un trajet obtenu par fusion.
+
+## Raffinements et correction
+
+`IsOrderedRefinement` décrit un ordre hérité par premier retour.
+`HasUniqueOrbitExit` impose au plus un désaccord par orbite de la
+permutation raffinée. Sur un domaine fini, cette seule condition implique
+le raffinement ordonné par `uniqueOrbitExit_orderedRefinement`.
+`successorDefect` mesure les désaccords et `uniqueOrbitExit_perm_eq`
+fournit un critère d’unicité à partition en orbites fixée.
+
+## Relations auxiliaires
+
+Dans `Theorie.RelationalSurgery`, les résultats sur les chemins augmentés,
+les transports et les quotients permettent de suivre les composantes
+lors des transformations de cartes combinatoires.
+-/
 namespace Theorie.Reseaux.PermutationOrbits
 
 universe u
@@ -8,7 +46,7 @@ section SwapSuccessors
 
 variable {A : Type u} [DecidableEq A]
 
-/-- Exchange the successors of two elements by right multiplication. -/
+/-- Échange les successeurs de a et b par composition à droite avec leur transposition. Tous les autres successeurs restent inchangés. -/
 def swapSuccessors (s : Equiv.Perm A) (a b : A) : Equiv.Perm A :=
   s * Equiv.swap a b
 
@@ -25,6 +63,7 @@ theorem swapSuccessors_other (s : Equiv.Perm A) (a b x : A)
     swapSuccessors s a b x = s x := by
   rw [swapSuccessors, Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne ha hb]
 
+/-- Un second échange aux mêmes points restitue la permutation initiale. -/
 theorem swapSuccessors_involutive (s : Equiv.Perm A) (a b : A) :
     swapSuccessors (swapSuccessors s a b) a b = s := by
   ext x
@@ -34,6 +73,7 @@ theorem swapSuccessors_involutive (s : Equiv.Perm A) (a b : A) :
     · subst x; simp
     · rw [swapSuccessors_other _ _ _ _ ha hb, swapSuccessors_other _ _ _ _ ha hb]
 
+/-- Un prédicat invariant par la permutation reste invariant après échange lorsque les deux points échangés ont même statut. -/
 theorem swapSuccessors_preserves (s : Equiv.Perm A) (a b : A)
     (P : A → Prop) (hs : ∀ x, P (s x) ↔ P x)
     (hab : P a ↔ P b) (x : A) :
@@ -44,6 +84,7 @@ theorem swapSuccessors_preserves (s : Equiv.Perm A) (a b : A)
     · subst x; rw [swapSuccessors_right, hs]; exact hab
     · rw [swapSuccessors_other s a b x ha hb, hs]
 
+/-- Les itérés restent inchangés tant que la trajectoire évite les deux points de modification avant le temps considéré. -/
 theorem swapSuccessors_pow_eq_of_avoids (s : Equiv.Perm A) (a b x : A)
     (n : ℕ)
     (h : ∀ k < n, (s ^ k) x ≠ a ∧ (s ^ k) x ≠ b) :
@@ -56,6 +97,7 @@ theorem swapSuccessors_pow_eq_of_avoids (s : Equiv.Perm A) (a b x : A)
     rw [pow_succ', pow_succ', Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, he]
     exact swapSuccessors_other s a b ((s ^ n) x) hn.1 hn.2
 
+/-- Une orbite initiale évitant les deux points échangés reste contenue dans une même orbite après modification. -/
 theorem swapSuccessors_sameCycle_of_avoids [Finite A] (s : Equiv.Perm A) (a b x y : A) (ha : ¬ s.SameCycle x a) (hb : ¬ s.SameCycle x b) (h : s.SameCycle x y) : (swapSuccessors s a b).SameCycle x y := by
   obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
   have hp := swapSuccessors_pow_eq_of_avoids s a b x n (fun k _ => ⟨fun he => ha ⟨(k : ℤ), by rw [zpow_natCast, he]⟩, fun he => hb ⟨(k : ℤ), by rw [zpow_natCast, he]⟩⟩)
@@ -73,61 +115,51 @@ section SwapUnaffected
 
 variable {A : Type u} [DecidableEq A]
 
+/-- Le point appartient à une orbite distincte de celles des deux points dont les successeurs sont échangés. -/
 def avoidsSwap (s : Equiv.Perm A) (a b x : A) : Prop :=
   ¬ s.SameCycle x a ∧ ¬ s.SameCycle x b
 
-omit [DecidableEq A] in
-theorem avoidsSwap_apply_iff (s : Equiv.Perm A) (a b x : A) :
-    avoidsSwap s a b (s x) ↔ avoidsSwap s a b x := by
-  unfold avoidsSwap
-  rw [Equiv.Perm.sameCycle_apply_left, Equiv.Perm.sameCycle_apply_left]
-
-theorem avoidsSwap_swap_apply_iff (s : Equiv.Perm A) (a b x : A) :
-    avoidsSwap s a b (swapSuccessors s a b x) ↔ avoidsSwap s a b x := by
-  apply swapSuccessors_preserves
-  · exact avoidsSwap_apply_iff s a b
-  · constructor
-    · intro h; exact False.elim (h.1 (Equiv.Perm.SameCycle.refl s a))
-    · intro h; exact False.elim (h.2 (Equiv.Perm.SameCycle.refl s b))
-
-theorem avoidsSwap_swap_pow_iff (s : Equiv.Perm A) (a b x : A) (n : ℕ) :
-    avoidsSwap s a b (((swapSuccessors s a b) ^ n) x) ↔ avoidsSwap s a b x := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, avoidsSwap_swap_apply_iff, ih]
+/-- Sur un domaine fini, la réunion des orbites affectées et son complément sont préservés comme ensembles par la chirurgie. -/
+theorem avoidsSwap_iff [Finite A] (s : Equiv.Perm A) (a b x : A) :
+    avoidsSwap (swapSuccessors s a b) a b x ↔ avoidsSwap s a b x := by
+  have forward (p : Equiv.Perm A) (hx : avoidsSwap p a b x) :
+      avoidsSwap (swapSuccessors p a b) a b x := by
+    have hs : ∀ y, avoidsSwap p a b (p y) ↔ avoidsSwap p a b y := by
+      intro y
+      unfold avoidsSwap
+      rw [Equiv.Perm.sameCycle_apply_left, Equiv.Perm.sameCycle_apply_left]
+    have hab : avoidsSwap p a b a ↔ avoidsSwap p a b b := by
+      constructor
+      · intro h; exact False.elim (h.1 (Equiv.Perm.SameCycle.refl p a))
+      · intro h; exact False.elim (h.2 (Equiv.Perm.SameCycle.refl p b))
+    have hp := stableDomain_pow_iff (swapSuccessors p a b) (avoidsSwap p a b)
+      (swapSuccessors_preserves p a b _ hs hab) x
+    constructor
+    · intro h
+      obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+      have he := (hp n).mpr hx
+      rw [hn] at he
+      exact he.1 (Equiv.Perm.SameCycle.refl p a)
+    · intro h
+      obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+      have he := (hp n).mpr hx
+      rw [hn] at he
+      exact he.2 (Equiv.Perm.SameCycle.refl p b)
+  constructor
+  · intro h
+    have he := forward (swapSuccessors s a b) h
+    rwa [swapSuccessors_involutive] at he
+  · exact forward s
 
 variable [Finite A]
 
-theorem avoidsSwap_after (s : Equiv.Perm A) (a b x : A)
-    (hx : avoidsSwap s a b x) :
-    avoidsSwap (swapSuccessors s a b) a b x := by
-  constructor
-  · intro h
-    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
-    have he := (avoidsSwap_swap_pow_iff s a b x n).mpr hx
-    rw [hn] at he
-    exact he.1 (Equiv.Perm.SameCycle.refl s a)
-  · intro h
-    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
-    have he := (avoidsSwap_swap_pow_iff s a b x n).mpr hx
-    rw [hn] at he
-    exact he.2 (Equiv.Perm.SameCycle.refl s b)
-
-theorem avoidsSwap_iff (s : Equiv.Perm A) (a b x : A) :
-    avoidsSwap (swapSuccessors s a b) a b x ↔ avoidsSwap s a b x := by
-  constructor
-  · intro h
-    have he := avoidsSwap_after (swapSuccessors s a b) a b x h
-    rwa [swapSuccessors_involutive] at he
-  · exact avoidsSwap_after s a b x
-
+/-- Sur une orbite non affectée, la relation d’orbite est exactement conservée. -/
 theorem swapSuccessors_unaffected_sameCycle_iff (s : Equiv.Perm A) (a b x y : A)
     (hx : avoidsSwap s a b x) :
     (swapSuccessors s a b).SameCycle x y ↔ s.SameCycle x y := by
   constructor
   · intro h
-    have ht := avoidsSwap_after s a b x hx
+    have ht := (avoidsSwap_iff s a b x).mpr hx
     have he := swapSuccessors_sameCycle_of_avoids (swapSuccessors s a b) a b x y ht.1 ht.2 h
     rwa [swapSuccessors_involutive] at he
   · exact swapSuccessors_sameCycle_of_avoids s a b x y hx.1 hx.2
@@ -141,6 +173,7 @@ namespace Theorie.Reseaux.PermutationOrbits
 universe u
 variable {A : Type u} [Finite A] [DecidableEq A]
 
+/-- Prédicat définissant les deux points de chirurgie, éventuellement confondus. -/
 def swapPair (a b : A) (x : A) : Prop := x = a ∨ x = b
 
 def swapPairLeft (a b : A) : Subtype (swapPair a b) :=
@@ -149,13 +182,12 @@ def swapPairLeft (a b : A) : Subtype (swapPair a b) :=
 def swapPairRight (a b : A) : Subtype (swapPair a b) :=
   ⟨b, Or.inr rfl⟩
 
-theorem swapSuccessors_firstReturn_path (s : Equiv.Perm A) (a b : A)
+/-- Compare les trajectoires dont les premiers pas coïncident après échange, à tous les instants positifs jusqu’au retour de référence inclus. -/
+theorem swapSuccessors_pow_eq_until_return (s : Equiv.Perm A) (a b : A)
     (x : Subtype (swapPair a b)) (y : A)
-    (hy : swapSuccessors s a b y = s x.val) :
-    ((swapSuccessors s a b) ^ firstReturnTime s (swapPair a b) x) y =
-      (firstReturn s (swapPair a b) x).val := by
-  let n := firstReturnTime s (swapPair a b) x
-  have hn : 0 < n := firstReturnTime_pos s (swapPair a b) x
+    (hy : swapSuccessors s a b y = s x.val)
+    (n : ℕ) (hn : 0 < n) (hbound : n ≤ firstReturnTime s (swapPair a b) x) :
+    ((swapSuccessors s a b) ^ n) y = (s ^ n) x.val := by
   have he : ∀ k < n - 1, (s ^ k) (s x.val) ≠ a ∧ (s ^ k) (s x.val) ≠ b := by
     intro k hk
     have hm := firstReturnTime_noIntermediate s (swapPair a b) x (k + 1)
@@ -164,7 +196,6 @@ theorem swapSuccessors_firstReturn_path (s : Equiv.Perm A) (a b : A)
     exact ⟨fun ha => hm (Or.inl ha), fun hb => hm (Or.inr hb)⟩
   have hp := swapSuccessors_pow_eq_of_avoids s a b (s x.val) (n - 1) he
   have hadd : n - 1 + 1 = n := by omega
-  change ((swapSuccessors s a b) ^ n) y = (s ^ n) x.val
   calc
     ((swapSuccessors s a b) ^ n) y =
         ((swapSuccessors s a b) ^ (n - 1 + 1)) y := by rw [hadd]
@@ -173,6 +204,16 @@ theorem swapSuccessors_firstReturn_path (s : Equiv.Perm A) (a b : A)
     _ = (s ^ (n - 1)) (s x.val) := hp
     _ = (s ^ n) x.val := by rw [← Equiv.Perm.mul_apply, ← pow_succ, hadd]
 
+/-- Identifie le point atteint après échange au temps du premier retour de la trajectoire initiale. -/
+theorem swapSuccessors_firstReturn_path (s : Equiv.Perm A) (a b : A)
+    (x : Subtype (swapPair a b)) (y : A)
+    (hy : swapSuccessors s a b y = s x.val) :
+    ((swapSuccessors s a b) ^ firstReturnTime s (swapPair a b) x) y =
+      (firstReturn s (swapPair a b) x).val := by
+  rw [firstReturn_val]
+  exact swapSuccessors_pow_eq_until_return s a b x y hy _
+    (firstReturnTime_pos s (swapPair a b) x) le_rfl
+
 end Theorie.Reseaux.PermutationOrbits
 
 namespace Theorie.Reseaux.PermutationOrbits
@@ -180,20 +221,19 @@ namespace Theorie.Reseaux.PermutationOrbits
 universe u
 variable {A : Type u} [Finite A] [DecidableEq A]
 
-omit [DecidableEq A] in
-theorem swapPair_firstReturn_right_of_distinctOrbits
-    (s : Equiv.Perm A) (a b : A) (h : ¬ s.SameCycle a b) :
-    (firstReturn s (swapPair a b) (swapPairRight a b)).val = b := by
-  let x := firstReturn s (swapPair a b) (swapPairRight a b)
-  have hx : s.SameCycle b x.val :=
-    firstReturn_sameCycle s (swapPair a b) (swapPairRight a b)
-  rcases x.property with ha | hb
-  · exact False.elim (h ((ha ▸ hx).symm))
-  · exact hb
-
+/-- Échanger les successeurs de points appartenant à deux orbites distinctes réunit ces points dans une même orbite. -/
 theorem swapSuccessors_merge_sameCycle (s : Equiv.Perm A) (a b : A)
     (h : ¬ s.SameCycle a b) :
     (swapSuccessors s a b).SameCycle a b := by
+  have swapPair_firstReturn_right_of_distinctOrbits
+      (s : Equiv.Perm A) (a b : A) (h : ¬ s.SameCycle a b) :
+      (firstReturn s (swapPair a b) (swapPairRight a b)).val = b := by
+    let x := firstReturn s (swapPair a b) (swapPairRight a b)
+    have hx : s.SameCycle b x.val :=
+      firstReturn_sameCycle s (swapPair a b) (swapPairRight a b)
+    rcases x.property with ha | hb
+    · exact False.elim (h ((ha ▸ hx).symm))
+    · exact hb
   have hp := swapSuccessors_firstReturn_path s a b (swapPairRight a b) a
     (swapSuccessors_left s a b)
   rw [swapPair_firstReturn_right_of_distinctOrbits s a b h] at hp
@@ -208,57 +248,17 @@ namespace Theorie.Reseaux.PermutationOrbits
 universe u
 variable {A : Type u} [Finite A]
 
-theorem swapPair_firstReturn_right_of_sameOrbit
-    (s : Equiv.Perm A) (a b : A) (hab : a ≠ b)
-    (h : s.SameCycle a b) :
-    (firstReturn s (swapPair a b) (swapPairRight a b)).val = a := by
-  let P := swapPair a b
-  let x := swapPairRight a b
-  let y := swapPairLeft a b
-  have hc : (inducedPerm s P).SameCycle x y :=
-    (inducedPerm_sameCycle_iff s P x y).mpr h.symm
-  rcases (firstReturn s P x).property with ha | hb
-  · exact ha
-  · have hf : inducedPerm s P x = x := Subtype.ext hb
-    have he : x = y := hc.eq_of_left hf
-    exact False.elim (hab (congrArg Subtype.val he.symm))
-
 variable [DecidableEq A]
 
+/-- La correspondance des premiers pas après échange préserve le temps de retour à la paire de chirurgie. -/
 theorem swapSuccessors_firstReturnTime_eq (s : Equiv.Perm A) (a b : A)
     (x y : Subtype (swapPair a b))
     (hy : swapSuccessors s a b y.val = s x.val) :
     firstReturnTime (swapSuccessors s a b) (swapPair a b) y =
       firstReturnTime s (swapPair a b) x := by
-  let t := swapSuccessors s a b
-  let P := swapPair a b
-  let n := firstReturnTime s P x
-  have hn : 0 < n := firstReturnTime_pos s P x
-  have hp := swapSuccessors_firstReturn_path s a b x y.val hy
-  have hm : P ((t ^ n) y.val) := by
-    rw [hp]
-    exact (firstReturn s P x).property
-  apply Nat.le_antisymm (firstReturnTime_min t P y n hn hm)
-  by_contra! hlt
-  let m := firstReturnTime t P y
-  have hmp : 0 < m := firstReturnTime_pos t P y
-  have he : ∀ k < m - 1, (s ^ k) (s x.val) ≠ a ∧ (s ^ k) (s x.val) ≠ b := by
-    intro k hk
-    have hh := firstReturnTime_noIntermediate s P x (k + 1) (by omega) (by omega)
-    rw [pow_succ, Equiv.Perm.mul_apply] at hh
-    exact ⟨fun ha => hh (Or.inl ha), fun hb => hh (Or.inr hb)⟩
-  have hpath := swapSuccessors_pow_eq_of_avoids s a b (s x.val) (m - 1) he
-  have hadd : m - 1 + 1 = m := by omega
-  have hpow : (t ^ m) y.val = (s ^ m) x.val := by
-    calc
-      (t ^ m) y.val = (t ^ (m - 1 + 1)) y.val := by rw [hadd]
-      _ = (t ^ (m - 1)) (s x.val) := by rw [pow_succ, Equiv.Perm.mul_apply, hy]
-      _ = (s ^ (m - 1)) (s x.val) := hpath
-      _ = (s ^ m) x.val := by rw [← Equiv.Perm.mul_apply, ← pow_succ, hadd]
-  have hr := firstReturnTime_mem t P y
-  change P ((t ^ m) y.val) at hr
-  rw [hpow] at hr
-  exact firstReturnTime_noIntermediate s P x m hmp hlt hr
+  apply firstReturnTime_eq_of_path_eq
+  exact swapSuccessors_pow_eq_until_return s a b x y.val hy
+
 
 end Theorie.Reseaux.PermutationOrbits
 
@@ -267,9 +267,24 @@ namespace Theorie.Reseaux.PermutationOrbits
 universe u
 variable {A : Type u} [Finite A] [DecidableEq A]
 
+/-- Échanger les successeurs de deux points distincts d’une même orbite les sépare en deux orbites. -/
 theorem swapSuccessors_split_not_sameCycle (s : Equiv.Perm A) (a b : A)
     (hab : a ≠ b) (h : s.SameCycle a b) :
     ¬ (swapSuccessors s a b).SameCycle a b := by
+  have swapPair_firstReturn_right_of_sameOrbit
+      (s : Equiv.Perm A) (a b : A) (hab : a ≠ b)
+      (h : s.SameCycle a b) :
+      (firstReturn s (swapPair a b) (swapPairRight a b)).val = a := by
+    let P := swapPair a b
+    let x := swapPairRight a b
+    let y := swapPairLeft a b
+    have hc : (inducedPerm s P).SameCycle x y :=
+      (inducedPerm_sameCycle_iff s P x y).mpr h.symm
+    rcases (firstReturn s P x).property with ha | hb
+    · exact ha
+    · have hf : inducedPerm s P x = x := Subtype.ext hb
+      have he : x = y := hc.eq_of_left hf
+      exact False.elim (hab (congrArg Subtype.val he.symm))
   let t := swapSuccessors s a b
   let P := swapPair a b
   let x := swapPairRight a b
@@ -291,6 +306,7 @@ theorem swapSuccessors_split_not_sameCycle (s : Equiv.Perm A) (a b : A)
   have he : y = x := hi.eq_of_left hf
   exact hab (congrArg Subtype.val he)
 
+/-- Critère de fusion ou de séparation : pour deux points distincts, l’échange inverse leur appartenance à une même orbite. -/
 theorem swapSuccessors_sameCycle_iff_not (s : Equiv.Perm A) (a b : A)
     (hab : a ≠ b) :
     (swapSuccessors s a b).SameCycle a b ↔ ¬ s.SameCycle a b := by
@@ -312,6 +328,7 @@ namespace Theorie.Reseaux.PermutationOrbits
 universe u
 variable {A : Type u}
 
+/-- Orbites autres que celles des deux points de chirurgie. Les deux classes exclues peuvent coïncider. -/
 def UnaffectedOrbit (s : Equiv.Perm A) (a b : A) :=
   {q : PermutationOrbits.Classes s //
     q ≠ PermutationOrbits.classOf s a ∧ q ≠ PermutationOrbits.classOf s b}
@@ -323,6 +340,7 @@ theorem unaffectedOrbit_classOf_iff (s : Equiv.Perm A) (a b x : A) :
   unfold avoidsSwap
   simp only [ne_eq, PermutationOrbits.classOf_eq_iff]
 
+/-- Étiquette un point non affecté par son orbite initiale. -/
 def unaffectedOrbitLabel (s : Equiv.Perm A) (a b : A)
     (x : Subtype (avoidsSwap s a b)) : UnaffectedOrbit s a b :=
   ⟨PermutationOrbits.classOf s x.val,
@@ -338,12 +356,13 @@ theorem unaffectedOrbitLabel_surjective (s : Equiv.Perm A) (a b : A) :
 
 variable [Finite A] [DecidableEq A]
 
+/-- Étiquette les mêmes points par leurs orbites après échange. -/
 def unaffectedOrbitLabelAfter (s : Equiv.Perm A) (a b : A)
     (x : Subtype (avoidsSwap s a b)) :
     UnaffectedOrbit (swapSuccessors s a b) a b :=
   ⟨PermutationOrbits.classOf (swapSuccessors s a b) x.val,
     (unaffectedOrbit_classOf_iff (swapSuccessors s a b) a b x.val).mpr
-      (avoidsSwap_after s a b x.val x.property)⟩
+      ((avoidsSwap_iff s a b x.val).mpr x.property)⟩
 
 theorem unaffectedOrbitLabelAfter_surjective (s : Equiv.Perm A) (a b : A) :
     Function.Surjective (unaffectedOrbitLabelAfter s a b) := by
@@ -379,6 +398,7 @@ theorem unaffectedOrbitLabelAfter_labels (s : Equiv.Perm A) (a b : A) :
   · intro h
     exact Subtype.ext ((PermutationOrbits.classOf_eq_iff (swapSuccessors s a b) x.val y.val).mpr h)
 
+/-- Bijection entre les classes non affectées avant et après échange, obtenue en comparant leurs étiquetages. -/
 noncomputable def unaffectedOrbitEquiv (s : Equiv.Perm A) (a b : A) :
     UnaffectedOrbit s a b ≃ UnaffectedOrbit (swapSuccessors s a b) a b := by
   apply Theorie.RelationalSurgery.labelTransport (unaffectedOrbitLabel s a b)
@@ -389,6 +409,7 @@ noncomputable def unaffectedOrbitEquiv (s : Equiv.Perm A) (a b : A) :
   exact ((unaffectedOrbitLabel_labels s a b).2 x y).trans
     (((unaffectedOrbitLabelAfter_labels s a b).2 x y).symm)
 
+/-- Le nombre de classes non affectées est conservé par l’échange. -/
 theorem card_unaffectedOrbit_eq (s : Equiv.Perm A) (a b : A) :
     Nat.card (UnaffectedOrbit s a b) =
       Nat.card (UnaffectedOrbit (swapSuccessors s a b) a b) :=
@@ -404,6 +425,7 @@ section RemoveTwo
 
 variable {A : Type u} [Finite A]
 
+/-- Formule additive de cardinalité après exclusion d’un élément d’un type fini. -/
 theorem natCard_remove_one (a : A) : Nat.card {x : A // x ≠ a} + 1 = Nat.card A := by
   classical
   have h := Set.ncard_compl_add_ncard ({a} : Set A)
@@ -411,10 +433,12 @@ theorem natCard_remove_one (a : A) : Nat.card {x : A // x ≠ a} + 1 = Nat.card 
   change Nat.card {x : A // x ≠ a} + 1 = Nat.card A at h
   exact h
 
+/-- Identifie l’exclusion simultanée de deux éléments distincts à deux exclusions successives. -/
 def removeTwoEquiv (a b : A) (hab : a ≠ b) : {x : A // x ≠ a ∧ x ≠ b} ≃ {x : {z : A // z ≠ a} // x ≠ (⟨b, Ne.symm hab⟩ : {z : A // z ≠ a})} :=
   (Equiv.subtypeSubtypeEquivSubtypeInter (fun x : A => x ≠ a) (fun x : A => x ≠ b)).symm.trans (Equiv.subtypeEquivRight (fun x => by simp only [ne_eq, Subtype.ext_iff]))
 
 
+/-- L’exclusion de deux éléments distincts diminue le cardinal de deux unités. -/
 theorem natCard_remove_two_distinct (a b : A) (hab : a ≠ b) :
     Nat.card {x : A // x ≠ a ∧ x ≠ b} + 2 = Nat.card A := by
   have h₁ := natCard_remove_one a
@@ -422,16 +446,11 @@ theorem natCard_remove_two_distinct (a b : A) (hab : a ≠ b) :
   have h₃ := Nat.card_congr (removeTwoEquiv a b hab)
   omega
 
+/-- Lorsque les deux éléments exclus coïncident, une seule unité est perdue. -/
 theorem natCard_remove_two_equal (a b : A) (hab : a = b) :
     Nat.card {x : A // x ≠ a ∧ x ≠ b} + 1 = Nat.card A := by
   subst b
-  let e : {x : A // x ≠ a ∧ x ≠ a} ≃ {x : A // x ≠ a} :=
-    { toFun := fun x => ⟨x.val, x.property.1⟩
-      invFun := fun x => ⟨x.val, x.property, x.property⟩
-      left_inv := fun x => Subtype.ext rfl
-      right_inv := fun x => Subtype.ext rfl }
-  rw [Nat.card_congr e]
-  exact natCard_remove_one a
+  simpa only [and_self] using natCard_remove_one a
 
 end RemoveTwo
 
@@ -439,15 +458,18 @@ section OrbitCount
 
 variable {A : Type u} [Finite A]
 
+/-- Nombre d’orbites de la permutation, points fixes compris, défini par Nat.card sur le quotient des orbites. -/
 noncomputable def orbitCount (s : Equiv.Perm A) : ℕ :=
   Nat.card (PermutationOrbits.Classes s)
 
+/-- Décompose le nombre d’orbites en classes non affectées et une classe commune aux deux points. -/
 theorem orbitCount_of_sameCycle (s : Equiv.Perm A) (a b : A)
     (h : s.SameCycle a b) :
     Nat.card (UnaffectedOrbit s a b) + 1 = orbitCount s := by
   let := PermutationOrbits.finite_classes s
   exact natCard_remove_two_equal _ _ ((PermutationOrbits.classOf_eq_iff s a b).mpr h)
 
+/-- Décompose le nombre d’orbites en classes non affectées et deux classes distinctes. -/
 theorem orbitCount_of_distinctCycles (s : Equiv.Perm A) (a b : A)
     (h : ¬ s.SameCycle a b) :
     Nat.card (UnaffectedOrbit s a b) + 2 = orbitCount s := by
@@ -456,6 +478,7 @@ theorem orbitCount_of_distinctCycles (s : Equiv.Perm A) (a b : A)
 
 variable [DecidableEq A]
 
+/-- La fusion de deux orbites par échange de successeurs diminue leur nombre total d’une unité. -/
 theorem orbitCount_swap_merge (s : Equiv.Perm A) (a b : A)
     (h : ¬ s.SameCycle a b) :
     orbitCount (swapSuccessors s a b) + 1 = orbitCount s := by
@@ -465,6 +488,7 @@ theorem orbitCount_swap_merge (s : Equiv.Perm A) (a b : A)
   have h₃ := card_unaffectedOrbit_eq s a b
   omega
 
+/-- La séparation d’une orbite par échange de successeurs augmente leur nombre total d’une unité. -/
 theorem orbitCount_swap_split (s : Equiv.Perm A) (a b : A)
     (hab : a ≠ b) (h : s.SameCycle a b) :
     orbitCount (swapSuccessors s a b) = orbitCount s + 1 := by
@@ -484,47 +508,46 @@ universe u
 
 variable {A : Type u} [Fintype A] [DecidableEq A]
 
-theorem swapSuccessors_sector_path (s : Equiv.Perm A) (a b : A)
-    (h : s.SameCycle a b) (k : ℕ)
-    (hk : k < (cyclicIndex s a b h).val) :
-    ((swapSuccessors s a b) ^ k) (s a) = (s ^ k) (s a) := by
-  apply swapSuccessors_pow_eq_of_avoids
-  intro j hj
-  have hjb : j + 1 < (cyclicIndex s a b h).val := by omega
-  have hjl : j + 1 < (orbitList s a).length :=
-    Nat.lt_trans hjb (cyclicIndex s a b h).isLt
-  have ha := orbitList_pow_ne_root s a (j + 1) (by omega) hjl
-  have hb := orbitList_pow_ne_before_index s a b h (j + 1) hjb
-  rw [pow_succ, Equiv.Perm.mul_apply] at ha hb
-  exact ⟨ha, hb⟩
-
-theorem swapSuccessors_sector_member (s : Equiv.Perm A) (a b x : A)
-    (h : s.SameCycle a b) (hx : x ∈ sectorBetween s a b h) :
-    (swapSuccessors s a b).SameCycle b (s x) := by
-  unfold sectorBetween cyclicSector at hx
-  obtain ⟨k, hk, he⟩ := List.mem_iff_getElem.mp hx
-  have hi : k < (cyclicIndex s a b h).val := by
-    rw [List.length_take] at hk
-    omega
-  have hl : k < (orbitList s a).length :=
-    Nat.lt_trans hi (cyclicIndex s a b h).isLt
-  rw [List.getElem_take, orbitList_getElem s a k hl] at he
-  have hp := swapSuccessors_sector_path s a b h k hi
-  refine ⟨((k + 1 : ℕ) : ℤ), ?_⟩
-  rw [zpow_natCast, pow_succ, Equiv.Perm.mul_apply, swapSuccessors_right, hp]
-  rw [← he, ← Equiv.Perm.mul_apply, ← pow_succ, ← Equiv.Perm.mul_apply, ← pow_succ']
-
 omit [Fintype A] in
 theorem swapSuccessors_comm (s : Equiv.Perm A) (a b : A) :
     swapSuccessors s a b = swapSuccessors s b a := by
   unfold swapSuccessors
   rw [Equiv.swap_comm]
 
+/-- Identifie les deux orbites issues d’une séparation à partir des secteurs orientés de l’orbite initiale, en tenant compte du décalage par le successeur. -/
 theorem swapSuccessors_split_sector_partition (s : Equiv.Perm A)
     (a b x : A) (hab : a ≠ b) (h : s.SameCycle a b)
     (hx : s.SameCycle a x) :
     ((swapSuccessors s a b).SameCycle b (s x) ↔ x ∈ sectorBetween s a b h) ∧
     ((swapSuccessors s a b).SameCycle a (s x) ↔ x ∈ sectorBetween s b a h.symm) := by
+  have swapSuccessors_sector_path (s : Equiv.Perm A) (a b : A)
+      (h : s.SameCycle a b) (k : ℕ)
+      (hk : k < (cyclicIndex s a b h).val) :
+      ((swapSuccessors s a b) ^ k) (s a) = (s ^ k) (s a) := by
+    apply swapSuccessors_pow_eq_of_avoids
+    intro j hj
+    have hjb : j + 1 < (cyclicIndex s a b h).val := by omega
+    have hjl : j + 1 < (orbitList s a).length :=
+      Nat.lt_trans hjb (cyclicIndex s a b h).isLt
+    have ha := orbitList_pow_ne_root s a (j + 1) (by omega) hjl
+    have hb := orbitList_pow_ne_before_index s a b h (j + 1) hjb
+    rw [pow_succ, Equiv.Perm.mul_apply] at ha hb
+    exact ⟨ha, hb⟩
+  have swapSuccessors_sector_member (s : Equiv.Perm A) (a b x : A)
+      (h : s.SameCycle a b) (hx : x ∈ sectorBetween s a b h) :
+      (swapSuccessors s a b).SameCycle b (s x) := by
+    unfold sectorBetween cyclicSector at hx
+    obtain ⟨k, hk, he⟩ := List.mem_iff_getElem.mp hx
+    have hi : k < (cyclicIndex s a b h).val := by
+      rw [List.length_take] at hk
+      omega
+    have hl : k < (orbitList s a).length :=
+      Nat.lt_trans hi (cyclicIndex s a b h).isLt
+    rw [List.getElem_take, orbitList_getElem s a k hl] at he
+    have hp := swapSuccessors_sector_path s a b h k hi
+    refine ⟨((k + 1 : ℕ) : ℤ), ?_⟩
+    rw [zpow_natCast, pow_succ, Equiv.Perm.mul_apply, swapSuccessors_right, hp]
+    rw [← he, ← Equiv.Perm.mul_apply, ← pow_succ, ← Equiv.Perm.mul_apply, ← pow_succ']
   have hs : ¬ (swapSuccessors s a b).SameCycle a b :=
     swapSuccessors_split_not_sameCycle s a b hab h
   have hp : x ∈ sectorBetween s a b h ∨ x ∈ sectorBetween s b a h.symm := by
@@ -556,9 +579,11 @@ namespace Theorie.RelationalSurgery
 
 variable {A : Type*} (r : A → A → Prop)
 
+/-- Ajoute à une relation deux déplacements opposés reliant les points a et b. -/
 def AugmentedMove (a b x y : A) : Prop :=
   r x y ∨ (x = a ∧ y = b) ∨ (x = b ∧ y = a)
 
+/-- Clôture réflexive et transitive de la relation augmentée par une liaison bidirectionnelle. -/
 def AugmentedWalk (a b : A) : A → A → Prop :=
   Relation.ReflTransGen (AugmentedMove r a b)
 
@@ -568,6 +593,7 @@ theorem augmentedWalk_of_walk (a b : A) {x y : A}
   | refl => exact Relation.ReflTransGen.refl
   | tail _ hm ih => exact ih.tail (Or.inl hm)
 
+/-- Lorsque les chemins initiaux sont réversibles, tout chemin augmenté se réduit à un chemin initial ou à un passage par la nouvelle liaison dans un sens ou dans l’autre. -/
 theorem augmentedWalk_iff
     (hs : ∀ {x y : A}, Relation.ReflTransGen r x y → Relation.ReflTransGen r y x)
     (a b x y : A) :
@@ -611,6 +637,7 @@ theorem augmentedWalk_iff
       exact (augmentedWalk_of_walk r a b hb).trans
         (he.trans (augmentedWalk_of_walk r a b ha))
 
+/-- Une liaison entre des points déjà reliés ne modifie pas la relation de chemin sous les hypothèses de réversibilité. -/
 theorem augmentedWalk_eq_walk_of_walk
     (hs : ∀ {x y : A}, Relation.ReflTransGen r x y → Relation.ReflTransGen r y x)
     (a b : A) (hab : Relation.ReflTransGen r a b) (x y : A) :
@@ -633,6 +660,7 @@ section ReturnAvoidance
 
 variable {A : Type u} [Finite A] [DecidableEq A]
 
+/-- L’échange entre un point retenu et son prédécesseur de retour laisse intactes les trajectoires des autres points retenus jusqu’à leur retour. -/
 theorem swapReturn_pow_eq (s : Equiv.Perm A) (P : A → Prop)
     (x z : Subtype P) (hz : z ≠ x) (n : ℕ)
     (hn : n ≤ firstReturnTime s P z) :
@@ -650,39 +678,7 @@ section InducedInvariance
 
 variable {A : Type u} [Finite A] [DecidableEq A]
 
-theorem swapReturn_time_eq_other (s : Equiv.Perm A) (P : A → Prop)
-    (x z : Subtype P) (hz : z ≠ x) :
-    firstReturnTime (swapSuccessors s x.val (returnPredecessor s P x)) P z =
-      firstReturnTime s P z := by
-  apply firstReturnTime_eq_of_path_eq
-  intro n _ hn
-  exact swapReturn_pow_eq s P x z hz n hn
-
-theorem swapReturn_firstReturn_eq_other (s : Equiv.Perm A) (P : A → Prop)
-    (x z : Subtype P) (hz : z ≠ x) :
-    firstReturn (swapSuccessors s x.val (returnPredecessor s P x)) P z =
-      firstReturn s P z := by
-  apply Subtype.ext
-  simp only [firstReturn_val]
-  rw [swapReturn_time_eq_other s P x z hz]
-  exact swapReturn_pow_eq s P x z hz _ (le_refl _)
-
-theorem swapReturn_firstReturn_eq_root (s : Equiv.Perm A) (P : A → Prop)
-    (x : Subtype P) :
-    firstReturn (swapSuccessors s x.val (returnPredecessor s P x)) P x =
-      firstReturn s P x := by
-  let t := swapSuccessors s x.val (returnPredecessor s P x)
-  have he : t x.val = (firstReturn s P x).val := by
-    dsimp [t]
-    rw [swapSuccessors_left, returnPredecessor_apply]
-    exact firstReturn_val s P x
-  have hp : P (t x.val) := he.symm ▸ (firstReturn s P x).property
-  have ht := firstReturnTime_eq_one t P x hp
-  apply Subtype.ext
-  change (t ^ firstReturnTime t P x) x.val = (firstReturn s P x).val
-  rw [ht, pow_one]
-  exact he
-
+/-- Échanger les successeurs d’un point retenu et de son prédécesseur de retour préserve la permutation induite sur le sous-ensemble retenu. -/
 theorem swapReturn_inducedPerm_eq (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) :
     inducedPerm (swapSuccessors s x.val (returnPredecessor s P x)) P =
@@ -692,8 +688,17 @@ theorem swapReturn_inducedPerm_eq (s : Equiv.Perm A) (P : A → Prop)
   simp only [inducedPerm_apply]
   by_cases hz : z = x
   · subst z
-    exact swapReturn_firstReturn_eq_root s P x
-  · exact swapReturn_firstReturn_eq_other s P x z hz
+    let t := swapSuccessors s x.val (returnPredecessor s P x)
+    have he : t x.val = (firstReturn s P x).val := by
+      dsimp [t]
+      rw [swapSuccessors_left, returnPredecessor_apply]
+      exact firstReturn_val s P x
+    have hp : P (t x.val) := he.symm ▸ (firstReturn s P x).property
+    apply Subtype.ext
+    exact (firstReturn_eq_apply t P x hp).trans he
+  · apply firstReturn_eq_of_path_eq
+    intro n _ hn
+    exact swapReturn_pow_eq s P x z hz n hn
 
 end InducedInvariance
 
@@ -703,6 +708,7 @@ namespace Theorie.RelationalSurgery
 
 variable {A : Type*} {r : A → A → Prop}
 
+/-- Concatène les chemins reliant chaque élément à son successeur pour atteindre tout itéré naturel. -/
 theorem walk_perm_pow (s : Equiv.Perm A)
     (h : ∀ a : A, Relation.ReflTransGen r a (s a)) (a : A) (n : ℕ) :
     Relation.ReflTransGen r a ((s ^ n) a) := by
@@ -712,6 +718,7 @@ theorem walk_perm_pow (s : Equiv.Perm A)
     rw [pow_succ', Equiv.Perm.mul_apply]
     exact ih.trans (h _)
 
+/-- Sur un domaine fini, des chemins vers les successeurs suffisent à relier tout couple d’une même orbite. -/
 theorem walk_of_perm_sameCycle [Finite A] (s : Equiv.Perm A)
     (h : ∀ a : A, Relation.ReflTransGen r a (s a)) {a b : A}
     (hab : s.SameCycle a b) : Relation.ReflTransGen r a b := by
@@ -719,21 +726,11 @@ theorem walk_of_perm_sameCycle [Finite A] (s : Equiv.Perm A)
   rw [← hn]
   exact walk_perm_pow s h a n
 
+/-- Munit une relation d’équivalence de la structure de sétoïde utilisée pour former son quotient. -/
 def relationSetoid (r : A → A → Prop) (h : Equivalence r) : Setoid A :=
   ⟨r, h⟩
 
-def RetainedLabel {Q : Type*} (f : A → Q) (P : A → Prop) :=
-  {q : Q // ∃ a : A, P a ∧ f a = q}
-
-def retainedLabel {Q : Type*} (f : A → Q) (P : A → Prop)
-    (a : Subtype P) : RetainedLabel f P :=
-  ⟨f a.val, ⟨a.val, a.property, rfl⟩⟩
-
-noncomputable def retainedLabelEquivOfAll {Q : Type*} (f : A → Q)
-    (P : A → Prop) (h : ∀ q : Q, ∃ a : A, P a ∧ f a = q) :
-    RetainedLabel f P ≃ Q :=
-  Equiv.ofBijective Subtype.val ⟨Subtype.val_injective, fun q => ⟨⟨q, h q⟩, rfl⟩⟩
-
+/-- Lorsque deux étiquettes sont les seules identifiées par une surjection, supprimer l’une des deux fournit un système bijectif de représentants. -/
 noncomputable def removeMergedLabelEquiv {Q R : Type*} (f : Q → R)
     (hf : Function.Surjective f) (a b : Q) (hab : a ≠ b)
     (h : ∀ x y, f x = f y ↔ x = y ∨ (x = a ∧ y = b) ∨ (x = b ∧ y = a)) :
@@ -763,42 +760,24 @@ section ContractionOrbitMerge
 variable {A : Type u} [Finite A] [DecidableEq A]
 variable (s : Equiv.Perm A) (a b : A)
 
-omit [Finite A] in theorem swapMerge_union_apply_iff (x : A) :
-    (s.SameCycle a (swapSuccessors s a b x) ∨ s.SameCycle b (swapSuccessors s a b x)) ↔
-      (s.SameCycle a x ∨ s.SameCycle b x) := by
-  by_cases ha : x = a
-  · subst x
-    rw [swapSuccessors_left]
-    simp only [Equiv.Perm.sameCycle_apply_right]
-    exact ⟨fun _ => Or.inl (Equiv.Perm.SameCycle.refl _ _),
-      fun _ => Or.inr (Equiv.Perm.SameCycle.refl _ _)⟩
-  · by_cases hb : x = b
-    · subst x
-      rw [swapSuccessors_right]
-      simp only [Equiv.Perm.sameCycle_apply_right]
-      exact ⟨fun _ => Or.inr (Equiv.Perm.SameCycle.refl _ _),
-        fun _ => Or.inl (Equiv.Perm.SameCycle.refl _ _)⟩
-    · rw [swapSuccessors_other s a b x ha hb]
-      simp only [Equiv.Perm.sameCycle_apply_right]
-
-omit [Finite A] in theorem swapMerge_union_pow_iff (x : A) (n : ℕ) :
-    (s.SameCycle a ((swapSuccessors s a b ^ n) x) ∨
-      s.SameCycle b ((swapSuccessors s a b ^ n) x)) ↔
-      (s.SameCycle a x ∨ s.SameCycle b x) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, swapMerge_union_apply_iff]
-    exact ih
-
+/-- L’orbite issue du premier point après échange reste contenue dans la réunion des deux orbites initiales. -/
 theorem swapMerge_sameCycle_subset_union (x : A)
     (h : (swapSuccessors s a b).SameCycle a x) :
     s.SameCycle a x ∨ s.SameCycle b x := by
+  let U : A → Prop := fun y => s.SameCycle a y ∨ s.SameCycle b y
+  have hs : ∀ y, U (s y) ↔ U y := by
+    intro y
+    simp only [U, Equiv.Perm.sameCycle_apply_right]
+  have hab : U a ↔ U b :=
+    ⟨fun _ => Or.inr (Equiv.Perm.SameCycle.refl s b),
+     fun _ => Or.inl (Equiv.Perm.SameCycle.refl s a)⟩
   obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
-  rw [← hn]
-  exact (swapMerge_union_pow_iff s a b a n).mpr
-    (Or.inl (Equiv.Perm.SameCycle.refl _ _))
+  have hp := stableDomain_pow_iff (swapSuccessors s a b) U
+    (swapSuccessors_preserves s a b U hs hab) a n
+  rw [hn] at hp
+  exact hp.mpr (Or.inl (Equiv.Perm.SameCycle.refl s a))
 
+/-- Lors d’une fusion, les éléments de la première orbite rejoignent celle du second point. -/
 theorem swapMerge_original_orbit_included (x : A)
     (h : s.SameCycle a x) (hab : ¬ s.SameCycle a b) :
     (swapSuccessors s a b).SameCycle b x := by
@@ -844,6 +823,7 @@ section MergeCharacterization
 variable {A : Type u} [Finite A] [DecidableEq A]
 variable (s : Equiv.Perm A) (a b : A)
 
+/-- Caractérise exactement l’orbite fusionnée comme réunion des deux orbites initialement distinctes. -/
 theorem swapMerge_union_iff (hab : ¬ s.SameCycle a b) (x : A) :
     (swapSuccessors s a b).SameCycle a x ↔
       s.SameCycle a x ∨ s.SameCycle b x := by
@@ -870,17 +850,20 @@ universe u v
 
 variable {A : Type u} {B : Type v} [Finite A] [Finite B]
 
+/-- Le nombre d’orbites est additif pour la somme disjointe de permutations finies. -/
 theorem orbitCount_sumPerm (s : Equiv.Perm A) (t : Equiv.Perm B) :
     orbitCount (Equiv.Perm.sumCongr s t) = orbitCount s + orbitCount t :=
   card_classes_sumPerm s t
 
 section ElementaryBoolOrbits
 
+/-- Transposition des deux valeurs booléennes, utilisée comme permutation élémentaire à une orbite. -/
 def boolFlip : Equiv.Perm Bool := Equiv.swap false true
 
 @[simp] theorem boolFlip_apply (b : Bool) : boolFlip b = !b := by
   cases b <;> decide
 
+/-- La permutation identité des booléens possède deux orbites singletons. -/
 theorem orbitCount_boolIdentity : orbitCount (1 : Equiv.Perm Bool) = 2 := by
   have hl : PermutationOrbits.Labels (1 : Equiv.Perm Bool) (id : Bool → Bool) := by
     refine ⟨fun b => ⟨b, rfl⟩, ?_⟩
@@ -901,6 +884,7 @@ theorem boolFlip_sameCycle (a b : Bool) : boolFlip.SameCycle a b := by
   · exact ⟨1, by decide⟩
   · exact ⟨0, by simp⟩
 
+/-- La transposition des booléens possède une unique orbite. -/
 theorem orbitCount_boolFlip : orbitCount boolFlip = 1 := by
   have hl : PermutationOrbits.Labels boolFlip (fun _ : Bool => ()) := by
     refine ⟨fun b => ⟨false, by cases b; rfl⟩, ?_⟩
@@ -916,6 +900,7 @@ end Theorie.Reseaux
 
 namespace Theorie.RelationalSurgery
 
+/-- Transporte les chemins par une application envoyant chaque pas sur un chemin de la relation cible. -/
 theorem walk_map_of_steps {A B : Type*} {r : A → A → Prop} {s : B → B → Prop}
     (f : A → B) (hf : ∀ x y, r x y → Relation.ReflTransGen s (f x) (f y))
     {x y : A} (h : Relation.ReflTransGen r x y) :
@@ -946,6 +931,7 @@ theorem walk_map_of_generators {A B : Type*} {s : B → B → Prop}
 end Theorie.RelationalSurgery
 
 namespace Theorie.RelationalSurgery
+/-- Propage un prédicat le long d’un chemin à partir de sa stabilité élémentaire. -/
 theorem predicate_of_walk {A : Type*} {r : A → A → Prop} (P : A → Prop)
     (hstep : ∀ ⦃x y⦄, r x y → P x → P y) {a b : A}
     (h : Relation.ReflTransGen r a b) (ha : P a) : P b := by
@@ -968,6 +954,7 @@ section UniqueExitRefinement
 
 variable {A : Type u} [Finite A]
 
+/-- Dans chaque orbite de t, il existe au plus un point où les successeurs donnés par s et t diffèrent. Aucune existence de désaccord n’est imposée. -/
 def HasUniqueOrbitExit (s t : Equiv.Perm A) : Prop :=
   ∀ a b : A, t.SameCycle a b → s a ≠ t a → s b ≠ t b → a = b
 
@@ -991,27 +978,13 @@ omit [Finite A] in theorem uniqueOrbitExit_boundary_predecessor (s t : Equiv.Per
   have he := uniqueOrbitExit_agrees_except s t h hc ha hne
   exact hne (t.injective (he.symm.trans hb)).symm
 
-omit [Finite A] in theorem uniqueOrbitExit_path (s t : Equiv.Perm A)
-    (h : HasUniqueOrbitExit s t) (a : A) (ha : s a ≠ t a)
-    (n : ℕ) (hn : ∀ j < n, (t ^ j) (t a) ≠ a) :
-    (s ^ n) (t a) = (t ^ n) (t a) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    have he := ih (fun j hj => hn j (by omega))
-    rw [pow_succ', Equiv.Perm.mul_apply, he, pow_succ', Equiv.Perm.mul_apply]
-    apply uniqueOrbitExit_agrees_except s t h (a := a)
-    · refine ⟨((n + 1 : ℕ) : ℤ), ?_⟩
-      rw [zpow_natCast, pow_succ, Equiv.Perm.mul_apply]
-    · exact ha
-    · exact Ne.symm (hn n (by omega))
-
 end UniqueExitRefinement
 
 section OrderedRefinement
 
 variable {A : Type u} [Finite A]
 
+/-- La permutation t suit, sur chacune de ses orbites, l’ordre induit par les premiers retours de s. -/
 def IsOrderedRefinement (s t : Equiv.Perm A) : Prop :=
   ∀ a : A,
     (firstReturn s (fun x => t.SameCycle a x)
@@ -1032,6 +1005,7 @@ theorem orderedRefinement_successor_sameCycle (s t : Equiv.Perm A)
   rw [he] at hs
   exact hs
 
+/-- Les orbites du raffinement ordonné sont contenues dans les orbites de la permutation initiale. -/
 theorem orderedRefinement_sameCycle (s t : Equiv.Perm A)
     (h : IsOrderedRefinement s t) {a b : A}
     (hab : t.SameCycle a b) : s.SameCycle a b := by
@@ -1051,73 +1025,71 @@ theorem orderedRefinement_agrees_inside (s t : Equiv.Perm A)
   exact firstReturn_eq_apply s (fun x => t.SameCycle a x)
     ⟨a, Equiv.Perm.SameCycle.refl t a⟩ ha
 
+/-- Sur un domaine fini, au plus un désaccord par orbite de t suffit pour que t suive exactement les premiers retours de s sur chacune de ses orbites. -/
+theorem uniqueOrbitExit_orderedRefinement (s t : Equiv.Perm A)
+    (h : HasUniqueOrbitExit s t) : IsOrderedRefinement s t := by
+  intro a
+  let P : A → Prop := fun x => t.SameCycle a x
+  let x : Subtype P := ⟨a, Equiv.Perm.SameCycle.refl t a⟩
+  let y := firstReturn s P x
+  change y.val = t a
+  by_cases ha : s a = t a
+  · have hm : P (s a) := by
+      change t.SameCycle a (s a)
+      rw [ha]
+      exact ⟨1, by simp⟩
+    exact (firstReturn_eq_apply s P x hm).trans ha
+  · by_contra hn
+    let b := t.symm y.val
+    have hb : t b = y.val := t.apply_symm_apply y.val
+    have hab : a ≠ b := by
+      intro he
+      exact hn (hb.symm.trans (congrArg (fun z => t z) he.symm))
+    have hc : t.SameCycle a b := by
+      have hy : t.SameCycle a y.val := y.property
+      exact hy.symm_apply_right
+    have hs : s b = t b := by
+      by_contra hd
+      exact hab (h a b hc ha hd)
+    let z : Subtype P := ⟨b, hc⟩
+    have hz : P (s b) := by
+      rw [hs, hb]
+      exact y.property
+    have he : firstReturn s P z = firstReturn s P x := by
+      apply Subtype.ext
+      exact (firstReturn_eq_apply s P z hz).trans (hs.trans hb)
+    have heq : z = x := firstReturn_injective s P he
+    exact hab (congrArg Subtype.val heq.symm)
+
 end OrderedRefinement
 
 
-section SectorRefinement
-
-variable {A : Type u} [Finite A]
-
-def IsSectorRefinement (s t : Equiv.Perm A) : Prop :=
-  IsOrderedRefinement s t ∧
-    ∀ a b : A, t.SameCycle a b → s a ≠ t a → s b ≠ t b → a = b
-
-theorem sectorRefinement_refl (s : Equiv.Perm A) :
-    IsSectorRefinement s s := by
-  refine ⟨orderedRefinement_refl s, ?_⟩
-  intro a b _ ha _
-  exact False.elim (ha rfl)
-
-theorem sectorRefinement_sameCycle (s t : Equiv.Perm A)
-    (h : IsSectorRefinement s t) {a b : A}
-    (hab : t.SameCycle a b) : s.SameCycle a b :=
-  orderedRefinement_sameCycle s t h.1 hab
-
-theorem sectorRefinement_exit (s t : Equiv.Perm A)
-    (h : IsSectorRefinement s t) (a : A) (ha : s a ≠ t a) :
-    ¬ t.SameCycle a (s a) := by
-  intro hc
-  exact ha (orderedRefinement_agrees_inside s t h.1 a hc).symm
 
 
-theorem sectorRefinement_uniqueOrbitExit (s t : Equiv.Perm A)
-    (h : IsSectorRefinement s t) : HasUniqueOrbitExit s t := h.2
-
-end SectorRefinement
-
-
-section SectorRefinementCorrection
+section SuccessorCorrection
 
 variable {A : Type u} [Finite A] [DecidableEq A]
 
-omit [Finite A] [DecidableEq A] in theorem sectorRefinement_correction_other_ne (s t : Equiv.Perm A)
-    (a : A) (ha : s a ≠ t a) :
-    s (s.symm (t a)) ≠ t (s.symm (t a)) := by
-  intro he
-  have hb : t a = t (s.symm (t a)) :=
-    (s.apply_symm_apply (t a)).symm.trans he
-  have hab := t.injective hb
-  exact ha ((congrArg (fun x => s x) hab).trans (s.apply_symm_apply (t a)))
-
-omit [Finite A] in theorem sectorRefinement_correction_agrees (s t : Equiv.Perm A)
+omit [Finite A] in theorem successorCorrection_agrees (s t : Equiv.Perm A)
     (a : A) :
     swapSuccessors s a (s.symm (t a)) a = t a := by
   rw [swapSuccessors_left, Equiv.apply_symm_apply]
 
-omit [Finite A] in theorem sectorRefinement_correction_no_new (s t : Equiv.Perm A)
-    (a : A) (ha : s a ≠ t a) (x : A)
+omit [Finite A] in theorem successorCorrection_no_new (s t : Equiv.Perm A)
+    (a x : A)
     (hx : swapSuccessors s a (s.symm (t a)) x ≠ t x) :
     s x ≠ t x := by
   by_cases hxa : x = a
   · subst x
-    exact ha
+    exact False.elim (hx (successorCorrection_agrees s t a))
   · by_cases hxb : x = s.symm (t a)
     · subst x
-      exact sectorRefinement_correction_other_ne s t a ha
+      intro he
+      exact hxa (t.injective (he.symm.trans (s.apply_symm_apply (t a))))
     · rw [swapSuccessors_other s a (s.symm (t a)) x hxa hxb] at hx
       exact hx
 
-end SectorRefinementCorrection
+end SuccessorCorrection
 
 
 
@@ -1126,25 +1098,7 @@ section UniqueExitCorrection
 
 variable {A : Type u} [Finite A]
 
-theorem uniqueOrbitExit_successor_sameCycle (s t : Equiv.Perm A)
-    (h : HasUniqueOrbitExit s t) (a : A) :
-    s.SameCycle a (t a) := by
-  by_cases ha : s a = t a
-  · exact ⟨1, by simpa using ha⟩
-  · have hc : t.SameCycle (t a) a := (show t.SameCycle a (t a) from
-      ⟨1, by simp⟩).symm
-    have hex : ∃ n : ℕ, (t ^ n) (t a) = a := hc.exists_nat_pow_eq
-    classical
-    let n := Nat.find hex
-    have hn : (t ^ n) (t a) = a := Nat.find_spec hex
-    have hmin : ∀ j < n, (t ^ j) (t a) ≠ a := by
-      intro j hj he
-      exact (Nat.not_le_of_lt hj) (Nat.find_min' hex he)
-    have hp := uniqueOrbitExit_path s t h a ha n hmin
-    have he : (s ^ n) (t a) = a := hp.trans hn
-    exact (show s.SameCycle (t a) a from
-      ⟨(n : ℤ), by simpa only [zpow_natCast] using he⟩).symm
-
+/-- Détermine les deux points de correction et leurs relations d’orbite respectives dans les deux permutations. -/
 theorem uniqueOrbitExit_correction_pair (s t : Equiv.Perm A)
     (h : HasUniqueOrbitExit s t) (a : A) (ha : s a ≠ t a) :
     a ≠ s.symm (t a) ∧ s.SameCycle a (s.symm (t a)) ∧
@@ -1154,7 +1108,8 @@ theorem uniqueOrbitExit_correction_pair (s t : Equiv.Perm A)
   · intro he
     apply hn
     rw [← he]
-  · have hc := uniqueOrbitExit_successor_sameCycle s t h a
+  · have hc := orderedRefinement_successor_sameCycle s t
+      (uniqueOrbitExit_orderedRefinement s t h) a
     have hb : s.SameCycle (s.symm (t a)) (t a) := by
       refine ⟨1, ?_⟩
       simp
@@ -1167,9 +1122,11 @@ section CorrectionMeasure
 
 variable {A : Type u} [Fintype A] [DecidableEq A]
 
+/-- Nombre de points du domaine fini où les deux permutations ont des successeurs différents. -/
 def successorDefect (s t : Equiv.Perm A) : ℕ :=
   (Finset.univ.filter (fun x => s x ≠ t x)).card
 
+/-- Une correction au moyen du prédécesseur approprié diminue strictement le nombre de désaccords. Cette mesure permet une induction sur le défaut. -/
 theorem successorDefect_correction_lt (s t : Equiv.Perm A)
     (a : A) (ha : s a ≠ t a) :
     successorDefect (swapSuccessors s a (s.symm (t a))) t <
@@ -1180,20 +1137,20 @@ theorem successorDefect_correction_lt (s t : Equiv.Perm A)
   constructor
   · intro x hx
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-    exact sectorRefinement_correction_no_new s t a ha x hx
+    exact successorCorrection_no_new s t a x hx
   · intro he
     have hm : a ∈ Finset.univ.filter (fun x => s x ≠ t x) := by
       simp [ha]
     rw [← he] at hm
     have hn := (Finset.mem_filter.mp hm).2
-    exact hn (sectorRefinement_correction_agrees s t a)
+    exact hn (successorCorrection_agrees s t a)
 
 omit [Fintype A] in theorem uniqueOrbitExit_correction_preserved (s t : Equiv.Perm A)
-    (h : HasUniqueOrbitExit s t) (a : A) (ha : s a ≠ t a) :
+    (h : HasUniqueOrbitExit s t) (a : A) :
     HasUniqueOrbitExit (swapSuccessors s a (s.symm (t a))) t := by
   intro x y hxy hx hy
-  exact h x y hxy (sectorRefinement_correction_no_new s t a ha x hx)
-    (sectorRefinement_correction_no_new s t a ha y hy)
+  exact h x y hxy (successorCorrection_no_new s t a x hx)
+    (successorCorrection_no_new s t a y hy)
 
 end CorrectionMeasure
 
@@ -1202,6 +1159,7 @@ section SectorRotationUniqueness
 
 variable {A : Type u}
 
+/-- Deux permutations ayant les mêmes orbites et satisfaisant la condition de sortie unique relativement à une même permutation de référence sont égales. -/
 theorem uniqueOrbitExit_perm_eq (s t u : Equiv.Perm A)
     (ht : HasUniqueOrbitExit s t) (hu : HasUniqueOrbitExit s u)
     (hc : ∀ a b : A, t.SameCycle a b ↔ u.SameCycle a b) :
@@ -1256,6 +1214,7 @@ section MergePaths
 
 variable {A : Type u} [Fintype A] [DecidableEq A]
 
+/-- Avant le point de raccordement, la trajectoire fusionnée suit la première orbite initiale. -/
 theorem merge_path_before_switch (s : Equiv.Perm A) (a b c : A)
     (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
     (m : ℕ) (hm : m ≤ (cyclicIndex s a b hab).val) :
@@ -1271,10 +1230,23 @@ theorem merge_path_before_switch (s : Equiv.Perm A) (a b c : A)
     exact he
   exact hab.symm.trans hc
 
-theorem merge_path_after_switch (s : Equiv.Perm A) (b c d : A)
-    (hbc : ¬ s.SameCycle b c) (hcd : s.SameCycle c d)
-    (m : ℕ) (hm : m < (cyclicIndex s c d hcd).val) :
-    ((swapSuccessors s b c) ^ (m + 1)) b = (s ^ (m + 1)) c := by
+end MergePaths
+section MergedPathComposition
+
+variable {A : Type u} [Fintype A] [DecidableEq A]
+
+/-- Décrit le parcours de la seconde orbite après traversée du point de raccordement. -/
+theorem merge_path_composed (s : Equiv.Perm A) (a b c d : A)
+    (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
+    (hcd : s.SameCycle c d) (m : ℕ)
+    (hm : m < (cyclicIndex s c d hcd).val) :
+    ((swapSuccessors s b c) ^ ((cyclicIndex s a b hab).val + (m + 1))) a =
+      (s ^ (m + 1)) c := by
+  have hp := merge_path_before_switch s a b c hab hbc
+    (cyclicIndex s a b hab).val (by omega)
+  rw [cyclicIndex_pow s a b hab] at hp
+  rw [Nat.add_comm (cyclicIndex s a b hab).val (m + 1), pow_add,
+    Equiv.Perm.mul_apply, hp]
   have hp : ∀ j < m, (s ^ j) (s c) ≠ b ∧ (s ^ j) (s c) ≠ c := by
     intro j hj
     rw [← Equiv.Perm.mul_apply, ← pow_succ]
@@ -1293,24 +1265,8 @@ theorem merge_path_after_switch (s : Equiv.Perm A) (b c d : A)
   rw [swapSuccessors_pow_eq_of_avoids s b c (s c) m hp]
   rw [← Equiv.Perm.mul_apply, ← pow_succ]
 
-end MergePaths
-section MergedPathComposition
 
-variable {A : Type u} [Fintype A] [DecidableEq A]
-
-theorem merge_path_composed (s : Equiv.Perm A) (a b c d : A)
-    (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
-    (hcd : s.SameCycle c d) (m : ℕ)
-    (hm : m < (cyclicIndex s c d hcd).val) :
-    ((swapSuccessors s b c) ^ ((cyclicIndex s a b hab).val + (m + 1))) a =
-      (s ^ (m + 1)) c := by
-  have hp := merge_path_before_switch s a b c hab hbc
-    (cyclicIndex s a b hab).val (by omega)
-  rw [cyclicIndex_pow s a b hab] at hp
-  rw [Nat.add_comm (cyclicIndex s a b hab).val (m + 1), pow_add,
-    Equiv.Perm.mul_apply, hp]
-  exact merge_path_after_switch s b c d hbc hcd m hm
-
+/-- Identifie la destination du trajet composé au temps égal à la somme des deux déplacements orientés. -/
 theorem merge_path_endpoint (s : Equiv.Perm A) (a b c d : A)
     (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
     (hcd : s.SameCycle c d) (hq : 0 < (cyclicIndex s c d hcd).val) :
@@ -1323,35 +1279,12 @@ theorem merge_path_endpoint (s : Equiv.Perm A) (a b c d : A)
   rw [he, cyclicIndex_pow s c d hcd] at hp
   exact hp
 
-theorem merge_path_no_early_endpoint (s : Equiv.Perm A) (a b c d : A)
-    (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
-    (hcd : s.SameCycle c d) (m : ℕ)
-    (hm : m < (cyclicIndex s a b hab).val + (cyclicIndex s c d hcd).val) :
-    ((swapSuccessors s b c) ^ m) a ≠ d := by
-  let p := (cyclicIndex s a b hab).val
-  let q := (cyclicIndex s c d hcd).val
-  change m < p + q at hm
-  by_cases hl : m ≤ p
-  · rw [merge_path_before_switch s a b c hab hbc m hl]
-    intro he
-    have hd : s.SameCycle a d := by
-      refine ⟨(m : ℤ), ?_⟩
-      rw [zpow_natCast]
-      exact he
-    exact hbc (hab.symm.trans (hd.trans hcd.symm))
-  · have hj : m - p - 1 < q := by omega
-    have he : p + (m - p - 1 + 1) = m := by omega
-    have hp := merge_path_composed s a b c d hab hbc hcd (m - p - 1) hj
-    change ((swapSuccessors s b c) ^ (p + (m - p - 1 + 1))) a = _ at hp
-    rw [he] at hp
-    rw [hp]
-    exact orbitList_pow_ne_before_index s c d hcd _ (by change m - p - 1 + 1 < q; omega)
-
 end MergedPathComposition
 section MergedSectorLength
 
 variable {A : Type u} [Fintype A] [DecidableEq A]
 
+/-- Établit que les extrémités du trajet composé appartiennent à la même orbite après fusion. -/
 theorem merge_path_sameCycle (s : Equiv.Perm A) (a b c d : A)
     (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
     (hcd : s.SameCycle c d) (hq : 0 < (cyclicIndex s c d hcd).val) :
@@ -1360,12 +1293,36 @@ theorem merge_path_sameCycle (s : Equiv.Perm A) (a b c d : A)
   rw [zpow_natCast]
   exact merge_path_endpoint s a b c d hab hbc hcd hq
 
+/-- Sous les hypothèses de fusion et de positivité du second déplacement, l’indice cyclique du trajet composé est la somme des deux indices initiaux. -/
 theorem cyclicIndex_merge_add (s : Equiv.Perm A) (a b c d : A)
     (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
     (hcd : s.SameCycle c d) (hq : 0 < (cyclicIndex s c d hcd).val) :
     (cyclicIndex (swapSuccessors s b c) a d
       (merge_path_sameCycle s a b c d hab hbc hcd hq)).val =
     (cyclicIndex s a b hab).val + (cyclicIndex s c d hcd).val := by
+  have merge_path_no_early_endpoint (s : Equiv.Perm A) (a b c d : A)
+      (hab : s.SameCycle a b) (hbc : ¬ s.SameCycle b c)
+      (hcd : s.SameCycle c d) (m : ℕ)
+      (hm : m < (cyclicIndex s a b hab).val + (cyclicIndex s c d hcd).val) :
+      ((swapSuccessors s b c) ^ m) a ≠ d := by
+    let p := (cyclicIndex s a b hab).val
+    let q := (cyclicIndex s c d hcd).val
+    change m < p + q at hm
+    by_cases hl : m ≤ p
+    · rw [merge_path_before_switch s a b c hab hbc m hl]
+      intro he
+      have hd : s.SameCycle a d := by
+        refine ⟨(m : ℤ), ?_⟩
+        rw [zpow_natCast]
+        exact he
+      exact hbc (hab.symm.trans (hd.trans hcd.symm))
+    · have hj : m - p - 1 < q := by omega
+      have he : p + (m - p - 1 + 1) = m := by omega
+      have hp := merge_path_composed s a b c d hab hbc hcd (m - p - 1) hj
+      change ((swapSuccessors s b c) ^ (p + (m - p - 1 + 1))) a = _ at hp
+      rw [he] at hp
+      rw [hp]
+      exact orbitList_pow_ne_before_index s c d hcd _ (by change m - p - 1 + 1 < q; omega)
   apply cyclicIndex_eq_of_first_hit
   · exact merge_path_endpoint s a b c d hab hbc hcd hq
   · exact merge_path_no_early_endpoint s a b c d hab hbc hcd
@@ -1377,6 +1334,7 @@ end Theorie.Reseaux.PermutationOrbits
 namespace Theorie.Reseaux.PermutationOrbits
 universe u
 
+/-- Remplace la permutation par l’identité sur un domaine invariant Q et conserve son action sur le complément. -/
 noncomputable def neutralizeOn {A : Type u} (s : Equiv.Perm A) (Q : A → Prop)
     (hQ : ∀ a, Q (s a) ↔ Q a) : Equiv.Perm A := by
   classical

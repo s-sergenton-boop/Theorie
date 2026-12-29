@@ -553,7 +553,7 @@ theorem vertexSplitSequence_of_uniqueOrbitExit (M N : RotationMap E)
       (M.vertexOf_eq_iff a b).2 hp.2.1
     apply VertexSplitSequence.step a b hp.1 hv
     apply vertexSplitSequence_of_uniqueOrbitExit
-    exact uniqueOrbitExit_correction_preserved M.rotation N.rotation h a ha
+    exact uniqueOrbitExit_correction_preserved M.rotation N.rotation h a
 termination_by successorDefect M.rotation N.rotation
 decreasing_by
   exact successorDefect_correction_lt M.rotation N.rotation a ha

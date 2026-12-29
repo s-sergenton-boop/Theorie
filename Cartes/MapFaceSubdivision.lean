@@ -147,6 +147,7 @@ section FaceSubdivisionInvariants
 
 variable {E : Type u} [Finite E] (M : RotationMap E)
 
+omit [Finite E] in
 theorem extendedMap_face_sameCycle_old (a b : Dart E) :
     (extendedMap M).facePerm.SameCycle (oldDart a) (oldDart b) ↔ M.facePerm.SameCycle a b := by
   rw [extendedMap_facePerm_transport]

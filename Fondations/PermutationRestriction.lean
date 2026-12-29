@@ -1,5 +1,36 @@
 import Fondations.PermutationCyclicOrder
 
+/-!
+# Restriction d’une permutation par premier retour
+
+## Construction
+
+Pour une permutation `s` d’un type fini et un prédicat `P`, la permutation
+`inducedPerm s P` parcourt chaque orbite dans son ordre initial en sautant
+les éléments qui ne satisfont pas `P`. Le sous-ensemble retenu peut être
+vide et aucune hypothèse de stabilité par `s` n’est nécessaire.
+
+`firstReturnTime` impose un temps strictement positif. Une orbite dont
+un seul élément est retenu donne donc un point fixe de la permutation
+induite. `firstReturnTime_eq_iff` permet de vérifier un retour proposé.
+
+## Orbites conservées
+
+`inducedPerm_sameCycle_iff` caractérise la relation d’orbite sur les
+éléments retenus. `inducedOrbitEquiv` identifie les orbites induites aux
+orbites initiales qui rencontrent le sous-ensemble. Les autres disparaissent.
+
+## Comparaison et modifications locales
+
+`firstReturnTime_eq_of_mem_iff` compare les temps de retour à partir des
+seuls tests d’appartenance. Pour comparer les points de retour eux-mêmes,
+utiliser `firstReturn_eq_of_path_eq` lorsque les trajectoires coïncident.
+
+`returnPredecessor` et les résultats d’évitement isolent les portions de
+trajectoire utiles aux échanges de successeurs. `inducedPerm_eq_of_superset`
+permet de propager une égalité de permutations induites à un sous-ensemble
+plus petit.
+-/
 namespace Theorie.Reseaux.PermutationOrbits
 
 universe u
@@ -9,6 +40,7 @@ section FirstReturn
 variable {A : Type u} [Finite A]
 variable (s : Equiv.Perm A) (P : A → Prop)
 
+/-- Sur un domaine fini, tout élément retenu revient dans le sous-ensemble après un nombre strictement positif d’itérations, au plus tard lors du retour à son point de départ. -/
 theorem firstReturn_exists (a : Subtype P) :
     ∃ n : ℕ, 0 < n ∧ P ((s ^ n) a.val) := by
   obtain ⟨n, hn, _, he⟩ : ∃ n : ℕ, 0 < n ∧ n ≤ orderOf s ∧
@@ -18,7 +50,7 @@ theorem firstReturn_exists (a : Subtype P) :
   rw [he]
   exact a.property
 
-/-- Least strictly positive return time to the retained subset. -/
+/-- Plus petit temps strictement positif auquel la trajectoire issue de a rencontre de nouveau le sous-ensemble défini par P. -/
 noncomputable def firstReturnTime (a : Subtype P) : ℕ := by
   classical
   exact Nat.find (firstReturn_exists s P a)
@@ -33,29 +65,48 @@ theorem firstReturnTime_mem (a : Subtype P) :
   classical
   exact (Nat.find_spec (firstReturn_exists s P a)).2
 
+/-- Tout temps strictement positif aboutissant dans le sous-ensemble retenu majore le temps de premier retour. -/
 theorem firstReturnTime_min (a : Subtype P) (n : ℕ)
     (hn : 0 < n) (hm : P ((s ^ n) a.val)) :
     firstReturnTime s P a ≤ n := by
   classical
   exact Nat.find_min' (firstReturn_exists s P a) ⟨hn, hm⟩
 
+/-- Aucun point intermédiaire strictement compris entre le départ et le premier retour ne satisfait P. -/
 theorem firstReturnTime_noIntermediate (a : Subtype P) (n : ℕ)
     (hn : 0 < n) (hlt : n < firstReturnTime s P a) :
     ¬ P ((s ^ n) a.val) := by
   intro hm
   exact (Nat.not_lt_of_ge (firstReturnTime_min s P a n hn hm)) hlt
 
+/-- Critère complet de premier retour : temps positif, arrivée dans le sous-ensemble et absence de visite intermédiaire. Permet de certifier un temps calculé explicitement. -/
+theorem firstReturnTime_eq_iff (a : Subtype P) (n : ℕ) :
+    firstReturnTime s P a = n ↔
+      0 < n ∧ P ((s ^ n) a.val) ∧
+      ∀ j : ℕ, 0 < j → j < n → ¬ P ((s ^ j) a.val) := by
+  constructor
+  · rintro rfl
+    exact ⟨firstReturnTime_pos s P a, firstReturnTime_mem s P a,
+      firstReturnTime_noIntermediate s P a⟩
+  · rintro ⟨hn, hm, ha⟩
+    apply le_antisymm (firstReturnTime_min s P a n hn hm)
+    exact Nat.le_of_not_gt fun h => ha _ (firstReturnTime_pos s P a) h
+      (firstReturnTime_mem s P a)
+
+/-- Premier élément retenu rencontré après le départ, en suivant le sens de la permutation. Il peut coïncider avec le point de départ. -/
 noncomputable def firstReturn (a : Subtype P) : Subtype P :=
   ⟨(s ^ firstReturnTime s P a) a.val, firstReturnTime_mem s P a⟩
 
 @[simp] theorem firstReturn_val (a : Subtype P) :
     (firstReturn s P a).val = (s ^ firstReturnTime s P a) a.val := rfl
 
+/-- Le premier retour reste dans l’orbite initiale. -/
 theorem firstReturn_sameCycle (a : Subtype P) :
     s.SameCycle a.val (firstReturn s P a).val := by
   refine ⟨(firstReturnTime s P a : ℤ), ?_⟩
   rw [zpow_natCast, firstReturn_val]
 
+/-- Lorsque le successeur immédiat est retenu, aucune étape supplémentaire n’est nécessaire. -/
 theorem firstReturnTime_eq_one (a : Subtype P) (h : P (s a.val)) :
     firstReturnTime s P a = 1 := by
   have hm := firstReturnTime_min s P a 1 (by decide) (by simpa using h)
@@ -79,59 +130,53 @@ section InducedPermutation
 variable {A : Type u} [Finite A]
 variable (s : Equiv.Perm A) (P : A → Prop)
 
-theorem firstReturnTime_not_lt_of_eq (a b : Subtype P)
-    (h : firstReturn s P a = firstReturn s P b) :
-    ¬ firstReturnTime s P a < firstReturnTime s P b := by
-  intro hlt
-  let m := firstReturnTime s P a
-  let n := firstReturnTime s P b
-  have hm : 0 < m := firstReturnTime_pos s P a
-  have hmn : m < n := hlt
-  have he : (s ^ m) a.val = (s ^ n) b.val :=
-    congrArg Subtype.val h
-  have hadd : n = m + (n - m) := by omega
-  have heq : a.val = (s ^ (n - m)) b.val := by
-    apply (s ^ m).injective
-    calc
-      (s ^ m) a.val = (s ^ n) b.val := he
-      _ = (s ^ (m + (n - m))) b.val := by rw [← hadd]
-      _ = (s ^ m) ((s ^ (n - m)) b.val) := by rw [pow_add, Equiv.Perm.mul_apply]
-  have hpos : 0 < n - m := by omega
-  have hbound : n - m < n := by omega
-  apply firstReturnTime_noIntermediate s P b (n - m) hpos hbound
-  rw [← heq]
-  exact a.property
-
-theorem firstReturnTime_eq_of_eq (a b : Subtype P)
-    (h : firstReturn s P a = firstReturn s P b) :
-    firstReturnTime s P a = firstReturnTime s P b := by
-  have h₁ := firstReturnTime_not_lt_of_eq s P a b h
-  have h₂ := firstReturnTime_not_lt_of_eq s P b a h.symm
-  omega
-
+/-- Deux points retenus distincts ne peuvent avoir le même premier retour : sur chaque orbite, chacun possède un successeur retenu distinct. -/
 theorem firstReturn_injective : Function.Injective (firstReturn s P) := by
+  have not_lt (a b : Subtype P) (h : firstReturn s P a = firstReturn s P b) :
+      ¬ firstReturnTime s P a < firstReturnTime s P b := by
+    intro hlt
+    let m := firstReturnTime s P a
+    let n := firstReturnTime s P b
+    have hm : 0 < m := firstReturnTime_pos s P a
+    have hmn : m < n := hlt
+    have he : (s ^ m) a.val = (s ^ n) b.val :=
+      congrArg Subtype.val h
+    have hadd : n = m + (n - m) := by omega
+    have heq : a.val = (s ^ (n - m)) b.val := by
+      apply (s ^ m).injective
+      calc
+        (s ^ m) a.val = (s ^ n) b.val := he
+        _ = (s ^ (m + (n - m))) b.val := by rw [← hadd]
+        _ = (s ^ m) ((s ^ (n - m)) b.val) := by rw [pow_add, Equiv.Perm.mul_apply]
+    have hpos : 0 < n - m := by omega
+    have hbound : n - m < n := by omega
+    apply firstReturnTime_noIntermediate s P b (n - m) hpos hbound
+    rw [← heq]
+    exact a.property
   intro a b h
-  have ht := firstReturnTime_eq_of_eq s P a b h
+  have ht := le_antisymm (Nat.le_of_not_gt (not_lt b a h.symm))
+    (Nat.le_of_not_gt (not_lt a b h))
   have he := congrArg Subtype.val h
   simp only [firstReturn_val] at he
   rw [← ht] at he
   exact Subtype.ext ((s ^ firstReturnTime s P a).injective he)
 
-theorem firstReturn_bijective : Function.Bijective (firstReturn s P) := by
-  classical
-  let : Fintype (Subtype P) := Fintype.ofFinite _
-  exact ⟨firstReturn_injective s P, Finite.surjective_of_injective (firstReturn_injective s P)⟩
+/-- La finitude transforme l’injectivité du premier retour en bijectivité sur le sous-ensemble retenu. -/
+theorem firstReturn_bijective : Function.Bijective (firstReturn s P) :=
+  ⟨firstReturn_injective s P, Finite.surjective_of_injective (firstReturn_injective s P)⟩
 
-/-- Permutation induced by retaining an arbitrary subset of a finite permutation. -/
+/-- Permutation obtenue en parcourant chaque orbite et en sautant les éléments non retenus. Aucune stabilité préalable du sous-ensemble n’est exigée. -/
 noncomputable def inducedPerm : Equiv.Perm (Subtype P) :=
   Equiv.ofBijective (firstReturn s P) (firstReturn_bijective s P)
 
 @[simp] theorem inducedPerm_apply (a : Subtype P) :
     inducedPerm s P a = firstReturn s P a := rfl
 
+/-- Exprime le successeur induit comme un itéré de la permutation initiale au temps de premier retour. -/
 theorem inducedPerm_apply_val (a : Subtype P) :
     (inducedPerm s P a).val = (s ^ firstReturnTime s P a) a.val := rfl
 
+/-- La permutation induite conserve tout successeur immédiat appartenant au sous-ensemble retenu. -/
 theorem inducedPerm_eq_apply (a : Subtype P) (h : P (s a.val)) :
     (inducedPerm s P a).val = s a.val :=
   firstReturn_eq_apply s P a h
@@ -149,48 +194,46 @@ section InducedOrbits
 variable {A : Type u} [Finite A]
 variable (s : Equiv.Perm A) (P : A → Prop)
 
-theorem inducedPerm_pow_sameCycle (a : Subtype P) (n : ℕ) :
-    s.SameCycle a.val (((inducedPerm s P) ^ n) a).val := by
-  induction n with
-  | zero => simp [Equiv.Perm.SameCycle.refl]
-  | succ n ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, inducedPerm_apply]
-    exact ih.trans (firstReturn_sameCycle s P (((inducedPerm s P) ^ n) a))
-
-theorem inducedPerm_sameCycle_forward (a b : Subtype P)
-    (h : (inducedPerm s P).SameCycle a b) : s.SameCycle a.val b.val := by
-  obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
-  simpa only [hn] using inducedPerm_pow_sameCycle s P a n
-
-theorem inducedPerm_sameCycle_of_pow (n : ℕ) (a b : Subtype P)
-    (h : (s ^ n) a.val = b.val) : (inducedPerm s P).SameCycle a b := by
-  induction n using Nat.strong_induction_on generalizing a with
-  | ind n ih =>
-    by_cases hz : n = 0
-    · subst n
-      have he : a = b := Subtype.ext (by simpa using h)
-      subst b
-      exact Equiv.Perm.SameCycle.refl _ _
-    · have hn : 0 < n := Nat.pos_of_ne_zero hz
-      have hm : P ((s ^ n) a.val) := by rw [h]; exact b.property
-      let k := firstReturnTime s P a
-      have hk : 0 < k := firstReturnTime_pos s P a
-      have hkn : k ≤ n := firstReturnTime_min s P a n hn hm
-      have hlt : n - k < n := by omega
-      have hadd : n - k + k = n := Nat.sub_add_cancel hkn
-      have he : (s ^ (n - k)) (firstReturn s P a).val = b.val := by
-        rw [firstReturn_val]
-        change (s ^ (n - k)) ((s ^ k) a.val) = b.val
-        rw [← Equiv.Perm.mul_apply, ← pow_add, hadd]
-        exact h
-      have hr := ih (n - k) hlt (firstReturn s P a) he
-      have hs : (inducedPerm s P).SameCycle a (firstReturn s P a) := by
-        refine ⟨1, ?_⟩
-        rw [zpow_one, inducedPerm_apply]
-      exact hs.trans hr
-
+/-- La restriction par premier retour préserve et reflète la relation d’orbite entre les éléments retenus. -/
 theorem inducedPerm_sameCycle_iff (a b : Subtype P) :
     (inducedPerm s P).SameCycle a b ↔ s.SameCycle a.val b.val := by
+  have inducedPerm_pow_sameCycle (s : Equiv.Perm A) (P : A → Prop) (a : Subtype P) (n : ℕ) :
+      s.SameCycle a.val (((inducedPerm s P) ^ n) a).val := by
+    induction n with
+    | zero => simp [Equiv.Perm.SameCycle.refl]
+    | succ n ih =>
+      rw [pow_succ', Equiv.Perm.mul_apply, inducedPerm_apply]
+      exact ih.trans (firstReturn_sameCycle s P (((inducedPerm s P) ^ n) a))
+  have inducedPerm_sameCycle_forward (s : Equiv.Perm A) (P : A → Prop) (a b : Subtype P)
+      (h : (inducedPerm s P).SameCycle a b) : s.SameCycle a.val b.val := by
+    obtain ⟨n, hn⟩ := h.exists_nat_pow_eq
+    simpa only [hn] using inducedPerm_pow_sameCycle s P a n
+  have inducedPerm_sameCycle_of_pow (s : Equiv.Perm A) (P : A → Prop) (n : ℕ) (a b : Subtype P)
+      (h : (s ^ n) a.val = b.val) : (inducedPerm s P).SameCycle a b := by
+    induction n using Nat.strong_induction_on generalizing a with
+    | ind n ih =>
+      by_cases hz : n = 0
+      · subst n
+        have he : a = b := Subtype.ext (by simpa using h)
+        subst b
+        exact Equiv.Perm.SameCycle.refl _ _
+      · have hn : 0 < n := Nat.pos_of_ne_zero hz
+        have hm : P ((s ^ n) a.val) := by rw [h]; exact b.property
+        let k := firstReturnTime s P a
+        have hk : 0 < k := firstReturnTime_pos s P a
+        have hkn : k ≤ n := firstReturnTime_min s P a n hn hm
+        have hlt : n - k < n := by omega
+        have hadd : n - k + k = n := Nat.sub_add_cancel hkn
+        have he : (s ^ (n - k)) (firstReturn s P a).val = b.val := by
+          rw [firstReturn_val]
+          change (s ^ (n - k)) ((s ^ k) a.val) = b.val
+          rw [← Equiv.Perm.mul_apply, ← pow_add, hadd]
+          exact h
+        have hr := ih (n - k) hlt (firstReturn s P a) he
+        have hs : (inducedPerm s P).SameCycle a (firstReturn s P a) := by
+          refine ⟨1, ?_⟩
+          rw [zpow_one, inducedPerm_apply]
+        exact hs.trans hr
   constructor
   · exact inducedPerm_sameCycle_forward s P a b
   · intro h
@@ -210,12 +253,12 @@ section InducedClasses
 variable {A : Type u} [Finite A]
 variable (s : Equiv.Perm A) (P : A → Prop)
 
-/-- Original orbit classes meeting the retained subset. -/
-def RetainedOrbit := {q : PermutationOrbits.Classes s //
-  ∃ a : A, P a ∧ PermutationOrbits.classOf s a = q}
+/-- Sous-type des orbites initiales rencontrant le sous-ensemble retenu. Les orbites entièrement supprimées en sont exclues. -/
+def RetainedOrbit := Theorie.RelationalSurgery.RetainedLabel (classOf s) P
 
+/-- Associe à un élément retenu son orbite initiale, munie du témoin de son intersection avec le sous-ensemble. -/
 def retainedOrbitLabel (a : Subtype P) : RetainedOrbit s P :=
-  ⟨PermutationOrbits.classOf s a.val, ⟨a.val, a.property, rfl⟩⟩
+  Theorie.RelationalSurgery.retainedLabel (classOf s) P a
 
 omit [Finite A] in
 theorem retainedOrbitLabel_surjective :
@@ -224,6 +267,7 @@ theorem retainedOrbitLabel_surjective :
   obtain ⟨a, ha, he⟩ := q.property
   exact ⟨⟨a, ha⟩, Subtype.ext he⟩
 
+/-- Deux points retenus ont la même étiquette exactement lorsqu’ils appartiennent à la même orbite induite. -/
 theorem retainedOrbitLabel_eq_iff (a b : Subtype P) :
     retainedOrbitLabel s P a = retainedOrbitLabel s P b ↔
       (inducedPerm s P).SameCycle a b := by
@@ -234,10 +278,12 @@ theorem retainedOrbitLabel_eq_iff (a b : Subtype P) :
   · intro h
     exact Subtype.ext ((PermutationOrbits.classOf_eq_iff s a.val b.val).mpr h)
 
+/-- Les orbites initiales conservées fournissent un étiquetage exact des orbites de la permutation induite. -/
 theorem retainedOrbit_labels :
     PermutationOrbits.Labels (inducedPerm s P) (retainedOrbitLabel s P) :=
   ⟨retainedOrbitLabel_surjective s P, retainedOrbitLabel_eq_iff s P⟩
 
+/-- Bijection canonique entre les orbites induites et les orbites initiales rencontrant le sous-ensemble retenu. -/
 noncomputable def inducedOrbitEquiv :
     PermutationOrbits.Classes (inducedPerm s P) ≃ RetainedOrbit s P :=
   PermutationOrbits.labelEquiv (inducedPerm s P) (retainedOrbitLabel s P)
@@ -248,6 +294,7 @@ noncomputable def inducedOrbitEquiv :
       retainedOrbitLabel s P a :=
   PermutationOrbits.labelEquiv_classOf _ _ _ a
 
+/-- Le nombre d’orbites après restriction est le nombre d’orbites initiales possédant au moins un élément retenu. -/
 theorem card_inducedOrbits :
     Nat.card (PermutationOrbits.Classes (inducedPerm s P)) =
       Nat.card (RetainedOrbit s P) :=
@@ -265,6 +312,7 @@ section ReturnCrossing
 
 variable {A : Type u} [Finite A]
 
+/-- Une sortie immédiate du sous-ensemble impose un retour après au moins deux étapes. -/
 theorem firstReturnTime_gt_one_of_exit (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) (hx : ¬ P (s x.val)) :
     1 < firstReturnTime s P x := by
@@ -275,6 +323,7 @@ theorem firstReturnTime_gt_one_of_exit (s : Equiv.Perm A) (P : A → Prop)
   rw [he, pow_one] at hm
   exact hx hm
 
+/-- Dernier point de la trajectoire avant le premier retour. Si le retour est immédiat, ce point est le point de départ. -/
 noncomputable def returnPredecessor (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) : A :=
   (s ^ (firstReturnTime s P x - 1)) x.val
@@ -285,6 +334,7 @@ theorem returnPredecessor_sameCycle (s : Equiv.Perm A) (P : A → Prop)
   unfold returnPredecessor
   exact ⟨((firstReturnTime s P x - 1 : ℕ) : ℤ), by simp⟩
 
+/-- Le successeur du prédécesseur de retour est exactement le premier point retenu rencontré après le départ. -/
 theorem returnPredecessor_apply (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) :
     s (returnPredecessor s P x) = (firstReturn s P x).val := by
@@ -298,6 +348,7 @@ theorem returnPredecessor_apply (s : Equiv.Perm A) (P : A → Prop)
           rw [pow_succ', Equiv.Perm.mul_apply]
     _ = (s ^ firstReturnTime s P x) x.val := by rw [he]
 
+/-- Après une sortie immédiate, le prédécesseur du premier retour appartient au complément du sous-ensemble. -/
 theorem returnPredecessor_not_mem_of_exit (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) (hx : ¬ P (s x.val)) :
     ¬ P (returnPredecessor s P x) := by
@@ -307,6 +358,7 @@ theorem returnPredecessor_not_mem_of_exit (s : Equiv.Perm A) (P : A → Prop)
     (by omega) hm
   omega
 
+/-- Construit le franchissement rentrant associé à une sortie, avec appartenance à la même orbite et distinction des points concernés. -/
 theorem returnPredecessor_crossing (s : Equiv.Perm A) (P : A → Prop)
     (x : Subtype P) (hx : ¬ P (s x.val)) :
     s.SameCycle x.val (returnPredecessor s P x) ∧
@@ -326,6 +378,7 @@ section ReturnAvoidance
 
 variable {A : Type u} [Finite A]
 
+/-- Avant son premier retour, une trajectoire issue d’un point retenu évite tous les autres points retenus. -/
 theorem firstReturn_path_avoids_other_retained (s : Equiv.Perm A) (P : A → Prop)
     (x z : Subtype P) (hz : z ≠ x) (k : ℕ)
     (hk : k < firstReturnTime s P z) :
@@ -340,6 +393,7 @@ theorem firstReturn_path_avoids_other_retained (s : Equiv.Perm A) (P : A → Pro
     have ht := firstReturnTime_min s P z k (by omega) hm
     omega
 
+/-- Avant son premier retour, une trajectoire évite le prédécesseur de retour associé à tout autre point retenu. -/
 theorem firstReturn_path_avoids_other_predecessor (s : Equiv.Perm A) (P : A → Prop)
     (x z : Subtype P) (hz : z ≠ x) (k : ℕ)
     (hk : k < firstReturnTime s P z) :
@@ -370,19 +424,30 @@ section ReturnComparison
 
 variable {A : Type u} [Finite A]
 
+/-- Deux systèmes finis, éventuellement sur des domaines différents, ont le même temps de premier retour lorsque les tests d’appartenance coïncident à chaque instant positif jusqu’au retour de référence inclus. -/
+theorem firstReturnTime_eq_of_mem_iff {B : Type*} [Finite B]
+    (s : Equiv.Perm A) (t : Equiv.Perm B) (P : A → Prop) (Q : B → Prop)
+    (a : Subtype P) (b : Subtype Q)
+    (h : ∀ n : ℕ, 0 < n → n ≤ firstReturnTime s P a →
+      (Q ((t ^ n) b.val) ↔ P ((s ^ n) a.val))) :
+    firstReturnTime t Q b = firstReturnTime s P a := by
+  apply (firstReturnTime_eq_iff t Q b _).mpr
+  refine ⟨firstReturnTime_pos s P a, ?_, ?_⟩
+  · exact (h _ (firstReturnTime_pos s P a) le_rfl).mpr (firstReturnTime_mem s P a)
+  · intro j hj hjn hm
+    exact firstReturnTime_noIntermediate s P a j hj hjn ((h j hj hjn.le).mp hm)
+
+/-- L’égalité des positions successives jusqu’au premier retour de référence suffit à préserver le temps de retour, même avec des points de départ différents. -/
 theorem firstReturnTime_eq_of_path_eq (s t : Equiv.Perm A) (P : A → Prop)
     (a b : Subtype P)
     (h : ∀ n : ℕ, 0 < n → n ≤ firstReturnTime s P b →
       (t ^ n) a.val = (s ^ n) b.val) :
     firstReturnTime t P a = firstReturnTime s P b := by
-  have hm : P ((t ^ firstReturnTime s P b) a.val) := by
-    rw [h _ (firstReturnTime_pos s P b) (le_refl _)]
-    exact firstReturnTime_mem s P b
-  have hle := firstReturnTime_min t P a _ (firstReturnTime_pos s P b) hm
-  have hn := firstReturnTime_mem t P a
-  rw [h _ (firstReturnTime_pos t P a) hle] at hn
-  exact le_antisymm hle (firstReturnTime_min s P b _ (firstReturnTime_pos t P a) hn)
+  apply firstReturnTime_eq_of_mem_iff s t P P b a
+  intro n hn hle
+  rw [h n hn hle]
 
+/-- L’accord des trajectoires aux temps strictement positifs jusqu’au retour de référence préserve le point de premier retour. -/
 theorem firstReturn_eq_of_path_eq (s t : Equiv.Perm A) (P : A → Prop)
     (a b : Subtype P)
     (h : ∀ n : ℕ, 0 < n → n ≤ firstReturnTime s P b →
@@ -399,17 +464,15 @@ section AllOrbitsRetained
 
 variable {A : Type u}
 
+/-- Lorsque chaque orbite initiale rencontre le sous-ensemble retenu, aucune classe n’est perdue. Cette équivalence ne requiert pas la finitude. -/
 noncomputable def retainedOrbitEquivOfAll (s : Equiv.Perm A) (P : A → Prop)
     (h : ∀ a : A, ∃ b : A, P b ∧ s.SameCycle a b) :
     RetainedOrbit s P ≃ PermutationOrbits.Classes s := by
-  apply Equiv.ofBijective Subtype.val
-  constructor
-  · exact Subtype.val_injective
-  · intro q
-    obtain ⟨a, rfl⟩ := PermutationOrbits.classOf_surjective s q
-    obtain ⟨b, hb, hab⟩ := h a
-    exact ⟨⟨PermutationOrbits.classOf s a,
-      ⟨b, hb, (PermutationOrbits.classOf_eq_iff s b a).mpr hab.symm⟩⟩, rfl⟩
+  apply Theorie.RelationalSurgery.retainedLabelEquivOfAll (classOf s) P
+  intro q
+  obtain ⟨a, rfl⟩ := classOf_surjective s q
+  obtain ⟨b, hb, hab⟩ := h a
+  exact ⟨b, hb, (classOf_eq_iff s b a).mpr hab.symm⟩
 
 end AllOrbitsRetained
 
@@ -421,6 +484,7 @@ universe u
 section NestedInduced
 variable {A : Type u} [Finite A]
 
+/-- Pour P inclus dans Q, deux permutations induisant la même permutation sur Q induisent aussi la même permutation sur P. Principe de compatibilité des restrictions emboîtées. -/
 theorem inducedPerm_eq_of_superset (s t : Equiv.Perm A) (P Q : A → Prop)
     (hpq : ∀ x, P x → Q x) (he : inducedPerm s Q = inducedPerm t Q) :
     inducedPerm s P = inducedPerm t P := by
@@ -474,15 +538,12 @@ theorem inducedPerm_eq_of_superset (s t : Equiv.Perm A) (P Q : A → Prop)
   let n := firstReturnTime s P z
   obtain ⟨m, hm, hme, hma⟩ := path n x (firstReturnTime_pos s P z)
     (firstReturnTime_mem s P z) (firstReturnTime_noIntermediate s P z)
-  have ht := firstReturnTime_pos t P z
   have hmem : P ((t ^ m) z.val) := by
     change P ((t ^ m) x.val)
     rw [hme]
     exact firstReturnTime_mem s P z
-  have hmin := firstReturnTime_min t P z m hm hmem
-  have htime : firstReturnTime t P z = m := by
-    by_contra hn
-    exact hma _ ht (by omega) (firstReturnTime_mem t P z)
+  have htime : firstReturnTime t P z = m :=
+    (firstReturnTime_eq_iff t P z m).mpr ⟨hm, hmem, hma⟩
   rw [inducedPerm_apply_val, inducedPerm_apply_val, htime]
   exact hme.symm
 end NestedInduced

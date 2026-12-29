@@ -26,6 +26,7 @@ theorem component_faceOrbitList (d : Dart (ComponentEdge M c)) :
     (componentDartInclusion_facePerm M c) d
 
 omit [DecidableEq E] [DecidableEq (ComponentEdge M c)] in
+omit [Fintype (ComponentEdge M c)] in
 theorem component_vertexOf_eq_iff (d e : Dart (ComponentEdge M c)) :
     (componentMap M c).vertexOf d = (componentMap M c).vertexOf e ↔
       M.vertexOf (componentDartInclusion M c d) =
@@ -36,6 +37,7 @@ theorem component_vertexOf_eq_iff (d e : Dart (ComponentEdge M c)) :
     (componentDartInclusion_rotation M c) d e
 
 omit [DecidableEq E] [DecidableEq (ComponentEdge M c)] in
+omit [Fintype (ComponentEdge M c)] in
 theorem component_faceOf_eq_iff (d e : Dart (ComponentEdge M c)) :
     (componentMap M c).faceOf d = (componentMap M c).faceOf e ↔
       M.faceOf (componentDartInclusion M c d) =
