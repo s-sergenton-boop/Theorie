@@ -1,7 +1,7 @@
 allowNonModules = true
 name = "theorie"
 version = "0.1.0"
-defaultTargets = ["Fondations", "Graphes", "Matroides", "Reseaux", "Pavages", "Interfaces", "Constructions", "Exemples", "Certification"]
+defaultTargets = ["Fondations", "Graphes", "Cartes", "Matroides", "Reseaux", "Pavages", "Interfaces", "Constructions", "Exemples", "Certification"]
 
 [[require]]
 name = "mathlib"
@@ -44,3 +44,7 @@ globs = ["Certification.+"]
 [[lean_lib]]
 name = "Matroides"
 globs = ["Matroides.+"]
+
+[[lean_lib]]
+name = "Cartes"
+globs = ["Cartes.+"]

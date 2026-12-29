@@ -24,15 +24,19 @@ A formally verified mathematical library for the study of rectangles and squares
 - Strong reconstruction holds under the appropriate edge-connectivity and bilateral loopless vertex 3-connectivity hypotheses.
 - A weighted triangle and a weighted quadrilateral of total length six have isometric Albanese tori despite being nonisomorphic graphs. Both have quadratic form 6k².
 
+## Combinatorial maps
+
+The library establishes permutation transport, cyclic orders, connected components, vertex and edge operations, restrictions and combinatorial genus monotonicity. It includes submaps, cuttings, admissible and circular belts, combinatorial Jordan separation, belt contractions and duality results under their precise hypotheses. General topological realization of combinatorial maps remains outside the established scope.
+
 ## Open objectives and limitations
 
-The general structural correspondence between square tilings and marked electrical maps, and the classification of perfect simple primitive square tilings, remain long-term objectives. Minimality and uniqueness of the certified 112 × 112 square are not established.
+The general structural correspondence between square tilings and marked electrical maps, and the classification of perfect simple primitive square tilings, remain long-term objectives. A further long-term objective is the existence and construction of simple perfect primitive tilings under prescribed geometric and arithmetic constraints, including completion of partial tilings while preserving the prescribed squares. General realizability and completion criteria are not established. Minimality and uniqueness of the certified 112 × 112 square are not established.
 
 C1 reduction establishes edge connectivity and matroid invariance, not vertex connectivity or unrestricted uniqueness up to graph isomorphism. The Torelli results concern finite graphs with strictly positive edge lengths; general tropical curves are outside their scope.
 
 ## Formal verification
 
-The consolidated verification of December 27, 2026 covers 484 Lean modules and 9,782 distinct inspected constants. Compared with the preceding certified reference, 311 constants were added and ten automatically generated proof auxiliaries disappeared through refactoring. Eight historical bodies were modified without changes to signatures, types or axioms. No anomalies, discrepancies or nonstandard axioms were reported.
+The consolidated verification of December 29, 2026 covers 511 Lean modules and 12,025 distinct inspected constants. All 9,782 historical constants are preserved, with 2,243 additions and no detected changes to historical signatures, types, bodies or axioms. The historical axiom selection contains 4,830 declarations, supplemented by individual audits covering all 1,541 integration correspondences. No warnings requiring examination, anomalies, discrepancies or nonstandard axioms were reported.
 
 ## Building
 

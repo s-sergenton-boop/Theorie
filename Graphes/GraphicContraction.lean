@@ -1,4 +1,5 @@
 import Graphes.GraphicRankConnectivity
+import Fondations.PermutationSurgery
 
 /-! # Contract a distinguished edge by identifying its endpoints
 
@@ -157,5 +158,92 @@ theorem Network.contract_reaches_iff (G : Network V E) (S : Finset E) (e : E)
 #print axioms Network.reaches_contract_of_reaches
 #print axioms Network.reaches_of_contract_reaches
 #print axioms Network.contract_reaches_iff
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+universe u v
+
+section HistoricalVertexIdentification
+
+variable {V : Type v} {E : Type u} [DecidableEq V]
+variable (G : Network V E) (e : E)
+
+def Network.IncidentVertex (x : V) : Prop :=
+  x = G.tail e ∨ x = G.head e
+
+theorem Network.contractVertex_eq_iff (x y : V) :
+    G.contractVertex e x = G.contractVertex e y ↔
+      x = y ∨ (G.IncidentVertex e x ∧ G.IncidentVertex e y) := by
+  rw [← Subtype.val_inj, G.contractVertex_val, G.contractVertex_val]
+  unfold Network.IncidentVertex
+  by_cases hx : x = G.head e <;> by_cases hy : y = G.head e
+  · subst x; subst y; simp
+  · subst x
+    simp [hy, Ne.symm hy, eq_comm]
+  · subst y
+    simp [hx, eq_comm]
+  · simp [hx, hy]
+    intro h₁ h₂
+    exact h₁.trans h₂.symm
+
+end HistoricalVertexIdentification
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+open PermutationOrbits
+
+universe u v
+
+section HistoricalContractCardinality
+
+variable {V : Type v} {E : Type u}
+variable (G : Network V E) (e : E)
+
+def Network.contractVertexRemoveEquiv (hn : G.tail e ≠ G.head e) :
+    G.ContractVertex e ≃ {v : V // v ≠ G.head e} where
+  toFun v := ⟨v.val, by
+    rcases v.property with h | h
+    · exact h
+    · rw [h]; exact hn⟩
+  invFun v := ⟨v.val, Or.inl v.property⟩
+  left_inv v := by apply Subtype.ext; rfl
+  right_inv v := by apply Subtype.ext; rfl
+
+theorem Network.contractVertex_card [Finite V] (hn : G.tail e ≠ G.head e) :
+    Nat.card (G.ContractVertex e) + 1 = Nat.card V := by
+  rw [Nat.card_congr (G.contractVertexRemoveEquiv e hn)]
+  exact natCard_remove_one (G.head e)
+
+end HistoricalContractCardinality
+
+end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+
+universe u v
+
+section HistoricalLoopContraction
+
+variable {V : Type v} {E : Type u}
+variable (G : Network V E) (e : E)
+
+def Network.contractLoopVertexEquiv (hl : G.tail e = G.head e) :
+    G.ContractVertex e ≃ V where
+  toFun := Subtype.val
+  invFun v := ⟨v, by
+    rw [hl]
+    exact em (v = G.head e) |>.symm⟩
+  left_inv v := by apply Subtype.ext; rfl
+  right_inv v := rfl
+
+theorem Network.contractLoopVertex_card (hl : G.tail e = G.head e) :
+    Nat.card (G.ContractVertex e) = Nat.card V :=
+  Nat.card_congr (G.contractLoopVertexEquiv e hl)
+
+end HistoricalLoopContraction
 
 end Theorie.Reseaux

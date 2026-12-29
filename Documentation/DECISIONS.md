@@ -430,3 +430,19 @@ P3 approuvée sur la base du bilan final présenté, incluant E1, E2 et L1. Phas
 ## 27 décembre 2026 — Mission029, lot 201
 
 L’utilisateur approuve explicitement P3 de la Mission029 et autorise la publication sur GitHub du lot 201. H1–H7 et I5 intégrés et certifiés ; couverture IX.L 60/60. Rapport consolidé favorable, avec dix suppressions d’auxiliaires techniques générés et huit modifications de corps historiques justifiées par les mutualisations. Push soumis à autorisation explicite distincte. Clôture du programme IX.I–IX.L après publication effective et vérification de concordance. Aucune nouvelle orientation scientifique autorisée.
+
+## Après publication du lot 201 — Approbation de T17
+
+L'utilisateur retient T17 : « J'aime bien cette formulation de T17, car elle inclut également les complétions de pavages partiels. Je retiens ce nouvel objectif. » T17 devient un objectif scientifique à long terme aux côtés de T15 et T16. Actualisation documentaire autorisée, notamment du paragraphe 10 de THEOREMES.md ; intégration explicite des complétions de pavages partiels. L'utilisateur demande ensuite une proposition ajustée de programme X. Aucune orientation de ce programme n'est encore approuvée ; aucune formalisation ni publication n'est autorisée par cet accord. Référence scientifique 201 maintenue.
+
+## 27 décembre 2026 — Approbation du programme scientifique X
+
+Après confirmation de l'enregistrement de T17, l'utilisateur décide : « J'approuve ta proposition de programme X. » Le [programme X](PROGRAMME-X.md) comporte vingt orientations (X.A–X.T) et quatre-vingts étapes prévisionnelles. Les ajouts X.F, X.G et X.L tiennent compte de T17, notamment des complétions partielles, sans modifier la mission initiale ni réinterpréter T16 comme une énumération informatique. L'accord porte sur le programme prévisionnel, non sur la formalisation immédiate ni sur le lancement d'une mission. Chaque étude scientifique approfondie et les choix substantiels restent à soumettre à approbation. Référence scientifique 201 inchangée ; X.A non engagée. Aucune modification méthodologique ni publication autorisée.
+
+## 27 décembre 2026 — Approbation de l'étude scientifique X.A (lot documentaire 203)
+
+L'utilisateur : « J'approuve cette étude. » L'[étude 203](ETUDES/ETUDE-203-X-A.md) fixe 40 objectifs A1–D10 (10 par étape), encore attendus. Tutte (1979) comme référence centrale, préservation de RotationMap et des sources historiques, priorité à la combinatoire, traitement explicite des cas dégénérés, maintien de la méthodologie. Réexamen scientifique et approbation des choix substantiels obligatoires avant formalisation de X.A.4, sans abandon silencieux de l'étape. Référence scientifique 201 inchangée. Aucune décomposition en missions, modification Lean, compilation ni publication engagée.
+
+## 29 décembre 2026 — Missions 030–032 : approbation P3
+
+Architecture approuvée et réalisée : quatre modules de fondations permutationnelles, vingt-deux modules Cartes et un module Graphes.GraphicTreeCotree. Conservation des interfaces historiques et mutualisations génériques. X.A.1–X.A.3 : 30/30 objectifs ; 1541/1541 correspondances, A879 B612 C45 D5 E0. Contrôle officiel 134b favorable : 511 modules, 12025 constantes, 2243 ajouts, conservation historique intégrale. Réserves méthodologiques et bibliographiques du rapport final maintenues. L’utilisateur approuve explicitement P3. Phase 5 clôturée. Publication soumise à autorisation distincte. X.A.4 non engagée.

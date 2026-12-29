@@ -181,3 +181,35 @@ end Dual
 #print axioms Network.IsIncidenceDual.reducedLaplacian_singleton_det_eq
 
 end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+open scoped Matrix
+universe u v w
+section OrthogonalTreeComplement
+variable {V : Type u} {U : Type v} {E : Type w}
+variable [Fintype V] [DecidableEq V] [Fintype U] [Fintype E] [DecidableEq E]
+theorem Network.IncidenceOrthogonal.treeComplement_reaches (G : Network V E) (D : Network U E)
+    (horth : G.IncidenceOrthogonal D) (a : V) (b : U)
+    (hD : ∀ v : U, D.Reaches v b)
+    (T : Finset E) (hT : T ∈ G.spanningTrees a) :
+    ∀ v : U, (D.restrictEdges Tᶜ).Reaches v b := by
+  classical
+  apply (D.restrictEdges Tᶜ).reaches_root_of_constant_potentials b
+  intro p hp v
+  let j : E → ℚ := (D.incidence ℚ)ᵀ *ᵥ p
+  have hjD : j ∈ D.cutSpace ℚ := LinearMap.mem_range.mpr ⟨p, rfl⟩
+  have hjG : j ∈ G.cycleSpace ℚ := by
+    apply horth.cutSpace_le_cycleSpace ℚ
+    exact hjD
+  have hs : ∀ e ∉ T, j e = 0 := by
+    intro e he
+    have hec : e ∈ Tᶜ := Finset.mem_compl.mpr he
+    have heq := hp ⟨e, hec⟩
+    change p (D.tail e) = p (D.head e) at heq
+    change ((D.incidence ℚ)ᵀ *ᵥ p) e = 0
+    rw [D.transpose_incidence_mulVec, heq, sub_self]
+  have hz := G.cycle_eq_zero_of_spanningTree_support ℚ a T hT j hjG hs
+  exact (D.transpose_incidence_mulVec_eq_zero_iff p).mp hz v b (hD v)
+
+end OrthogonalTreeComplement
+end Theorie.Reseaux

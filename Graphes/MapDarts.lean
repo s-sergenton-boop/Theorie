@@ -1,3 +1,4 @@
+import Fondations.PermutationOrbits
 import Graphes.IncidenceDuality
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 
@@ -69,72 +70,6 @@ theorem dartOrigin_adj (d : Dart E) : G.Adj (G.dartOrigin d) (G.dartTarget d) :=
 
 end Network
 
-namespace PermutationOrbits
-variable {A B : Type*} (s : Equiv.Perm A)
-
-def Classes := Quotient (Equiv.Perm.SameCycle.setoid s)
-
-def classOf (a : A) : Classes s := Quotient.mk _ a
-
-theorem classOf_eq_iff (a b : A) : classOf s a = classOf s b ↔ s.SameCycle a b := by
-  change (Quotient.mk (Equiv.Perm.SameCycle.setoid s) a =
-    Quotient.mk (Equiv.Perm.SameCycle.setoid s) b) ↔ s.SameCycle a b
-  constructor
-  · intro h
-    exact Quotient.exact h
-  · intro h
-    exact @Quotient.sound A (Equiv.Perm.SameCycle.setoid s) a b h
-
-theorem classOf_surjective : Function.Surjective (classOf s) := by
-  intro q
-  refine Quotient.inductionOn q ?_
-  intro a
-  exact ⟨a,rfl⟩
-
-@[simp] theorem classOf_apply (a : A) : classOf s (s a) = classOf s a := by
-  apply (classOf_eq_iff s _ _).mpr
-  exact (Equiv.Perm.SameCycle.refl s a).apply_left
-
-@[simp] theorem classOf_symm_apply (a : A) : classOf s (s.symm a) = classOf s a := by
-  apply (classOf_eq_iff s _ _).mpr
-  exact (Equiv.Perm.SameCycle.refl s a).symm_apply_left
-
-theorem finite_classes [Finite A] : Finite (Classes s) :=
-  Finite.of_surjective (classOf s) (classOf_surjective s)
-
-theorem card_classes_le [Finite A] : Nat.card (Classes s) ≤ Nat.card A :=
-  Nat.card_le_card_of_surjective (classOf s) (classOf_surjective s)
-
-/-- A surjective labelling with exactly the orbit equivalence as its fibres. -/
-def Labels (f : A → B) : Prop := Function.Surjective f ∧
-  ∀ a b, f a = f b ↔ s.SameCycle a b
-
-theorem labels_classOf : Labels s (classOf s) :=
-  ⟨classOf_surjective s,classOf_eq_iff s⟩
-
-theorem Labels.invariant {f : A → B} (h : Labels s f) (a : A) : f (s a) = f a :=
-  (h.2 _ _).mpr ((Equiv.Perm.SameCycle.refl s a).apply_left)
-
-/-- A labelling is a relabelling of the quotient, not an arbitrary merging. -/
-noncomputable def labelEquiv (f : A → B) (h : Labels s f) : Classes s ≃ B := by
-  let g : Classes s → B := Quotient.lift f (fun a b hab => (h.2 a b).mpr hab)
-  apply Equiv.ofBijective g
-  constructor
-  · intro x y
-    refine Quotient.inductionOn₂ x y ?_
-    intro a b hab
-    exact (classOf_eq_iff s a b).mpr ((h.2 a b).mp hab)
-  · intro b
-    obtain ⟨a,ha⟩ := h.1 b
-    exact ⟨classOf s a,ha⟩
-
-@[simp] theorem labelEquiv_classOf (f : A → B) (h : Labels s f) (a : A) :
-    labelEquiv s f h (classOf s a) = f a := rfl
-
-theorem Labels.card_eq {f : A → B} (h : Labels s f) : Nat.card (Classes s) = Nat.card B :=
-  Nat.card_congr (labelEquiv s f h)
-
-end PermutationOrbits
 end Theorie.Reseaux
 
 #print axioms Theorie.Reseaux.Dart
@@ -155,17 +90,3 @@ end Theorie.Reseaux
 #print axioms Theorie.Reseaux.Network.dartTarget_reverse
 #print axioms Theorie.Reseaux.Network.dartOrigin_surjective_iff
 #print axioms Theorie.Reseaux.Network.dartOrigin_adj
-#print axioms Theorie.Reseaux.PermutationOrbits.Classes
-#print axioms Theorie.Reseaux.PermutationOrbits.classOf
-#print axioms Theorie.Reseaux.PermutationOrbits.classOf_eq_iff
-#print axioms Theorie.Reseaux.PermutationOrbits.classOf_surjective
-#print axioms Theorie.Reseaux.PermutationOrbits.classOf_apply
-#print axioms Theorie.Reseaux.PermutationOrbits.classOf_symm_apply
-#print axioms Theorie.Reseaux.PermutationOrbits.finite_classes
-#print axioms Theorie.Reseaux.PermutationOrbits.card_classes_le
-#print axioms Theorie.Reseaux.PermutationOrbits.Labels
-#print axioms Theorie.Reseaux.PermutationOrbits.labels_classOf
-#print axioms Theorie.Reseaux.PermutationOrbits.Labels.invariant
-#print axioms Theorie.Reseaux.PermutationOrbits.labelEquiv
-#print axioms Theorie.Reseaux.PermutationOrbits.labelEquiv_classOf
-#print axioms Theorie.Reseaux.PermutationOrbits.Labels.card_eq

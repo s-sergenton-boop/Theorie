@@ -1,6 +1,6 @@
 # Théorèmes — synthèse scientifique
 
-Ce registre présente les acquis mathématiques, leurs hypothèses déterminantes, leurs relations et leurs limites. Les énoncés exacts et les preuves figurent dans les sources Lean. Les études et bilans établissent la provenance des résultats et les validations successives. Les identifiants T01–T14 sont historiques ; T15 et T16 désignent des objectifs non achevés.
+Ce registre présente les acquis mathématiques, leurs hypothèses déterminantes, leurs relations et leurs limites. Les énoncés exacts et les preuves figurent dans les sources Lean. Les études et bilans établissent la provenance des résultats et les validations successives. Les identifiants T01–T14 sont historiques ; T15, T16 et T17 désignent des objectifs scientifiques non achevés.
 
 ## 1. Fondements géométriques et électriques
 
@@ -252,6 +252,10 @@ Entre classes polaires, la monodromie est le transfert rationnel modulo ℤ, ég
 
 Le triangle M7 raccorde ces constructions générales : cardinal et ordre trois, monodromie 2/3 modulo ℤ, discriminants des cycles et des coupures respectivement 1/3 et 2/3. Les sources Lean précisent les hypothèses exactes.
 
+## 9 bis. Théorie combinatoire des cartes — X.A.1–X.A.3
+
+Les transports de permutations, composantes, ordres cycliques, opérations sur les sommets et arêtes, restrictions et monotonie du genre sont intégrés. Les sous-cartes, découpages, ceintures admissibles et circulaires, résultats de séparation de Jordan combinatoire, contractions et correspondances duales sont établis sous leurs hypothèses propres. Les constructions préservent les classifications orbitales et les ordres cycliques dans les périmètres démontrés. Les résultats génériques de chirurgie permutationnelle et relationnelle sont mutualisés dans Fondations ; les spécialisations scientifiques figurent dans Cartes. Les trente objectifs A1–C10 sont intégrés et certifiés. La réalisation topologique générale des cartes et les correspondances avec les plongements restent hors de ce périmètre : X.A.4 requiert une étude et une approbation préalables.
+
 ## 10. Limites et objectifs scientifiques
 
 ### T15 — Correspondance structurelle générale des pavages (objectif à long terme)
@@ -272,7 +276,15 @@ Ambition : une théorie classificatoire constructive permettant d'aborder l'exha
 
 
 
-Les prolongements approuvés mais non engagés figurent dans le [programme scientifique](Documentation/PROGRAMME-IX-I-L.md). Aucun objectif ouvert ne doit être présenté comme un théorème acquis.
+### T17 — Théorie de l'existence et de la construction de pavages parfaits simples sous contraintes géométriques et arithmétiques prescrites (objectif à long terme)
+
+Établir une théorie mathématique de l'existence et de la construction de pavages parfaits simples primitifs de rectangles et de carrés, satisfaisant des contraintes prescrites sur les dimensions, les positions et les relations géométriques de tout ou partie de leurs carrés constitutifs. Développer des conditions nécessaires, suffisantes ou caractéristiques de réalisabilité de ces contraintes et des théorèmes de construction. Étudier leur compatibilité avec la perfection, la simplicité, la primitivité et les structures électriques, combinatoires, géométriques et arithmétiques associées.
+
+Le périmètre comprend explicitement la **complétion de pavages partiels** : prolonger une famille finie de carrés prescrits, d'intérieurs deux à deux disjoints, en conservant les données imposées. Distinguer les prescriptions exactes de celles définies à homothétie ou équivalence près ; distinguer la frontière extérieure fixée de la frontière libre, et l'ordre fixé de l'ordre libre. Exemples de questions : présence d'un carré de côté primitif 9 dans un coin, d'un carré de côté 29 sur le bord, ou présence des carrés de côtés 11 et 67 sans contact. Les notions de contact ponctuel et de contact par segment doivent rester distinctes. Ces exemples sont des prescriptions, non des assertions d'existence certifiées.
+
+T17 est complémentaire de T15 (correspondance structurelle) et T16 (classification exhaustive à ordre fixé) ; il n'exige pas une classification préalable et ne se réduit pas à une recherche numérique. La réalisabilité générale, la complétion parfaite simple et les conditions de leur préservation demeurent des problèmes ouverts dans Théorie. L'approbation de T17 n'autorise ni une orientation particulière ni une formalisation sans étude bibliographique préalable.
+
+Le [programme IX.I–IX.L](Documentation/PROGRAMME-IX-I-L.md) est clôturé au lot 201. Le [programme X](Documentation/PROGRAMME-X.md) est approuvé à titre prévisionnel ; les résultats X.A.1–X.A.3 ont depuis été intégrés, certifiés et approuvés indépendamment. Aucun objectif ouvert ne doit être présenté comme un théorème acquis.
 
 ## Références et provenance
 

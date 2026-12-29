@@ -75,3 +75,17 @@ theorem Network.card_edgeBases_univ_eq_tree_count (G : Network V E)
 #print axioms Network.card_edgeBases_univ_eq_tree_count
 
 end Theorie.Reseaux
+
+namespace Theorie.Reseaux
+universe u w
+section ConnectedSpanningTree
+variable {V : Type u} {E : Type w}
+variable [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
+theorem Network.exists_spanningTree_of_reaches (G : Network V E)
+    (a : V) (hG : ∀ v : V, G.Reaches v a) :
+    ∃ T : Finset E, T ∈ G.spanningTrees a := by
+  obtain ⟨T, hT⟩ := G.exists_edgeBasis Finset.univ
+  exact ⟨T, (G.isEdgeBasis_univ_iff_mem_spanningTrees a hG T).mp hT⟩
+
+end ConnectedSpanningTree
+end Theorie.Reseaux
