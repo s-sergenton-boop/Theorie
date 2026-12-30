@@ -521,7 +521,12 @@ theorem D6_conformal_bond_decomposition (G : Network V E)
   intro z hz hn
   obtain ⟨S, hS, hc⟩ := intCut_exists_conformal_bond G z hz hn
   refine ⟨signedCut G S, signedCut_mem_intCutLattice G S,
-    ⟨S, hS, rfl⟩, ?_, signedCut_values G S, hc⟩
+    ⟨S, hS, rfl⟩, ?_, ?_, hc⟩
+  swap
+  · intro e
+    have h := signedCut_values G S e
+    have hsign := hc e
+    omega
   obtain ⟨e, he⟩ := hS.1
   intro hzero
   exact (signedCut_ne_zero_iff G S e).mpr he (congrFun hzero e)
@@ -815,25 +820,32 @@ theorem intCycle_strict_conformal_reduction (G : Network V E)
   have hz : z ∈ G.intCycleLattice :=
     G.intCycleLattice.sub_mem hx (G.intCycleLattice.smul_mem _ hu.1)
   have hc : Conformal z x := by
-    by_cases h : 0 ≤ x e
-    · apply unit_sub_multiple_conformal x u (x e) h hu.2.1
-      intro f hf
-      have hb := hm f ((hus f).mp hf)
-      rwa [abs_of_nonneg h] at hb
-    · have hneg : 0 ≤ -x e := by omega
-      have heq : z = x - (-x e) • (-u) := by
-        simp [z]
-      rw [heq]
-      apply unit_sub_multiple_conformal x (-u) (-x e) hneg
-        (unitCoefficients_neg u hu.2.1)
-      intro f hf
-      have huf : u f ≠ 0 := by
-        intro hh
-        apply hf
-        change -u f = 0
-        simp [hh]
-      have hb := hm f ((hus f).mp huf)
-      rwa [abs_of_neg (lt_of_not_ge h)] at hb
+    apply conformal_sub_of_natAbs_le x (x e • u)
+    intro f
+    change (x e * u f).natAbs ≤ (x f).natAbs
+    by_cases hf : u f = 0
+    · simp [hf]
+    have hb := hm f ((hus f).mp hf)
+    have hb' : (x e).natAbs ≤ (x f).natAbs := by
+      by_cases he : 0 ≤ x e
+      · rw [abs_of_nonneg he] at hb
+        by_cases hf' : 0 ≤ x f
+        · rw [abs_of_nonneg hf'] at hb
+          omega
+        · rw [abs_of_neg (lt_of_not_ge hf')] at hb
+          omega
+      · rw [abs_of_neg (lt_of_not_ge he)] at hb
+        by_cases hf' : 0 ≤ x f
+        · rw [abs_of_nonneg hf'] at hb
+          omega
+        · rw [abs_of_neg (lt_of_not_ge hf')] at hb
+          omega
+    rcases hu.2.1 f with hu1 | hu0 | hu1
+    · rw [hu1, mul_neg_one, Int.natAbs_neg]
+      exact hb'
+    · exact (hf hu0).elim
+    · rw [hu1, mul_one]
+      exact hb'
   have hze : z e = 0 := by
     change x e - x e * u e = 0
     rw [hun, mul_one, sub_self]
@@ -948,7 +960,11 @@ theorem D5_conformal_circuit_decomposition (G : Network V E)
   apply conformal_decomposition G.intCycleLattice (IsSignedCircuit G) _ x hx
   intro z hz hne
   obtain ⟨u, hu, hc⟩ := intCycle_exists_conformal_circuit G z hz hne
-  exact ⟨u, hu.1, hu, signedCircuit_ne_zero G hu, hu.2.1, hc⟩
+  refine ⟨u, hu.1, hu, signedCircuit_ne_zero G hu, ?_, hc⟩
+  intro e
+  have h := hu.2.1 e
+  have hsign := hc e
+  omega
 
 theorem D5_nonzero_conformal_circuit_decomposition (G : Network V E)
     (x : E → ℤ) (hx : x ∈ G.intCycleLattice) (hn : x ≠ 0) :

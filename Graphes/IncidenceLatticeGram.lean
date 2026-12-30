@@ -332,8 +332,8 @@ variable {E : Type*} [Fintype E]
 
 /-- The Gram determinant of the zero lattice is one. -/
 theorem zeroIntegralLattice_gram_det :
-    (integralGram (zeroIntegralBasis (E := E))).det = 1 :=
-  integralGram_det_empty (zeroIntegralBasis (E := E))
+    (integralGram (Module.Basis.empty (⊥ : Submodule ℤ (E → ℤ)) : Module.Basis (Fin 0) ℤ (⊥ : Submodule ℤ (E → ℤ)))).det = 1 :=
+  integralGram_det_empty (Module.Basis.empty (⊥ : Submodule ℤ (E → ℤ)) : Module.Basis (Fin 0) ℤ (⊥ : Submodule ℤ (E → ℤ)))
 
 end
 end

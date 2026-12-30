@@ -263,7 +263,7 @@ variable {E : Type*} [Fintype E]
 /-- The geometric covolume of the zero lattice in its real span is one. -/
 theorem zeroIntegralLattice_geometricCovolume :
     geometricCovolume (⊥ : Submodule ℤ (E → ℤ)) = 1 :=
-  geometricCovolume_eq_one_of_empty_basis (zeroIntegralBasis (E := E))
+  geometricCovolume_eq_one_of_empty_basis (Module.Basis.empty (⊥ : Submodule ℤ (E → ℤ)) : Module.Basis (Fin 0) ℤ (⊥ : Submodule ℤ (E → ℤ)))
 
 end
 end

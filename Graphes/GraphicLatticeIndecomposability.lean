@@ -1100,7 +1100,7 @@ theorem cut_decomposable_of_cycle_stable_partition (G : Network V E)
   exact ⟨supportedFactor G.intCutLattice S, supportedFactor G.intCutLattice Sᶜ,
     cut_supportedFactor_ne_bot_of_stable G hl S hS hk,
     cut_supportedFactor_ne_bot_of_stable G hl Sᶜ hSc hkc,
-    supportedFactors_sup_of_stable _ S hk,
+    (supportedFactors_sup_iff_stable _ S).mpr hk,
     supportedFactors_compl_orthogonal _ S⟩
 
 theorem F5_cycle_indecomposable_of_nonseparable (G : Network V E)
@@ -1326,7 +1326,10 @@ theorem stable_projection_of_circuits_confined (G : Network V E)
       rw [List.sum_nil, hz0]
       exact G.intCycleLattice.zero_mem
     | cons u us ih =>
-      rw [List.sum_cons, restrictVector_add]
+      have hadd : restrictVector S (u + us.sum) =
+          restrictVector S u + restrictVector S us.sum :=
+        Set.indicator_add S u us.sum
+      rw [List.sum_cons, hadd]
       exact G.intCycleLattice.add_mem (hu u (hz u (by simp)))
         (ih (fun v hv => hz v (List.mem_cons_of_mem u hv)))
   rw [← hsum]

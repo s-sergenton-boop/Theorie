@@ -8,12 +8,15 @@ section QuadraticNorm
 
 variable {E : Type*} [Fintype E]
 
+/-- The integral quadratic norm is the sum of the squares of the coordinates. -/
 def quadraticNorm (x : E → ℤ) : ℤ :=
   ∑ e, x e * x e
 
+/-- An integral lattice is even when every lattice vector has even quadratic norm. -/
 def IsEvenLattice (L : Submodule ℤ (E → ℤ)) : Prop :=
   ∀ x ∈ L, Even (quadraticNorm x)
 
+/-- An integral lattice is even exactly when every quadratic norm is twice an integer. -/
 theorem E1_evenLattice_iff (L : Submodule ℤ (E → ℤ)) :
     IsEvenLattice L ↔ ∀ x ∈ L, ∃ n : ℤ, quadraticNorm x = 2 * n := by
   constructor
@@ -24,11 +27,7 @@ theorem E1_evenLattice_iff (L : Submodule ℤ (E → ℤ)) :
     obtain ⟨n, hn⟩ := h x hx
     exact ⟨n, by omega⟩
 
-private theorem quadraticNorm_nonneg (x : E → ℤ) : 0 ≤ quadraticNorm x := by
-  have h : 0 ≤ inner ℝ (integralEmbedding x) (integralEmbedding x) := real_inner_self_nonneg
-  rw [integralEmbedding_inner] at h
-  exact_mod_cast h
-
+/-- The quadratic norm of a sum expands into the individual norms and twice the coordinate pairing. -/
 theorem quadraticNorm_add (x y : E → ℤ) :
     quadraticNorm (x + y) = quadraticNorm x + quadraticNorm y + 2 * ∑ e, x e * y e := by
   change dotProduct (x + y) (x + y) = dotProduct x x + dotProduct y y + 2 * dotProduct x y
@@ -40,6 +39,7 @@ section ElementaryNorms
 
 variable {E : Type*} [Fintype E]
 
+/-- The quadratic norm of a unit coefficient vector equals the cardinality of its support. -/
 theorem quadraticNorm_unitCoefficients (x : E → ℤ)
     (hx : UnitCoefficients x) : quadraticNorm x = (integralSupport x).card := by
   classical
@@ -51,6 +51,7 @@ theorem quadraticNorm_unitCoefficients (x : E → ℤ)
   rw [← Finset.sum_filter]
   simp
 
+/-- The sum of two integral vectors of even quadratic norm again has even quadratic norm. -/
 theorem quadraticNorm_even_add (x y : E → ℤ)
     (hx : Even (quadraticNorm x)) (hy : Even (quadraticNorm y)) :
     Even (quadraticNorm (x + y)) := by
@@ -60,6 +61,7 @@ theorem quadraticNorm_even_add (x y : E → ℤ)
   rw [quadraticNorm_add, ha, hb]
   ring
 
+/-- A finite list of vectors of even quadratic norm has a sum of even quadratic norm. -/
 theorem quadraticNorm_even_list_sum (xs : List (E → ℤ))
     (hx : ∀ x ∈ xs, Even (quadraticNorm x)) :
     Even (quadraticNorm xs.sum) := by
@@ -79,25 +81,25 @@ section CoordinateParity
 
 variable {E : Type*} [Fintype E]
 
-theorem quadraticNorm_sub_sum_even (x : E → ℤ) :
-    Even (quadraticNorm x - ∑ e, x e) := by
-  unfold quadraticNorm
-  rw [← Finset.sum_sub_distrib]
-  have h : ∀ s : Finset E, Even (∑ e ∈ s, (x e * x e - x e)) := by
-    classical
-    intro s
-    induction s using Finset.induction_on with
-    | empty => simp
-    | @insert e s he ih =>
-      rw [Finset.sum_insert he]
-      apply Even.add _ ih
-      have hp := Int.even_mul_pred_self (x e)
-      rwa [mul_sub, mul_one] at hp
-  exact h Finset.univ
-
+/-- The parity of the quadratic norm agrees with the parity of the sum of the coordinates. -/
 theorem quadraticNorm_even_iff_sum_even (x : E → ℤ) :
     Even (quadraticNorm x) ↔ Even (∑ e, x e) := by
-  obtain ⟨k, hk⟩ := quadraticNorm_sub_sum_even x
+  have quadraticNorm_sub_sum_even :
+      Even (quadraticNorm x - ∑ e, x e) := by
+    unfold quadraticNorm
+    rw [← Finset.sum_sub_distrib]
+    have h : ∀ s : Finset E, Even (∑ e ∈ s, (x e * x e - x e)) := by
+      classical
+      intro s
+      induction s using Finset.induction_on with
+      | empty => simp
+      | @insert e s he ih =>
+        rw [Finset.sum_insert he]
+        apply Even.add _ ih
+        have hp := Int.even_mul_pred_self (x e)
+        rwa [mul_sub, mul_one] at hp
+    exact h Finset.univ
+  obtain ⟨k, hk⟩ := quadraticNorm_sub_sum_even
   constructor
   · rintro ⟨a, ha⟩
     exact ⟨a - k, by omega⟩
@@ -109,13 +111,18 @@ section QuadraticMinimum
 
 variable {E : Type*} [Fintype E]
 
+/-- The quadratic minimum is an attained least quadratic norm among nonzero lattice vectors. -/
 def IsQuadraticMinimum (L : Submodule ℤ (E → ℤ)) (m : ℤ) : Prop :=
   (∃ x ∈ L, x ≠ 0 ∧ quadraticNorm x = m) ∧
     ∀ x ∈ L, x ≠ 0 → m ≤ quadraticNorm x
 
+/-- Every nonzero integral lattice admits a strictly positive quadratic minimum. -/
 theorem E4_exists_positive_quadraticMinimum
     (L : Submodule ℤ (E → ℤ)) (hL : ∃ x ∈ L, x ≠ 0) :
     ∃ m : ℤ, 0 < m ∧ IsQuadraticMinimum L m := by
+  have quadraticNorm_nonneg (z : E → ℤ) : 0 ≤ quadraticNorm z := by
+    unfold quadraticNorm
+    exact Finset.sum_nonneg fun e _ => mul_self_nonneg (z e)
   classical
   let P : ℕ → Prop := fun n => ∃ x ∈ L, x ≠ 0 ∧ quadraticNorm x = (n : ℤ)
   have hex : ∃ n, P n := by
@@ -136,6 +143,7 @@ theorem E4_exists_positive_quadraticMinimum
       exact_mod_cast hle
     rwa [Int.toNat_of_nonneg (quadraticNorm_nonneg y)] at hc
 
+/-- The quadratic minimum of an integral lattice is unique whenever it exists. -/
 theorem E4_quadraticMinimum_unique (L : Submodule ℤ (E → ℤ))
     {m n : ℤ} (hm : IsQuadraticMinimum L m) (hn : IsQuadraticMinimum L n) :
     m = n := by
@@ -147,6 +155,7 @@ theorem E4_quadraticMinimum_unique (L : Submodule ℤ (E → ℤ))
   · rw [← hxm]
     exact hn.2 x hx hxn
 
+/-- The zero lattice has no quadratic minimum over nonzero vectors. -/
 theorem E4_no_quadraticMinimum_bot (m : ℤ) :
     ¬ IsQuadraticMinimum (⊥ : Submodule ℤ (E → ℤ)) m := by
   rintro ⟨⟨x, hx, hn, _⟩, _⟩
@@ -157,39 +166,35 @@ section ConformalNormBounds
 
 variable {E : Type*} [Fintype E]
 
-omit [Fintype E] in private theorem unitCoefficients_conformal_square_le (x y : E → ℤ)
-    (hy : UnitCoefficients y) (hc : Conformal y x) (e : E) :
-    y e * y e ≤ x e * x e := by
-  obtain ⟨hp, hn⟩ := hc e
-  rcases hy e with h | h | h
-  · have hx : x e < 0 := hn (by omega)
-    rw [h]
-    have hb : x e ≤ -1 := by omega
-    nlinarith [mul_nonneg (show 0 ≤ -x e - 1 by omega) (show 0 ≤ -x e + 1 by omega)]
-  · rw [h, zero_mul]
-    exact mul_self_nonneg (x e)
-  · have hx : 0 < x e := hp (by omega)
-    rw [h]
-    have hb : 1 ≤ x e := by omega
-    nlinarith [mul_nonneg (show 0 ≤ x e - 1 by omega) (show 0 ≤ x e + 1 by omega)]
-
-theorem quadraticNorm_conformal_unit_le (x y : E → ℤ)
-    (hy : UnitCoefficients y) (hc : Conformal y x) :
+/-- The quadratic norm is monotone under coordinatewise domination of absolute values. No sign compatibility is required. -/
+theorem quadraticNorm_le_of_natAbs_le (x y : E → ℤ)
+    (h : ∀ e, (y e).natAbs ≤ (x e).natAbs) :
     quadraticNorm y ≤ quadraticNorm x := by
   unfold quadraticNorm
-  exact Finset.sum_le_sum (fun e _ => unitCoefficients_conformal_square_le x y hy hc e)
+  apply Finset.sum_le_sum
+  intro e _
+  have he := h e
+  by_cases hx : 0 ≤ x e
+  · have ha : 0 ≤ x e - y e := by omega
+    have hb : 0 ≤ x e + y e := by omega
+    nlinarith [mul_nonneg ha hb]
+  · have ha : 0 ≤ -x e - y e := by omega
+    have hb : 0 ≤ -x e + y e := by omega
+    nlinarith [mul_nonneg ha hb]
 
 end ConformalNormBounds
 section EvenGeneration
 
 variable {E : Type*} [Fintype E]
 
+/-- Integral scalar multiplication scales the quadratic norm by the square of the scalar. -/
 theorem quadraticNorm_smul (k : ℤ) (x : E → ℤ) :
     quadraticNorm (k • x) = (k * k) * quadraticNorm x := by
   change dotProduct (k • x) (k • x) = (k * k) * dotProduct x x
   rw [smul_dotProduct, dotProduct_smul]
   simp [mul_assoc]
 
+/-- Integral scalar multiplication preserves evenness of the quadratic norm. -/
 theorem quadraticNorm_even_smul (k : ℤ) (x : E → ℤ)
     (hx : Even (quadraticNorm x)) : Even (quadraticNorm (k • x)) := by
   obtain ⟨a, ha⟩ := hx
@@ -197,6 +202,7 @@ theorem quadraticNorm_even_smul (k : ℤ) (x : E → ℤ)
   rw [quadraticNorm_smul, ha]
   ring
 
+/-- A finite sum of vectors of even quadratic norm has even quadratic norm. -/
 theorem quadraticNorm_even_finset_sum {I : Type*} (s : Finset I)
     (f : I → E → ℤ) (hf : ∀ i ∈ s, Even (quadraticNorm (f i))) :
     Even (quadraticNorm (∑ i ∈ s, f i)) := by
@@ -216,6 +222,7 @@ end EvenGeneration
 
 section IntegralVoronoiArithmetic
 
+/-- An integral coordinate has nonnegative quadratic gap relative to any unit reference coordinate. -/
 theorem unit_coordinate_gap_nonneg (a b : ℤ)
     (ha : a = -1 ∨ a = 0 ∨ a = 1) :
     0 ≤ b * (b - a) := by
@@ -229,50 +236,51 @@ theorem unit_coordinate_gap_nonneg (a b : ℤ)
     · exact mul_nonneg (by omega) (by omega)
     · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
 
-theorem unit_coordinate_gap_eq_zero_iff (a b : ℤ) :
-    b * (b - a) = 0 ↔ b = 0 ∨ b = a := by
-  rw [mul_eq_zero, sub_eq_zero]
-
-theorem conformal_unit_coordinate_gap_nonneg (a b : ℤ)
-    (ha : a = -1 ∨ a = 0 ∨ a = 1)
-    (hp : 0 < a → 0 < b) (hn : a < 0 → b < 0) :
-    0 ≤ a * (b - a) := by
-  rcases ha with rfl | rfl | rfl
-  · have hb := hn (by omega)
-    exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
-  · simp
-  · have hb := hp (by omega)
-    exact mul_nonneg (by omega) (by omega)
+/-- The coordinate gap is nonnegative exactly on the segment joining zero to the reference coordinate. -/
+theorem coordinate_gap_nonneg_iff (a b : ℤ) :
+    0 ≤ a * (b - a) ↔ min 0 b ≤ a ∧ a ≤ max 0 b := by
+  constructor
+  · intro h
+    rcases mul_nonneg_iff.mp h with ⟨ha, hb⟩ | ⟨ha, hb⟩
+    · have hba : a ≤ b := by omega
+      exact ⟨(min_le_left 0 b).trans ha, hba.trans (le_max_right 0 b)⟩
+    · have hba : b ≤ a := by omega
+      exact ⟨(min_le_right 0 b).trans hba, ha.trans (le_max_left 0 b)⟩
+  · rintro ⟨hl, hu⟩
+    by_cases hb : 0 ≤ b
+    · rw [min_eq_left hb] at hl
+      rw [max_eq_right hb] at hu
+      exact mul_nonneg hl (by omega)
+    · have hb : b ≤ 0 := by omega
+      rw [min_eq_right hb] at hl
+      rw [max_eq_left hb] at hu
+      exact mul_nonneg_of_nonpos_of_nonpos hu (by omega)
 
 variable {E : Type*} [Fintype E]
 
 open scoped BigOperators
 
+/-- The total quadratic gap relative to a unit coefficient reference vector is nonnegative. -/
 theorem unit_integral_gap_nonneg (v w : E → ℤ)
     (hv : Theorie.UnitCoefficients v) :
     0 ≤ ∑ e, w e * (w e - v e) := by
   exact Finset.sum_nonneg fun e _ => unit_coordinate_gap_nonneg (v e) (w e) (hv e)
 
-theorem unit_integral_gap_eq_zero_iff (v w : E → ℤ)
-    (hv : Theorie.UnitCoefficients v) :
-    (∑ e, w e * (w e - v e)) = 0 ↔ ∀ e, w e = 0 ∨ w e = v e := by
-  constructor
-  · intro h e
-    have he : w e * (w e - v e) ≤ ∑ f, w f * (w f - v f) :=
-      Finset.single_le_sum (fun f _ => unit_coordinate_gap_nonneg (v f) (w f) (hv f)) (Finset.mem_univ e)
-    rw [h] at he
-    exact (unit_coordinate_gap_eq_zero_iff (v e) (w e)).mp
-      (le_antisymm he (unit_coordinate_gap_nonneg (v e) (w e) (hv e)))
-  · intro h
-    apply Finset.sum_eq_zero
-    intro e _
-    exact (unit_coordinate_gap_eq_zero_iff (v e) (w e)).mpr (h e)
-
-theorem conformal_unit_integral_gap_nonneg (v w : E → ℤ)
-    (hw : Theorie.UnitCoefficients w) (hc : Theorie.Conformal w v) :
+/-- Sign compatibility and coordinatewise absolute domination imply nonnegativity of the total gap. -/
+theorem conformal_integral_gap_nonneg (v w : E → ℤ)
+    (hd : ∀ e, (w e).natAbs ≤ (v e).natAbs) (hc : Theorie.Conformal w v) :
     0 ≤ ∑ e, w e * (v e - w e) := by
-  exact Finset.sum_nonneg fun e _ =>
-    conformal_unit_coordinate_gap_nonneg (w e) (v e) (hw e) (hc e).1 (hc e).2
+  apply Finset.sum_nonneg
+  intro e _
+  apply (coordinate_gap_nonneg_iff (w e) (v e)).mpr
+  have he := hd e
+  have hs := hc e
+  by_cases hv : 0 ≤ v e
+  · rw [min_eq_left hv, max_eq_right hv]
+    omega
+  · have hv : v e ≤ 0 := by omega
+    rw [min_eq_right hv, max_eq_left hv]
+    omega
 
 end IntegralVoronoiArithmetic
 

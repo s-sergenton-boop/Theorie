@@ -22,10 +22,12 @@ def integralEmbedding : (E → ℤ) →ₗ[ℤ] EuclideanSpace ℝ E where
     simp
 
 omit [Fintype E] in
+/-- The canonical integral embedding acts by coordinatewise coercion to the real numbers. -/
 @[simp] theorem integralEmbedding_apply (x : E → ℤ) (e : E) :
     integralEmbedding x e = (x e : ℝ) := rfl
 
 omit [Fintype E] in
+/-- The canonical Euclidean embedding faithfully represents integral vectors. -/
 theorem integralEmbedding_injective :
     Function.Injective (integralEmbedding (E := E)) := by
   intro x y h
@@ -40,6 +42,7 @@ def euclideanLattice (L : Submodule ℤ (E → ℤ)) :
   L.map integralEmbedding
 
 omit [Fintype E] in
+/-- Membership in the Euclidean realization is equivalent to having an integral preimage in the original submodule. -/
 theorem mem_euclideanLattice_iff (L : Submodule ℤ (E → ℤ))
     (x : EuclideanSpace ℝ E) :
     x ∈ euclideanLattice L ↔
@@ -65,6 +68,7 @@ theorem integralEmbedding_inner (x y : E → ℤ) :
   rw [PiLp.inner_apply]
   simp [integralEmbedding_apply, Int.cast_sum, Int.cast_mul, mul_comm]
 
+/-- Every nonzero integral vector has strictly positive Euclidean squared norm. -/
 theorem integralEmbedding_inner_self_pos (x : E → ℤ) (hx : x ≠ 0) :
     0 < inner ℝ (integralEmbedding x) (integralEmbedding x) := by
   apply real_inner_self_pos.mpr
@@ -120,6 +124,7 @@ section DiscreteLattice
 
 variable {E : Type*} [Fintype E]
 
+/-- The Euclidean realization of an integral submodule is discrete. -/
 instance euclideanLattice_discrete (L : Submodule ℤ (E → ℤ)) :
     DiscreteTopology (euclideanLattice L) := by
   classical
@@ -140,6 +145,7 @@ def intrinsicLattice (L : Submodule ℤ (E → ℤ)) :
     Submodule ℤ (euclideanSpan L) :=
   (euclideanLattice L).comap ((euclideanSpan L).subtype.restrictScalars ℤ)
 
+/-- The intrinsic realization inherits discreteness in its real span. -/
 instance intrinsicLattice_discrete (L : Submodule ℤ (E → ℤ)) :
     DiscreteTopology (intrinsicLattice L) := by
   let : DiscreteTopology (euclideanLattice L : Set (EuclideanSpace ℝ E)) := euclideanLattice_discrete L
@@ -147,6 +153,7 @@ instance intrinsicLattice_discrete (L : Submodule ℤ (E → ℤ)) :
     (euclideanLattice L : Set (EuclideanSpace ℝ E))
     continuous_subtypeVal Subtype.val_injective
 
+/-- The intrinsic realization is a full integral lattice in its real span. -/
 instance intrinsicLattice_isZLattice (L : Submodule ℤ (E → ℤ)) :
     IsZLattice ℝ (intrinsicLattice L) := by
   have h_img : Set.image (⇑(euclideanSpan L).subtype) (intrinsicLattice L : Set (euclideanSpan L)) =
@@ -214,16 +221,6 @@ section
 
 variable {E : Type*} [Fintype E]
 
-/-- The zero integral lattice has an actual empty integral basis. -/
-def zeroIntegralBasis : Module.Basis (Fin 0) ℤ (⊥ : Submodule ℤ (E → ℤ)) := by
-  exact Module.Basis.empty (⊥ : Submodule ℤ (E → ℤ))
-
-omit [Fintype E] in
-/-- The zero integral lattice has rank zero. -/
-theorem zeroIntegralLattice_finrank :
-    Module.finrank ℤ (⊥ : Submodule ℤ (E → ℤ)) = 0 := by
-  rw [Module.finrank_eq_card_basis (zeroIntegralBasis (E := E))]
-  simp
 
 end
 end
@@ -231,23 +228,10 @@ end Theorie.Reseaux
 
 namespace Theorie.Reseaux
 
-/-- Any transition matrix between integral bases with a common finite index is unimodular. -/
-theorem integralBasis_toMatrix_det_isUnit {ι M : Type*}
-    [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module ℤ M]
-    (p q : Module.Basis ι ℤ M) : IsUnit (p.toMatrix q).det := by
-  exact Matrix.isUnit_det_of_right_inverse (Module.Basis.toMatrix_mul_toMatrix_flip p q)
-
-/-- The determinant of an integral basis transition is one or minus one. -/
-theorem integralBasis_toMatrix_det_sign {ι M : Type*}
-    [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module ℤ M]
-    (p q : Module.Basis ι ℤ M) :
-    (p.toMatrix q).det = 1 ∨ (p.toMatrix q).det = -1 := by
-  exact Int.isUnit_iff.mp (integralBasis_toMatrix_det_isUnit p q)
-
 /-- The squared determinant of an integral basis transition is one. -/
 theorem integralBasis_toMatrix_det_sq {ι M : Type*}
     [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module ℤ M]
     (p q : Module.Basis ι ℤ M) : (p.toMatrix q).det ^ 2 = 1 := by
-  rcases integralBasis_toMatrix_det_sign p q with h | h <;> rw [h] <;> norm_num
+  rcases Int.isUnit_iff.mp (Matrix.isUnit_det_of_right_inverse (Module.Basis.toMatrix_mul_toMatrix_flip p q)) with h | h <;> rw [h] <;> norm_num
 
 end Theorie.Reseaux

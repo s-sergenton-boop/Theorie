@@ -1,5 +1,4 @@
-import Fondations.IntegralLatticeMetric
-import Fondations.EuclideanIntegralLattices
+import Fondations.IntegralLatticeOrthogonality
 import Mathlib.Analysis.Convex.Intrinsic
 import Mathlib.Analysis.Convex.Extreme
 import Mathlib.Analysis.Convex.Exposed
@@ -320,11 +319,6 @@ def uniqueParityMinimum (L : Submodule ℤ H) (v : H) : Prop :=
   v ∈ L ∧ v ≠ 0 ∧
     ∀ w ∈ L, w ≠ 0 → w ≠ v → ‖v‖ < ‖v - (2 : ℝ) • w‖
 
-def strictMidpointConstraints (L : Submodule ℤ H) (v : H) : Prop :=
-  v ∈ L ∧ v ≠ 0 ∧
-    ∀ w ∈ L, w ≠ 0 → w ≠ v →
-      2 * inner ℝ ((1 / 2 : ℝ) • v) w < ‖w‖ ^ 2
-
 theorem parity_norm_lt_iff (v w : H) :
     ‖v‖ < ‖v - (2 : ℝ) • w‖ ↔ inner ℝ v w < ‖w‖ ^ 2 := by
   have h := parity_norm_sq_identity v w
@@ -336,23 +330,33 @@ theorem parity_norm_lt_iff (v w : H) :
     by_contra! hn
     nlinarith [norm_nonneg v, norm_nonneg (v - (2 : ℝ) • w)]
 
-theorem uniqueParityMinimum_iff_strictMidpointConstraints
+/-- A nonzero lattice vector is uniquely shortest up to sign in its parity class exactly when every decomposition into two nonzero lattice vectors has strictly negative inner product. -/
+theorem uniqueParityMinimum_iff_negative_decompositions
     (L : Submodule ℤ H) (v : H) :
-    uniqueParityMinimum L v ↔ strictMidpointConstraints L v := by
+    uniqueParityMinimum L v ↔
+      v ∈ L ∧ v ≠ 0 ∧
+      ∀ x y : H, x ∈ L → y ∈ L → x + y = v →
+        x ≠ 0 → y ≠ 0 → inner ℝ x y < 0 := by
   constructor
   · rintro ⟨hv, hn, h⟩
     refine ⟨hv, hn, ?_⟩
-    intro w hw hw0 hwv
-    have hi := (parity_norm_lt_iff v w).mp (h w hw hw0 hwv)
-    rw [real_inner_smul_left]
+    intro x y hx hy he hx0 hy0
+    have hxv : x ≠ v := by
+      intro heq
+      apply hy0
+      exact add_left_cancel (show x + y = x + 0 by rw [he, heq, add_zero])
+    have hi := (parity_norm_lt_iff v x).mp (h x hx hx0 hxv)
+    rw [← he, inner_add_left, real_inner_self_eq_norm_sq, real_inner_comm x y] at hi
     linarith
   · rintro ⟨hv, hn, h⟩
     refine ⟨hv, hn, ?_⟩
     intro w hw hw0 hwv
+    have hne : v - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hwv)
+    have hi := h w (v - w) hw (L.sub_mem hv hw) (by abel) hw0 hne
+    rw [inner_sub_right, real_inner_self_eq_norm_sq, real_inner_comm v w] at hi
     apply (parity_norm_lt_iff v w).mpr
-    have hi := h w hw hw0 hwv
-    rw [real_inner_smul_left] at hi
     linarith
+
 
 theorem uniqueParityMinimum_midpoint_mem (L : Submodule ℤ H) (v : H)
     (h : uniqueParityMinimum L v) :
@@ -384,15 +388,6 @@ theorem mem_parityClass_iff_sub (L : Submodule ℤ H) (v u : H) :
     exact ⟨-w, L.neg_mem hw, by rw [smul_neg, sub_neg_eq_add]⟩
   · rintro ⟨w, hw, rfl⟩
     exact ⟨-w, L.neg_mem hw, by rw [smul_neg, sub_eq_add_neg]⟩
-
-theorem self_mem_parityClass (L : Submodule ℤ H) (v : H) :
-    v ∈ parityClass L v := by
-  exact ⟨0, L.zero_mem, by simp⟩
-
-theorem neg_mem_parityClass (L : Submodule ℤ H) (v : H) (hv : v ∈ L) :
-    -v ∈ parityClass L v := by
-  apply (mem_parityClass_iff_sub L v (-v)).mpr
-  exact ⟨v, hv, by module⟩
 
 theorem uniqueParityMinimum_iff_class_minima (L : Submodule ℤ H) (v : H) :
     uniqueParityMinimum L v ↔
@@ -501,56 +496,80 @@ section VoronoiRelativeNeighborhood
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-omit [InnerProductSpace ℝ H] in
-theorem isOpen_strict_metric_constraint (w : H) :
-    IsOpen {x : H | ‖x‖ < ‖x - w‖} :=
-  isOpen_lt continuous_norm (continuous_id.sub continuous_const).norm
-
-theorem strictMidpoint_metric (L : Submodule ℤ H) (v : H)
-    (h : uniqueParityMinimum L v) {w : H}
-    (hw : w ∈ L) (hw0 : w ≠ 0) (hwv : w ≠ v) :
-    ‖(1 / 2 : ℝ) • v‖ < ‖(1 / 2 : ℝ) • v - w‖ := by
-  have hi := (uniqueParityMinimum_iff_strictMidpointConstraints L v).mp h
-  by_contra! hn
-  have hs := norm_sub_sq_real ((1 / 2 : ℝ) • v) w
-  have hh := hi.2.2 w hw hw0 hwv
-  nlinarith [norm_nonneg ((1 / 2 : ℝ) • v), norm_nonneg ((1 / 2 : ℝ) • v - w)]
-
 variable [FiniteDimensional ℝ H]
 
+/-- The strict distance constraints indexed by any subset of a discrete lattice define an open set. Only finitely many constraints matter locally. -/
+theorem isOpen_strict_lattice_constraints
+    (L : Submodule ℤ H) [DiscreteTopology L]
+    (A : Set H) (hA : A ⊆ (L : Set H)) :
+    IsOpen {x : H | ∀ w ∈ A, ‖x‖ < ‖x - w‖} := by
+  classical
+  rw [isOpen_iff_mem_nhds]
+  intro x hx
+  let R : ℝ := ‖x‖ + 1
+  let B : Set H := {w | w ∈ A ∧ ‖w‖ ≤ 2 * R}
+  have hB : B.Finite := by
+    apply (finite_short_lattice_vectors L R).subset
+    intro w hw
+    exact ⟨hA hw.1, hw.2⟩
+  let U : Set H := ⋂ w ∈ B, {y : H | ‖y‖ < ‖y - w‖}
+  have hU : IsOpen U := by
+    apply hB.isOpen_biInter
+    intro w _
+    exact isOpen_lt continuous_norm (continuous_id.sub continuous_const).norm
+  have hxU : x ∈ U := by
+    simp only [U, Set.mem_iInter, Set.mem_ofPred_eq]
+    intro w hw
+    exact hx w hw.1
+  have hball : Metric.ball x 1 ∈ nhds x :=
+    Metric.ball_mem_nhds x (by norm_num)
+  refine Filter.mem_of_superset (Filter.inter_mem hball (hU.mem_nhds hxU)) ?_
+  intro y hy
+  have hyR : ‖y‖ ≤ R := by
+    have hd := Metric.mem_ball.mp hy.1
+    rw [dist_eq_norm] at hd
+    have ht := norm_add_le (y - x) x
+    rw [sub_add_cancel] at ht
+    dsimp only [R]
+    linarith
+  intro w hw
+  by_cases hs : ‖w‖ ≤ 2 * R
+  · have hm : w ∈ B := ⟨hw, hs⟩
+    have hyU := hy.2
+    change y ∈ ⋂ v ∈ B, {z : H | ‖z‖ < ‖z - v‖} at hyU
+    exact Set.mem_iInter.mp (Set.mem_iInter.mp hyU w) hm
+  · exact norm_lt_norm_sub_of_far hyR (lt_of_not_ge hs)
+
+
 theorem uniqueParityMinimum_relative_ball (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (v : H)
+    [DiscreteTopology L] (v : H)
     (h : uniqueParityMinimum L v) :
     ∃ ε : ℝ, 0 < ε ∧
       Metric.ball ((1 / 2 : ℝ) • v) ε ∩ voronoiBisector v ⊆ voronoiFace L v := by
   classical
-  obtain ⟨A, hAf, hAL, hA⟩ := voronoiCell_finite_halfspaces L
-  let B : Set H := {w | w ∈ A ∧ w ≠ 0 ∧ w ≠ v}
-  have hBf : B.Finite := hAf.subset fun w hw => hw.1
-  let U : Set H := ⋂ w ∈ B, {x : H | ‖x‖ < ‖x - w‖}
-  have hU : IsOpen U := hBf.isOpen_biInter fun w _ => isOpen_strict_metric_constraint w
+  let A : Set H := {w | w ∈ L ∧ w ≠ 0 ∧ w ≠ v}
+  let U : Set H := {x | ∀ w ∈ A, ‖x‖ < ‖x - w‖}
+  have hU : IsOpen U := isOpen_strict_lattice_constraints L A (fun _ hw => hw.1)
   have hm : (1 / 2 : ℝ) • v ∈ U := by
-    dsimp only [U]
-    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     intro w hw
-    exact strictMidpoint_metric L v h (hAL hw.1) hw.2.1 hw.2.2
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hm)
+    have hi := (parity_norm_lt_iff v w).mp (h.2.2 w hw.1 hw.2.1 hw.2.2)
+    have hh : 2 * inner ℝ ((1 / 2 : ℝ) • v) w < ‖w‖ ^ 2 := by
+      rw [real_inner_smul_left]
+      linarith
+    by_contra! hn
+    have hs := norm_sub_sq_real ((1 / 2 : ℝ) • v) w
+    nlinarith [norm_nonneg ((1 / 2 : ℝ) • v), norm_nonneg ((1 / 2 : ℝ) • v - w)]
+  obtain ⟨ε, hε, hb⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hm)
   refine ⟨ε, hε, ?_⟩
   intro x hx
   refine ⟨?_, hx.2⟩
-  rw [hA, Set.mem_iInter]
-  intro w
-  change 2 * inner ℝ x (w : H) ≤ ‖(w : H)‖ ^ 2
-  by_cases hw0 : (w : H) = 0
-  · rw [hw0, inner_zero_right, norm_zero]; norm_num
-  by_cases hwv : (w : H) = v
-  · rw [hwv]
-    exact le_of_eq hx.2
-  have hwB : (w : H) ∈ B := ⟨w.property, hw0, hwv⟩
-  have hxU := hball hx.1
-  change x ∈ ⋂ w ∈ B, {x : H | ‖x‖ < ‖x - w‖} at hxU
-  have hs := Set.mem_iInter.mp (Set.mem_iInter.mp hxU (w : H)) hwB
-  exact (norm_le_norm_sub_iff x (w : H)).mp (le_of_lt hs)
+  intro w hw
+  by_cases hw0 : w = 0
+  · simp [hw0]
+  by_cases hwv : w = v
+  · subst w
+    exact (norm_le_norm_sub_iff x v).mpr (le_of_eq hx.2)
+  exact (hb hx.1 w ⟨hw, hw0, hwv⟩).le
 
 end VoronoiRelativeNeighborhood
 
@@ -611,7 +630,7 @@ theorem face_direction_le_bisectorDirection (L : Submodule ℤ H) (v : H)
 variable [FiniteDimensional ℝ H]
 
 theorem uniqueParityMinimum_face_direction (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (v : H)
+    [DiscreteTopology L] (v : H)
     (h : uniqueParityMinimum L v) :
     (affineSpan ℝ (voronoiFace L v)).direction = bisectorDirection v := by
   have hm := uniqueParityMinimum_midpoint_mem_face L v h
@@ -639,14 +658,6 @@ theorem uniqueParityMinimum_face_direction (L : Submodule ℤ H)
   rw [show (1 / 2 : ℝ) • v + t • z - (1 / 2 : ℝ) • v = t • z by abel] at ha
   have hzdir := (affineSpan ℝ (voronoiFace L v)).direction.smul_mem t⁻¹ ha
   rwa [smul_smul, inv_mul_cancel₀ ht.ne.symm, one_smul] at hzdir
-
-theorem uniqueParityMinimum_face_finrank_add_one (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (v : H)
-    (h : uniqueParityMinimum L v) :
-    Module.finrank ℝ (affineSpan ℝ (voronoiFace L v)).direction + 1 =
-      Module.finrank ℝ H := by
-  rw [uniqueParityMinimum_face_direction L v h]
-  exact bisectorDirection_finrank_add_one h.2.1
 
 end VoronoiFaceDimension
 
@@ -800,12 +811,12 @@ theorem uniqueParityMinimum_of_isVoronoiRelevant (L : Submodule ℤ H)
   exact (active_eq_zero_or_self he hk).elim hw0 hwv
 
 theorem isVoronoiRelevant_iff_uniqueParityMinimum (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (v : H) :
+    [DiscreteTopology L] (v : H) :
     IsVoronoiRelevant L v ↔ uniqueParityMinimum L v := by
   refine ⟨uniqueParityMinimum_of_isVoronoiRelevant L v, ?_⟩
   intro h
   exact ⟨h.1, h.2.1, uniqueParityMinimum_face_nonempty L v h,
-    uniqueParityMinimum_face_finrank_add_one L v h⟩
+    by rw [uniqueParityMinimum_face_direction L v h]; exact bisectorDirection_finrank_add_one h.2.1⟩
 
 end VoronoiGeometricRelevance
 
@@ -816,7 +827,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable [FiniteDimensional ℝ H]
 
 theorem isVoronoiRelevant_iff_class_minima (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (v : H) :
+    [DiscreteTopology L] (v : H) :
     IsVoronoiRelevant L v ↔
       v ∈ L ∧ v ≠ 0 ∧ ∀ u ∈ parityClass L v,
         ‖v‖ ≤ ‖u‖ ∧ (‖u‖ = ‖v‖ ↔ u = v ∨ u = -v) :=
@@ -834,47 +845,11 @@ def intrinsicVoronoiCell (L : Submodule ℤ (E → ℤ)) :
     Set (Theorie.euclideanSpan L) :=
   voronoiCell (Theorie.intrinsicLattice L)
 
-theorem intrinsicVoronoiCell_convex (L : Submodule ℤ (E → ℤ)) :
-    Convex ℝ (intrinsicVoronoiCell L) :=
-  convex_voronoiCell (Theorie.intrinsicLattice L)
-
-theorem intrinsicVoronoiCell_closed (L : Submodule ℤ (E → ℤ)) :
-    IsClosed (intrinsicVoronoiCell L) :=
-  isClosed_voronoiCell (Theorie.intrinsicLattice L)
-
-theorem intrinsicVoronoiCell_neg_mem_iff (L : Submodule ℤ (E → ℤ))
-    (x : Theorie.euclideanSpan L) :
-    -x ∈ intrinsicVoronoiCell L ↔ x ∈ intrinsicVoronoiCell L :=
-  neg_mem_voronoiCell_iff (Theorie.intrinsicLattice L) x
-
-theorem intrinsicVoronoiCell_bounded (L : Submodule ℤ (E → ℤ)) :
-    Bornology.IsBounded (intrinsicVoronoiCell L) :=
-  isBounded_voronoiCell (Theorie.intrinsicLattice L)
-
-theorem intrinsicVoronoiCell_finite_halfspaces (L : Submodule ℤ (E → ℤ)) :
-    ∃ A : Set (Theorie.euclideanSpan L), A.Finite ∧
-      A ⊆ (Theorie.intrinsicLattice L : Set (Theorie.euclideanSpan L)) ∧
-      intrinsicVoronoiCell L = ⋂ v : A, voronoiHalfspace (v : Theorie.euclideanSpan L) :=
-  voronoiCell_finite_halfspaces (Theorie.intrinsicLattice L)
-
-theorem intrinsicVoronoiRelevant_iff_class_minima
-    (L : Submodule ℤ (E → ℤ)) (v : Theorie.euclideanSpan L) :
-    IsVoronoiRelevant (Theorie.intrinsicLattice L) v ↔
-      v ∈ Theorie.intrinsicLattice L ∧ v ≠ 0 ∧
-      ∀ u ∈ parityClass (Theorie.intrinsicLattice L) v,
-        ‖v‖ ≤ ‖u‖ ∧ (‖u‖ = ‖v‖ ↔ u = v ∨ u = -v) :=
-  isVoronoiRelevant_iff_class_minima (Theorie.intrinsicLattice L) v
-
 end IntrinsicVoronoi
 
 section IntrinsicVoronoiRank
 
 variable {E : Type*} [Fintype E]
-
-theorem intrinsicVoronoiCell_eq_iInter (L : Submodule ℤ (E → ℤ)) :
-    intrinsicVoronoiCell L = ⋂ v : Theorie.intrinsicLattice L,
-      voronoiHalfspace (v : Theorie.euclideanSpan L) :=
-  voronoiCell_eq_iInter (Theorie.intrinsicLattice L)
 
 theorem intrinsicVoronoiCell_rank_zero (L : Submodule ℤ (E → ℤ))
     (h : Module.finrank ℝ (Theorie.euclideanSpan L) = 0) :
@@ -898,47 +873,26 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable [FiniteDimensional ℝ H]
 
 theorem zero_mem_interior_voronoiCell (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] :
+    [DiscreteTopology L] :
     (0 : H) ∈ interior (voronoiCell L) := by
-  classical
-  obtain ⟨A, hAf, _, hA⟩ := voronoiCell_finite_halfspaces L
-  let B : Set H := {v | v ∈ A ∧ v ≠ 0}
-  have hBf : B.Finite := hAf.subset (fun _ hv => hv.1)
-  let : Finite B := hBf.to_subtype
-  let U : Set H := ⋂ v : B, {x : H | ‖x‖ < ‖x - (v : H)‖}
-  have hU : IsOpen U := by
-    apply isOpen_iInter_of_finite
-    intro v
-    exact isOpen_strict_metric_constraint (v : H)
+  let A : Set H := {w | w ∈ L ∧ w ≠ 0}
+  let U : Set H := {x | ∀ w ∈ A, ‖x‖ < ‖x - w‖}
+  have hU : IsOpen U := isOpen_strict_lattice_constraints L A (fun _ hw => hw.1)
   have h0 : (0 : H) ∈ U := by
-    apply Set.mem_iInter.mpr
-    intro v
-    change ‖(0 : H)‖ < ‖0 - (v : H)‖
-    simpa using norm_pos_iff.mpr v.property.2
-  have hsub : U ⊆ voronoiCell L := by
-    intro x hx
-    rw [hA]
-    apply Set.mem_iInter.mpr
-    intro v
-    change 2 * inner ℝ x (v : H) ≤ ‖(v : H)‖ ^ 2
-    by_cases hv : (v : H) = 0
-    · simp [hv]
-    · let w : B := ⟨v.val, v.property, hv⟩
-      have hs := Set.mem_iInter.mp hx w
-      change ‖x‖ < ‖x - (v : H)‖ at hs
-      exact (norm_le_norm_sub_iff x (v : H)).mp hs.le
-  exact interior_maximal hsub hU h0
-
-theorem voronoiCell_interior_nonempty (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] :
-    (interior (voronoiCell L)).Nonempty :=
-  ⟨0, zero_mem_interior_voronoiCell L⟩
+    intro w hw
+    simpa using norm_pos_iff.mpr hw.2
+  have hs : U ⊆ voronoiCell L := by
+    intro x hx w hw
+    by_cases hz : w = 0
+    · simp [hz]
+    exact (hx w ⟨hw, hz⟩).le
+  exact interior_maximal hs hU h0
 
 theorem voronoiCell_affineSpan_eq_top (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] :
+    [DiscreteTopology L] :
     affineSpan ℝ (voronoiCell L) = ⊤ :=
   (convex_voronoiCell L).interior_nonempty_iff_affineSpan_eq_top.mp
-    (voronoiCell_interior_nonempty L)
+    ⟨0, zero_mem_interior_voronoiCell L⟩
 
 end VoronoiFullDimension
 
@@ -949,45 +903,26 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable [FiniteDimensional ℝ H]
 
 theorem exists_active_constraint_of_not_mem_interior
-    (L : Submodule ℤ H) [DiscreteTopology L] [IsZLattice ℝ L]
+    (L : Submodule ℤ H) [DiscreteTopology L]
     (x : H) (hx : x ∈ voronoiCell L)
     (hi : x ∉ interior (voronoiCell L)) :
     ∃ v : H, v ∈ L ∧ v ≠ 0 ∧ x ∈ voronoiBisector v := by
   classical
   by_contra hn
-  obtain ⟨A, hAf, hAL, hA⟩ := voronoiCell_finite_halfspaces L
-  let B : Set H := {v | v ∈ A ∧ v ≠ 0}
-  have hBf : B.Finite := hAf.subset (fun _ hv => hv.1)
-  let : Finite B := hBf.to_subtype
-  let U : Set H := ⋂ v : B, {y : H | ‖y‖ < ‖y - (v : H)‖}
-  have hU : IsOpen U := by
-    apply isOpen_iInter_of_finite
-    intro v
-    exact isOpen_strict_metric_constraint (v : H)
+  let A : Set H := {w | w ∈ L ∧ w ≠ 0}
+  let U : Set H := {y | ∀ w ∈ A, ‖y‖ < ‖y - w‖}
+  have hU : IsOpen U := isOpen_strict_lattice_constraints L A (fun _ hw => hw.1)
   have hxU : x ∈ U := by
-    apply Set.mem_iInter.mpr
-    intro v
-    change ‖x‖ < ‖x - (v : H)‖
-    have hvL : (v : H) ∈ L := hAL v.property.1
-    have hle : ‖x‖ ≤ ‖x - (v : H)‖ := hx (v : H) hvL
-    apply lt_of_le_of_ne hle
+    intro w hw
+    apply lt_of_le_of_ne (hx w hw.1)
     intro he
-    apply hn
-    exact ⟨v.val, hvL, v.property.2,
-      (mem_voronoiBisector_iff_norm_eq v.val x).mpr he⟩
-  have hsub : U ⊆ voronoiCell L := by
-    intro y hy
-    rw [hA]
-    apply Set.mem_iInter.mpr
-    intro v
-    change 2 * inner ℝ y (v : H) ≤ ‖(v : H)‖ ^ 2
-    by_cases hv : (v : H) = 0
-    · simp [hv]
-    · let w : B := ⟨v.val, v.property, hv⟩
-      have hs := Set.mem_iInter.mp hy w
-      change ‖y‖ < ‖y - (v : H)‖ at hs
-      exact (norm_le_norm_sub_iff y (v : H)).mp hs.le
-  exact hi (interior_maximal hsub hU hxU)
+    exact hn ⟨w, hw.1, hw.2, (mem_voronoiBisector_iff_norm_eq w x).mpr he⟩
+  have hs : U ⊆ voronoiCell L := by
+    intro y hy w hw
+    by_cases hz : w = 0
+    · simp [hz]
+    exact (hy w ⟨hw, hz⟩).le
+  exact hi (interior_maximal hs hU hxU)
 
 end VoronoiActiveConstraint
 
@@ -1131,7 +1066,7 @@ theorem isVoronoiFacet_of_relevant (L : Submodule ℤ H)
     hv.2.2.1, hv.2.2.2⟩
 
 theorem voronoiFacet_ne_cell (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L]
+    [DiscreteTopology L]
     {F : Set H} (hF : IsVoronoiFacet L F) :
     F ≠ voronoiCell L := by
   intro he
@@ -1141,7 +1076,7 @@ theorem voronoiFacet_ne_cell (L : Submodule ℤ H)
   omega
 
 theorem voronoiFacet_disjoint_interior (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L]
+    [DiscreteTopology L]
     {F : Set H} (hF : IsVoronoiFacet L F) {x : H} (hx : x ∈ F) :
     x ∉ interior (voronoiCell L) := by
   intro hi
@@ -1151,7 +1086,7 @@ theorem voronoiFacet_disjoint_interior (L : Submodule ℤ H)
       (fun _ h => h) (interior_subset_intrinsicInterior hi) hx)
 
 theorem voronoiFacet_subset_active_face (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L]
+    [DiscreteTopology L]
     {F : Set H} (hF : IsVoronoiFacet L F) :
     ∃ v : H, v ∈ L ∧ v ≠ 0 ∧ F ⊆ voronoiFace L v := by
   obtain ⟨x, hx⟩ := (intrinsicInterior_nonempty hF.1).mpr hF.2.2.1
@@ -1172,7 +1107,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [FiniteDimensional ℝ H]
 
 theorem voronoiFacet_exists_relevant (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L]
+    [DiscreteTopology L]
     {F : Set H} (hF : IsVoronoiFacet L F) :
     ∃ v : H, IsVoronoiRelevant L v ∧ F = voronoiFace L v := by
   obtain ⟨v, hv, hv0, hsub⟩ := voronoiFacet_subset_active_face L hF
@@ -1206,7 +1141,7 @@ theorem voronoiFacet_exists_relevant (L : Submodule ℤ H)
         (convex_voronoiFace L v) hne).symm
 
 theorem isVoronoiFacet_iff_exists_relevant (L : Submodule ℤ H)
-    [DiscreteTopology L] [IsZLattice ℝ L] (F : Set H) :
+    [DiscreteTopology L] (F : Set H) :
     IsVoronoiFacet L F ↔
       ∃ v : H, IsVoronoiRelevant L v ∧ F = voronoiFace L v := by
   constructor
@@ -1251,19 +1186,6 @@ theorem intrinsicVector_inner (L : Submodule ℤ (E → ℤ)) (x y : L) :
   change inner ℝ (Theorie.integralEmbedding x.val) (Theorie.integralEmbedding y.val) = _
   exact Theorie.integralEmbedding_inner x.val y.val
 
-theorem intrinsicVector_gap (L : Submodule ℤ (E → ℤ)) (x y : L) :
-    ‖intrinsicVector L y‖ ^ 2 - inner ℝ (intrinsicVector L x) (intrinsicVector L y) =
-      ((∑ e, y.val e * (y.val e - x.val e) : ℤ) : ℝ) := by
-  rw [← real_inner_self_eq_norm_sq, intrinsicVector_inner, intrinsicVector_inner]
-  have he : (∑ e, y.val e * (y.val e - x.val e) : ℤ) =
-      (∑ e, y.val e * y.val e) - ∑ e, x.val e * y.val e := by
-    simp only [mul_sub, Finset.sum_sub_distrib]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro e _
-    ring
-  rw [he, Int.cast_sub]
-
 end IntegralVoronoiTransport
 
 
@@ -1289,35 +1211,45 @@ theorem intrinsicVector_eq_zero_iff (L : Submodule ℤ (E → ℤ)) (x : L) :
   · rintro rfl
     exact intrinsicVector_zero L
 
-theorem intrinsicVector_relevant_iff_integral_gap
+/-- An integral lattice vector is Voronoi relevant exactly when it is nonzero and every nontrivial lattice decomposition has strictly negative dot product. -/
+theorem intrinsicVector_relevant_iff_negative_decompositions
     (L : Submodule ℤ (E → ℤ)) (x : L) :
-    IsVoronoiRelevant (Theorie.intrinsicLattice L) (intrinsicVector L x) ↔
-      x ≠ 0 ∧ ∀ y : L, y ≠ 0 → y ≠ x →
-        0 < ∑ e, y.val e * (y.val e - x.val e) := by
-  rw [isVoronoiRelevant_iff_uniqueParityMinimum]
+    IsVoronoiRelevant (intrinsicLattice L) (intrinsicVector L x) ↔
+      x ≠ 0 ∧ ∀ y z : L, y + z = x → y ≠ 0 → z ≠ 0 →
+        dotProduct y.val z.val < 0 := by
+  rw [isVoronoiRelevant_iff_uniqueParityMinimum,
+    uniqueParityMinimum_iff_negative_decompositions]
+  have hadd (y z : L) : intrinsicVector L (y + z) =
+      intrinsicVector L y + intrinsicVector L z := by
+    unfold intrinsicVector
+    rw [map_add]
+    rfl
   constructor
-  · intro h
-    refine ⟨fun hx => h.2.1 ((intrinsicVector_eq_zero_iff L x).mpr hx), ?_⟩
-    intro y hy hyx
-    have hy0 : intrinsicVector L y ≠ 0 :=
-      fun he => hy ((intrinsicVector_eq_zero_iff L y).mp he)
-    have hne : intrinsicVector L y ≠ intrinsicVector L x :=
-      fun he => hyx (intrinsicVector_injective L he)
-    have hp := h.2.2 (intrinsicVector L y) (intrinsicVector_mem L y) hy0 hne
-    have hi := (parity_norm_lt_iff (intrinsicVector L x) (intrinsicVector L y)).mp hp
-    have hg : 0 < ‖intrinsicVector L y‖ ^ 2 - inner ℝ (intrinsicVector L x) (intrinsicVector L y) := sub_pos.mpr hi
-    rw [intrinsicVector_gap] at hg
-    exact_mod_cast hg
-  · rintro ⟨hx, hgap⟩
-    refine ⟨intrinsicVector_mem L x, fun he => hx ((intrinsicVector_eq_zero_iff L x).mp he), ?_⟩
-    intro w hw hw0 hwx
-    obtain ⟨y, rfl⟩ := intrinsicVector_surjective_on_lattice L w hw
-    have hy : y ≠ 0 := fun he => hw0 ((intrinsicVector_eq_zero_iff L y).mpr he)
-    have hyx : y ≠ x := fun he => hwx (congrArg (intrinsicVector L) he)
-    have hg : (0 : ℝ) < ((∑ e, y.val e * (y.val e - x.val e) : ℤ) : ℝ) := by
-      exact_mod_cast hgap y hy hyx
-    rw [← intrinsicVector_gap] at hg
-    exact (parity_norm_lt_iff (intrinsicVector L x) (intrinsicVector L y)).mpr (sub_pos.mp hg)
+  · rintro ⟨_, hn, h⟩
+    refine ⟨fun he => hn ((intrinsicVector_eq_zero_iff L x).mpr he), ?_⟩
+    intro y z he hy hz
+    have hp := h (intrinsicVector L y) (intrinsicVector L z)
+      (intrinsicVector_mem L y) (intrinsicVector_mem L z)
+      (by rw [← hadd, he])
+      (fun hh => hy ((intrinsicVector_eq_zero_iff L y).mp hh))
+      (fun hh => hz ((intrinsicVector_eq_zero_iff L z).mp hh))
+    rw [intrinsicVector_inner] at hp
+    change (∑ e, y.val e * z.val e : ℤ) < 0
+    exact_mod_cast hp
+  · rintro ⟨hn, h⟩
+    refine ⟨intrinsicVector_mem L x,
+      fun he => hn ((intrinsicVector_eq_zero_iff L x).mp he), ?_⟩
+    intro u v hu hv he hu0 hv0
+    obtain ⟨y, rfl⟩ := intrinsicVector_surjective_on_lattice L u hu
+    obtain ⟨z, rfl⟩ := intrinsicVector_surjective_on_lattice L v hv
+    have hyz : y + z = x := intrinsicVector_injective L (by rw [hadd, he])
+    have hp := h y z hyz
+      (fun hh => hu0 ((intrinsicVector_eq_zero_iff L y).mpr hh))
+      (fun hh => hv0 ((intrinsicVector_eq_zero_iff L z).mpr hh))
+    rw [intrinsicVector_inner]
+    change (∑ e, y.val e * z.val e : ℤ) < 0 at hp
+    exact_mod_cast hp
+
 
 end IntegralRelevanceCriterion
 
@@ -1327,52 +1259,114 @@ section IntegralRelevanceSupport
 variable {E : Type*} [Fintype E]
 open scoped BigOperators
 
-theorem relevant_of_unit_minimal_support
-    (L : Submodule ℤ (E → ℤ)) (x : L)
-    (hx : x ≠ 0) (hu : Theorie.UnitCoefficients x.val)
-    (hm : ∀ y : L, y ≠ 0 →
-      (∀ e, y.val e ≠ 0 → x.val e ≠ 0) →
-      ∀ e, x.val e ≠ 0 → y.val e ≠ 0) :
-    IsVoronoiRelevant (Theorie.intrinsicLattice L) (intrinsicVector L x) := by
-  apply (intrinsicVector_relevant_iff_integral_gap L x).mpr
-  refine ⟨hx, ?_⟩
-  intro y hy hyx
-  have hn := unit_integral_gap_nonneg x.val y.val hu
-  apply lt_of_le_of_ne hn
-  intro he
-  have hc := (unit_integral_gap_eq_zero_iff x.val y.val hu).mp he.symm
-  have hs : ∀ e, y.val e ≠ 0 → x.val e ≠ 0 := by
-    intro e hne
-    rcases hc e with hz | heq
-    · exact (hne hz).elim
-    · exact fun hz => hne (heq.trans hz)
-  have hf := hm y hy hs
-  apply hyx
-  apply Subtype.ext
-  funext e
-  rcases hc e with hz | heq
-  · have hxz : x.val e = 0 := by
-      by_contra hne
-      exact hf e hne hz
-    exact hz.trans hxz.symm
-  · exact heq
+/-- An integral lattice vector is Voronoi relevant exactly when its intrinsic Voronoi face is nonempty and every orthogonal decomposition into lattice vectors has a zero summand. -/
+theorem relevant_iff_face_nonempty_and_orthogonallyIndecomposable
+    (L : Submodule ℤ (E → ℤ)) (x : L) :
+    IsVoronoiRelevant (intrinsicLattice L) (intrinsicVector L x) ↔
+      (voronoiFace (intrinsicLattice L) (intrinsicVector L x)).Nonempty ∧
+      IsOrthogonallyIndecomposableVector L x.val := by
+  classical
+  constructor
+  · intro hx
+    obtain ⟨hn, hd⟩ := (intrinsicVector_relevant_iff_negative_decompositions L x).mp hx
+    refine ⟨hx.2.2.1, x.property, fun he => hn (Subtype.ext he), ?_⟩
+    intro y z hy hz he ho
+    by_cases hy0 : y = 0
+    · exact Or.inl hy0
+    right
+    by_contra hz0
+    let a : L := ⟨y, hy⟩
+    let b : L := ⟨z, hz⟩
+    have hab : a + b = x := Subtype.ext he
+    have hp := hd a b hab (fun h => hy0 (congrArg Subtype.val h))
+      (fun h => hz0 (congrArg Subtype.val h))
+    exact (ne_of_lt hp) ho
+  · rintro ⟨hf, hi⟩
+    apply (intrinsicVector_relevant_iff_negative_decompositions L x).mpr
+    refine ⟨fun h => hi.2.1 (congrArg Subtype.val h), ?_⟩
+    intro y z he hy hz
+    have hp := parity_minimum_of_face_nonempty (intrinsicLattice L)
+      (intrinsicVector L x) (intrinsicVector_mem L x) hf
+      (intrinsicVector L y) (intrinsicVector_mem L y)
+    have hle := (parity_norm_le_iff _ _).mp hp
+    have hadd : intrinsicVector L x = intrinsicVector L y + intrinsicVector L z := by
+      rw [← he]
+      unfold intrinsicVector
+      rw [map_add]
+      rfl
+    rw [hadd, inner_add_left, real_inner_self_eq_norm_sq, real_inner_comm (intrinsicVector L y) (intrinsicVector L z)] at hle
+    have hn : inner ℝ (intrinsicVector L y) (intrinsicVector L z) ≤ 0 := by linarith
+    rw [intrinsicVector_inner] at hn
+    have hd : dotProduct y.val z.val ≤ 0 := by
+      change (∑ e, y.val e * z.val e : ℤ) ≤ 0
+      exact_mod_cast hn
+    apply lt_of_le_of_ne hd
+    intro ho
+    have hsum : y.val + z.val = x.val := congrArg Subtype.val he
+    exact (hi.2.2 y.val z.val y.property z.property hsum ho).elim
+      (fun h => hy (Subtype.ext h)) (fun h => hz (Subtype.ext h))
 
-theorem conformal_unit_eq_of_relevant
-    (L : Submodule ℤ (E → ℤ)) (x y : L)
-    (hx : IsVoronoiRelevant (Theorie.intrinsicLattice L) (intrinsicVector L x))
-    (hy : y ≠ 0) (hu : Theorie.UnitCoefficients y.val)
-    (hc : Theorie.Conformal y.val x.val) : y = x := by
-  by_contra hne
-  have hp := ((intrinsicVector_relevant_iff_integral_gap L x).mp hx).2 y hy hne
-  have hn := conformal_unit_integral_gap_nonneg x.val y.val hu hc
-  have he : (∑ e, y.val e * (y.val e - x.val e) : ℤ) =
-      -(∑ e, y.val e * (x.val e - y.val e) : ℤ) := by
-    rw [← Finset.sum_neg_distrib]
-    apply Finset.sum_congr rfl
-    intro e _
-    ring
-  rw [he] at hp
-  omega
+/-- For a vector with unit coefficients, Voronoi relevance is equivalent to orthogonal indecomposability. -/
+theorem relevant_iff_indecomposable_of_unit
+    (L : Submodule ℤ (E → ℤ)) (x : L)
+    (hu : UnitCoefficients x.val) :
+    IsVoronoiRelevant (intrinsicLattice L) (intrinsicVector L x) ↔
+      IsOrthogonallyIndecomposableVector L x.val := by
+  rw [relevant_iff_face_nonempty_and_orthogonallyIndecomposable]
+  have hf : (voronoiFace (intrinsicLattice L) (intrinsicVector L x)).Nonempty := by
+    refine ⟨(1 / 2 : ℝ) • intrinsicVector L x, ?_, midpoint_mem_voronoiBisector _⟩
+    apply (midpoint_mem_voronoiCell_iff _ _).mpr
+    intro w hw
+    obtain ⟨y, rfl⟩ := intrinsicVector_surjective_on_lattice L w hw
+    apply (parity_norm_le_iff _ _).mpr
+    have hg := unit_integral_gap_nonneg x.val y.val hu
+    have he : (∑ e, y.val e * (y.val e - x.val e) : ℤ) =
+        (∑ e, y.val e * y.val e) - ∑ e, x.val e * y.val e := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro e _
+      ring
+    rw [he] at hg
+    rw [← real_inner_self_eq_norm_sq, intrinsicVector_inner, intrinsicVector_inner]
+    exact_mod_cast (sub_nonneg.mp hg)
+  exact ⟨fun h => h.2, fun h => ⟨hf, h⟩⟩
+
+/-- A family of orthogonally indecomposable unit vectors characterizes Voronoi relevance whenever every nonzero lattice vector admits a conformal representative from that family. -/
+theorem relevant_iff_of_conformal_extraction
+    (L : Submodule ℤ (E → ℤ)) (P : (E → ℤ) → Prop)
+    (hP : ∀ y ∈ L, P y → UnitCoefficients y ∧
+      IsOrthogonallyIndecomposableVector L y)
+    (hex : ∀ z ∈ L, z ≠ 0 → ∃ y ∈ L, P y ∧ Conformal y z)
+    (x : L) :
+    IsVoronoiRelevant (intrinsicLattice L) (intrinsicVector L x) ↔ P x.val := by
+  constructor
+  · intro hx
+    have hn := ((intrinsicVector_relevant_iff_negative_decompositions L x).mp hx).1
+    have hnval : x.val ≠ 0 := fun h => hn (Subtype.ext h)
+    obtain ⟨y, hym, hyp, hc⟩ := hex x.val x.property hnval
+    obtain ⟨hu, hi⟩ := hP y hym hyp
+    let z : L := ⟨y, hym⟩
+    have hz : z ≠ 0 := by
+      intro he
+      exact hi.2.1 (congrArg Subtype.val he)
+    have heq : z = x := by
+      by_contra hne
+      have hp := ((intrinsicVector_relevant_iff_negative_decompositions L x).mp hx).2
+        z (x - z) (by abel) hz (sub_ne_zero.mpr (Ne.symm hne))
+      have hd : ∀ e, (z.val e).natAbs ≤ (x.val e).natAbs := by
+        intro e
+        change (y e).natAbs ≤ (x.val e).natAbs
+        have he := hu e
+        have hs := hc e
+        omega
+      have hg := conformal_integral_gap_nonneg x.val z.val hd hc
+      change (∑ e, z.val e * (x.val e - z.val e) : ℤ) < 0 at hp
+      exact (not_lt_of_ge hg) hp
+    have hv : y = x.val := congrArg Subtype.val heq
+    exact hv ▸ hyp
+  · intro hx
+    obtain ⟨hu, hi⟩ := hP x.val x.property hx
+    exact (relevant_iff_indecomposable_of_unit L x hu).mpr hi
 
 end IntegralRelevanceSupport
 

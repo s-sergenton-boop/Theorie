@@ -106,7 +106,11 @@ theorem E5_quadraticMinimum_eq_girth (G : Network V E)
     have hle : (g : ℤ) ≤ (B.card : ℤ) := by
       exact_mod_cast hg.2 B hB
     rw [← hb] at hle
-    exact hle.trans (quadraticNorm_conformal_unit_le x y hy.2.1 hc)
+    exact hle.trans (quadraticNorm_le_of_natAbs_le x y (by
+      intro e
+      have hu := hy.2.1 e
+      have hs := hc e
+      omega))
 
 theorem E5_exists_girth_quadraticMinimum (G : Network V E)
     (hG : ∃ C : Finset E, IsCircuit G C) :
@@ -163,8 +167,11 @@ theorem E6_quadraticMinimum_eq_minimumNonemptyCutCard (G : Network V E)
     have hle : (k : ℤ) ≤ ((G.cutEdges T).card : ℤ) := by
       exact_mod_cast hk.2 T hT.1
     rw [← quadraticNorm_signedCut G T] at hle
-    exact hle.trans (quadraticNorm_conformal_unit_le x (signedCut G T)
-      (signedCut_values G T) hconf)
+    exact hle.trans (quadraticNorm_le_of_natAbs_le x (signedCut G T) (by
+      intro e
+      have hu := signedCut_values G T e
+      have hs := hconf e
+      omega))
 
 theorem E6_exists_minimumNonemptyCutCard_quadraticMinimum (G : Network V E)
     (hG : ∃ S : Set V, (G.cutEdges S).Nonempty) :

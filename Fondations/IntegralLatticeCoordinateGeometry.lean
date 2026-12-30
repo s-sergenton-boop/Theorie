@@ -168,7 +168,16 @@ theorem weighted_conformal_sum_mul_lt
   apply Finset.sum_lt_sum
   · intro f _
     apply mul_le_mul_of_nonneg_left _ (hell f).le
-    have hg := conformal_unit_coordinate_gap_nonneg (s f) (d f) (hu f) (hc f).1 (hc f).2
+    have hg : 0 ≤ s f * (d f - s f) := by
+      apply (coordinate_gap_nonneg_iff (s f) (d f)).mpr
+      have hs := hc f
+      have hu := hu f
+      by_cases h : 0 ≤ d f
+      · rw [min_eq_left h, max_eq_right h]
+        omega
+      · have h : d f ≤ 0 := by omega
+        rw [min_eq_right h, max_eq_left h]
+        omega
     have hi : s f * s f ≤ d f * s f := by nlinarith only [hg]
     exact_mod_cast hi
   · refine ⟨e, Finset.mem_univ e, ?_⟩

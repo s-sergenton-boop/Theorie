@@ -66,7 +66,7 @@ theorem M5_loop_orthogonal_factor (G : Network V E) (e : E)
       supportedFactor G.intCycleLattice ({e} : Set E)ᶜ = G.intCycleLattice ∧
     LatticeOrthogonal (supportedFactor G.intCycleLattice ({e} : Set E))
       (supportedFactor G.intCycleLattice ({e} : Set E)ᶜ) := by
-  exact ⟨supportedFactors_sup_of_stable _ _ (fun x _ => M5_loop_projection_mem_cycle G e hl x),
+  exact ⟨(supportedFactors_sup_iff_stable _ _).mpr (fun x _ => M5_loop_projection_mem_cycle G e hl x),
     supportedFactors_compl_orthogonal _ _⟩
 
 end LoopFactor
@@ -380,19 +380,19 @@ theorem I3_initial_ranks :
     Module.finrank ℤ I3_initial.intCycleLattice = 0 ∧
     Module.finrank ℤ I3_initial.intCutLattice = 0 := by
   rw [I3_initial_cycle, I3_initial_cut]
-  exact ⟨zeroIntegralLattice_finrank, zeroIntegralLattice_finrank⟩
+  exact ⟨by simp, by simp⟩
 
 theorem I3_bridge_ranks :
     Module.finrank ℤ I3_bridge.intCycleLattice = 0 ∧
     Module.finrank ℤ I3_bridge.intCutLattice = 1 := by
   rw [I3_bridge_cycle, I3_bridge_cut]
-  exact ⟨zeroIntegralLattice_finrank, I3_top_finrank_one⟩
+  exact ⟨by simp, I3_top_finrank_one⟩
 
 theorem I3_loop_ranks :
     Module.finrank ℤ I3_loop.intCycleLattice = 1 ∧
     Module.finrank ℤ I3_loop.intCutLattice = 0 := by
   rw [I3_loop_cycle, I3_loop_cut]
-  exact ⟨I3_top_finrank_one, zeroIntegralLattice_finrank⟩
+  exact ⟨I3_top_finrank_one, by simp⟩
 
 theorem I3_bridge_loop_rank_sensitivity :
     Module.finrank ℤ I3_bridge.intCycleLattice =
